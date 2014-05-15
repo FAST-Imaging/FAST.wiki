@@ -10,8 +10,9 @@ The framework will accomplish this by:
 
 ***
 
-To start using the framework see the instructions for your operating system:
+To build the framework, see the instructions for your operating system:
 * [Linux (Ubuntu)](https://github.com/smistad/FAST/wiki/Linux-instructions)
 * [Windows](https://github.com/smistad/FAST/wiki/Windows-instructions)
 * [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-instructions)
 
+To get started using the frame see the [Getting started with FAST](https://github.com/smistad/FAST/wiki/Getting-started-with-FAST) guide.
