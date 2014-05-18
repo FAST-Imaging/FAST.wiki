@@ -1,0 +1,33 @@
+Before getting started, make sure that you are able to build the framework on your operating system:
+* [Linux (Ubuntu)](https://github.com/smistad/FAST/wiki/Linux-instructions)
+* [Windows](https://github.com/smistad/FAST/wiki/Windows-instructions)
+* [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-instructions)
+
+Importing data
+--------------------------------
+
+```cpp
+MetaImageImporter::pointer importer = MetaImageImporter::New();
+importer->setFilename("xx");
+Image::pointer image = importer->getOutput();
+importer->update();
+```
+
+Execute an algorithm
+--------------------------------
+
+DeviceManager
+--------------------------------
+
+Visualize data
+--------------------------------
+
+Export data
+--------------------------------
+
+Extending FAST
+--------------------------------
+* Create your own algorithm in FAST
+* Create your own data importer in FAST
+* Create your own data exporter in FAST
+* Create your own renderer in FAST
