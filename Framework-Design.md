@@ -13,6 +13,22 @@ The libraries in this layer consist of:
 * OpenCL Utility Library - Ease the use of OpenCL
 * GLEW - Ease the use of OpenGL
 * Qt - Cross-platform GUI for visualization
+* Boost - C++ utility library
+
+
+Next is the core of the framework which enables all of the described features in the previous section.
+The framework is split into several groups:
+
+* Data objects - Objects for images, volumes and tracking data which enables the synchronized processing of these data on a set of heterogeneous devices.
+* Importers/Exporters - Data import and export adapters for different formats such as metaimage, raw, ITK and VTK.
+* Streamers - Objects that enable streaming of data
+* Algorithms - A set of commonly used algorithms.
+* Visualization - A set of renderers such as surface, volume and slice renderers.
+* Benchmarks - Mechanisms for measuring, assimilating and reporting the runtime of all operations in the framework.
+* Tests - A set of tests for the framework which ensures that all parts of the framework are working properly.
+
+Finally, on top is the application.
+The framework may be both a 1) stand-alone application which enables benchmarking and tests of a heterogeneous system and 2) an external library/framework for another medical image computing application.
 
 
 The execution pipeline
