@@ -40,6 +40,18 @@ This entails that each processing step is first linked together to form a pipeli
 * Explicitly by calling the update method on a object in the pipeline.
 * Implicitly with a visualization/renderer which will call update on its input data repeatedly several times per second given by its framerate.
 
+The pipeline consist of two types of objcets: Process objects and data object, which extends the abstract base classes ProcessObject and DataObject respectively.
+
+A data object has always exactly one parent object while a process object may have zero, one or several parent data objects.
+
+The data objects have an internal timestamp (positive integer) which is always updated when the data is changed.
+Each process object that has parent data objects has a list of timestamps for each parent data object representing which version of the data objects was used the last time the process object was executed.
+In addition each process object has a flag indicating whether it has been modified or not. This could be a parameter or input change.
+
+When the update method is called on a process object it will first call update on all its parent data objects which again will call update on their parent process objects. Thus update will be called on all object backwards in the pipeline until a process object with no parent data is encountered (i.e. an importer object).
+
+If a process object is either modified or one of its parent data objects have changed timestamps the object will re-execute by calling its execute method.
+
 Data organization on heterogeneous devices
 ------------------------------------
 
