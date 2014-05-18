@@ -31,7 +31,26 @@ DeviceManager
 Visualize data
 --------------------------------
 
+```cpp
+ImageRenderer::pointer renderer = ImageRenderer::New();
+renderer->setInput(filteredImage);
+
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+```
+
 Export data
+--------------------------------
+
+```cpp
+ImageExporter::pointer exporter = ImageExporter::New();
+exporter->setFilename("image.jpg");
+exporter->setInput(filteredImage);
+exporter->update();
+```
+
+Streaming data through a pipeline
 --------------------------------
 
 Extending FAST
