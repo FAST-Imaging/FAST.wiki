@@ -1,16 +1,17 @@
 This page contains a detailed description of the design of FAST.
 
 Overall design
-======================================
+------------------------------------
 
 The framework will consist of six main layers as illustrated with colors in figure X.
 The first bottom layer consist of the actual hardware, i.e. the CPUs and GPUs with all of its memory.
 The second layer consist of drivers for this hardware and are provided by the hardware manufacturers.
 Next is the library layer in turquoise which consist of several libraries that are needed in the framework.
 The libraries in this layer consist of:
+
 * OpenCL - Enables parallel programming of heterogeneous systems
-* OpenGL - Enables cross-platform visualization
 * OpenCL Utility Library - Ease the use of OpenCL
+* OpenGL - Enables cross-platform visualization
 * GLEW - Ease the use of OpenGL
 * Qt - Cross-platform GUI for visualization
 * Boost - C++ utility library
@@ -19,7 +20,7 @@ The libraries in this layer consist of:
 Next is the core of the framework which enables all of the described features in the previous section.
 The framework is split into several groups:
 
-* Data objects - Objects for images, volumes and tracking data which enables the synchronized processing of these data on a set of heterogeneous devices.
+* Data objects - Objects for image (both static and dynamic) and tracking data which enables the synchronized processing of these data on a set of heterogeneous devices.
 * Importers/Exporters - Data import and export adapters for different formats such as metaimage, raw, ITK and VTK.
 * Streamers - Objects that enable streaming of data
 * Algorithms - A set of commonly used algorithms.
@@ -32,13 +33,15 @@ The framework may be both a 1) stand-alone application which enables benchmarkin
 
 
 The execution pipeline
-======================================
+------------------------------------
 
 Data organization on heterogeneous devices
-======================================
+------------------------------------
 
 Concurrent data streaming
-======================================
+------------------------------------
 
 Visualization
-======================================
+------------------------------------
+
+One window can contain many views which may contain several renderers.
