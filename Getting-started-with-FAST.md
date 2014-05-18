@@ -28,6 +28,16 @@ filter->update();
 DeviceManager
 --------------------------------
 
+Export data
+--------------------------------
+
+```cpp
+ImageExporter::pointer exporter = ImageExporter::New();
+exporter->setFilename("image.jpg");
+exporter->setInput(filteredImage);
+exporter->update();
+```
+
 Visualize data
 --------------------------------
 
@@ -40,15 +50,6 @@ window->addRenderer(renderer);
 window->runMainLoop();
 ```
 
-Export data
---------------------------------
-
-```cpp
-ImageExporter::pointer exporter = ImageExporter::New();
-exporter->setFilename("image.jpg");
-exporter->setInput(filteredImage);
-exporter->update();
-```
 
 Streaming data through a pipeline
 --------------------------------
