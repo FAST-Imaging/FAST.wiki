@@ -42,7 +42,7 @@ This entails that each processing step is first linked together to form a pipeli
 
 The pipeline consist of two types of objcets: Process objects and data object, which extends the abstract base classes ProcessObject and DataObject respectively.
 
-A data object has always exactly one parent object while a process object may have zero, one or several parent data objects.
+A data object contains data and has always exactly one parent object while a process objects is an object that performs processing and may have zero, one or several parent data objects.
 
 The data objects have an internal timestamp (positive integer) which is always updated when the data is changed.
 Each process object that has parent data objects has a list of timestamps for each parent data object representing which version of the data objects was used the last time the process object was executed.
@@ -52,8 +52,26 @@ When the update method is called on a process object it will first call update o
 
 If a process object is either modified or one of its parent data objects have changed timestamps the object will re-execute by calling its execute method.
 
+Thus each process object will implement its own execute method while the update method is the same for each process object.
+
 Data organization on heterogeneous devices
 ------------------------------------
+
+Data organization and synchronization is one of the key components in this framework as everything will be built on top of it. 
+First off, image data is represented by an object called Image. These image objects represents an image on all devices and its data is guaranteed to be coherent on any devices after being altered. I.e. if an image is changed on one device it will also be changed on the other devices before the data is used on those devices.
+
+**Data import and export**
+
+**Images of different data types**
+
+**Data access**
+
+**Data change**
+
+**Data removal**
+
+**Memory usage**
+
 
 Concurrent data streaming
 ------------------------------------
