@@ -35,6 +35,11 @@ The framework may be both a 1) stand-alone application which enables benchmarkin
 The execution pipeline
 ------------------------------------
 
+FAST uses a demand-driven execution pipeline similar to what is used in ITK and VTK.
+This entails that each processing step is first linked together to form a pipeline and that it does not execute until some object requests data through an update call on one of the processing objects. This can currently be done in two ways:
+* Explicitly by calling the update method on a object in the pipeline.
+* Implicitly with a visualization/renderer which will call update on its input data repeatedly several times per second given by its framerate.
+
 Data organization on heterogeneous devices
 ------------------------------------
 
