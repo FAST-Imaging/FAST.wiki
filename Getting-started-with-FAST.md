@@ -16,6 +16,15 @@ importer->update();
 Execute an algorithm
 --------------------------------
 
+```cpp
+GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
+filter->setStandardDeviation(1.5);
+filter->setMaskSize(3);
+filter->setInput(image);
+Image::pointer filteredImage = filter->getOutput();
+filter->update();
+```
+
 DeviceManager
 --------------------------------
 
