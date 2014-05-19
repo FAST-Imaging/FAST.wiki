@@ -6,6 +6,11 @@ Before getting started, make sure that you are able to build the framework on yo
 **Contents**
 * [Importing data](#importing-data)
 * [Execute an algorithm](#execute-an-algorithm)
+* [Device manager](#device-manager)
+* [Export data](#export-data)
+* [Visualize data](#visualize-data)
+* [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
+* [Extending FAST](#extending-fast)
 
 ***
 
@@ -26,7 +31,7 @@ The first line creates a new MetaImageImporter object and a smart pointer (::poi
 The third line retrieves a smart pointer to the image which the importer creates after being executed.
 Finally, the last line importer->update() triggers the execution of the pipeline which in this case only consist of one import operation.
 
-Below are several other examples of using the other importers in FAST.
+Below are examples of using the other importers in FAST.
 
 **Image (.jpg, .png etc.)**
 ```C++
