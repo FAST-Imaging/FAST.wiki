@@ -6,6 +6,7 @@ This page contains a detailed description of the design of FAST.
 * [Data organization on heterogeneous devices](#data-organization-on-heterogeneous-devices)
 * [Concurrent data streaming](#concurrent-data-streaming)
 * [Visualization](#visualization)
+* [Tests](#tests)
 
 ***
 
