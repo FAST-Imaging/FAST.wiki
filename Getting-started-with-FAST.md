@@ -78,6 +78,28 @@ filter->update();
 
 Device manager
 --------------------------------
+A device is a processor (CPU or GPU) and its memory on a given system.
+All image data has to be stored on some device and all algorithms have to be executed on a device.
+When no device is specified to the importers or algorithms, the device manager is used to request a default device.
+The default device can also be changed.
+This is done using the DeviceManager object which is a singleton like this:
+```C++
+// Get a GPU device and set it as the default device
+DeviceManager& deviceManager = DeviceManager::getInstance();
+deviceManager.setDefaultDevice(deviceManager.getOneGPUDevice());
+```
+
+Which device is to be used for a processing object in a pipeline can also be set explicitly like this:
+```C++
+DeviceManager& deviceManager = DeviceManager::getInstance();
+OpenCLDevice device = deviceManager.getOneGPUDevice());
+
+GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
+filter->setDevice(device); // Specify the device which the filter should be executed on
+filter->setInput(image);
+Image::pointer filteredImage = filter->getOutput();
+filter->update();
+```
 
 Export data
 --------------------------------
