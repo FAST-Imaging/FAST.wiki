@@ -1,7 +1,7 @@
 Before getting started, make sure that you are able to build the framework on your operating system:
 * [Linux (Ubuntu)](https://github.com/smistad/FAST/wiki/Linux-instructions)
 * [Windows](https://github.com/smistad/FAST/wiki/Windows-instructions)
-* [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-instructions)
+* [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-OS-X-instructions)
 
 **Contents**
 * [Importing data](#importing-data)
@@ -230,7 +230,7 @@ int main() {
 Streaming data through a pipeline
 --------------------------------
 
-FAST also supports executing a pipeline of streams of data.
+FAST also supports executing a pipeline on streams of data.
 Data streams in this context can be real-time images from an ultrasound probe or a series of images stored on disk.
 Streams of images are created using Streamer objects which creates a DynamicImage object which can be sent to algorithms and renderers.
 

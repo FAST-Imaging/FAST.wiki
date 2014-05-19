@@ -7,6 +7,6 @@ A detailed description of the framework design can be found [here](https://githu
 To setup and build the framework, see the instructions for your operating system:
 * [Linux (Ubuntu)](https://github.com/smistad/FAST/wiki/Linux-instructions)
 * [Windows](https://github.com/smistad/FAST/wiki/Windows-instructions)
-* [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-instructions)
+* [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-OS-X-instructions)
 
 To start using the framework, see the [Getting started with FAST](https://github.com/smistad/FAST/wiki/Getting-started-with-FAST) guide.
