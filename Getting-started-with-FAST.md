@@ -94,7 +94,7 @@ Which device is to be used for a processing object in a pipeline can also be set
 
 ```C++
 DeviceManager& deviceManager = DeviceManager::getInstance();
-OpenCLDevice device = deviceManager.getOneGPUDevice());
+ExecutionDevice::pointer device = deviceManager.getOneGPUDevice());
 
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setDevice(device); // Specify the device which the filter should be executed on
@@ -106,12 +106,31 @@ filter->update();
 Export data
 --------------------------------
 
+Image data in FAST can also be exported:
+
+**Image (.jpg, .png etc)**
 ```C++
 ImageExporter::pointer exporter = ImageExporter::New();
 exporter->setFilename("image.jpg");
-exporter->setInput(filteredImage);
+exporter->setInput(image);
 exporter->update();
 ```
+
+**MetaImage (.mhd)**
+```C++
+MetaImageExporter::pointer exporter = MetaImageExporter::New();
+exporter->setFilename("image.mhd");
+exporter->setInput(image);
+exporter->update();
+```
+
+**VTK**
+
+TODO
+
+**ITK**
+
+TODO
 
 Visualize data
 --------------------------------
