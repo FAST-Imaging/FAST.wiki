@@ -9,7 +9,7 @@ Before getting started, make sure that you are able to build the framework on yo
 * [Device manager](#device-manager)
 * [Export data](#export-data)
 * [Visualize data](#visualize-data)
-* [A simple pipeline](#a-simple-pipeline)
+* [Complete example of a simple pipeline](#complete-example-of-a-simple-pipeline)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
 * [Extending FAST](#extending-fast)
 
