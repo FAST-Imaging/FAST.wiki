@@ -6,12 +6,19 @@ Before getting started, make sure that you are able to build the framework on yo
 Importing data
 --------------------------------
 
+Image data is imported to FAST using importer objects.
+
+Below is one example of importing an image stored as a metaimage (.mhd):
+
 ```C++
 MetaImageImporter::pointer importer = MetaImageImporter::New();
 importer->setFilename("xx");
 Image::pointer image = importer->getOutput();
 importer->update();
 ```
+The first line creates a new MetaImageImporter object and a smart pointer (::pointer) to that object and the second line sets the filename of the file to open.
+The third line retrieves a smart pointer to the image which the importer creates after being executed.
+Finally, the last line importer->update() triggers the execution of the pipeline which in this case only consist of one import operation.
 
 Execute an algorithm
 --------------------------------
