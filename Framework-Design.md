@@ -174,4 +174,6 @@ Four different types of renderers is available in the framework (the first three
 Tests
 ------------------------------------
 
+FAST also comes with a large set of unit and system tests, these are all located in the Tests folder and use data which can be downloaded separatly.
+The testing framework [Catch](https://github.com/philsquared/Catch) is used which only consist of a single header file (catch.hpp).
 
