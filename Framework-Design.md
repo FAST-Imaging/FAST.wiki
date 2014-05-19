@@ -150,8 +150,25 @@ Concurrent data streaming
 Visualization
 ------------------------------------
 
+Currently, the framework only has one type of window called SimpleWindow which contains one View while a View can contain several renderers.
+
+The Qt framework is chosen as the graphical user interface (GUI) because:
+* Popular C++ framework, also in the medical domain.
+* Cross-platform. Supports Windows, Linux and Mac.
+* Supports multi-threading. (However, the Qt main/event loop is limited to be run in the main thread)
+* Allows creating widgets (QGLWidget) that can be rendered to directly by OpenGL.
+* Supports event handling (keyboard and mouse).
+* Enables creation of simple forms and buttons.
+* Object oriented (C++).
+
+Four different types of renderers is available in the framework (the first three are for 3D images, while the last one is for 2D images):
+* Surface renderer - Extracts a surface from a volume using the marching cubes algorithm and a threshold parameter. The surface is a triangle mesh which is displayed with OpenGL.
+* Slice renderer - Extracts data from a volume in an arbitrary plane using trilinear interpolation.
+* Volume renderer - Creates an image of a volume using ray casting.
+* Image renderer - For displaying 2D images.
+
+
 Tests
 ------------------------------------
 
 
-One window can contain many views which may contain several renderers.
