@@ -6,7 +6,7 @@ Before getting started, make sure that you are able to build the framework on yo
 Importing data
 --------------------------------
 
-```cpp
+```C++
 MetaImageImporter::pointer importer = MetaImageImporter::New();
 importer->setFilename("xx");
 Image::pointer image = importer->getOutput();
@@ -16,7 +16,7 @@ importer->update();
 Execute an algorithm
 --------------------------------
 
-```cpp
+```C++
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setStandardDeviation(1.5);
 filter->setMaskSize(3);
@@ -31,7 +31,7 @@ DeviceManager
 Export data
 --------------------------------
 
-```cpp
+```C++
 ImageExporter::pointer exporter = ImageExporter::New();
 exporter->setFilename("image.jpg");
 exporter->setInput(filteredImage);
@@ -41,7 +41,7 @@ exporter->update();
 Visualize data
 --------------------------------
 
-```cpp
+```C++
 ImageRenderer::pointer renderer = ImageRenderer::New();
 renderer->setInput(filteredImage);
 
