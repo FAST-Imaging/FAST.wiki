@@ -114,6 +114,7 @@ These objects are created by calling one of the following methods on the Image o
 * getOpenCLImageAccess2D()
 * getOpenCLImageAccess3D()
 * getImageAccess()
+
 Arguments to these methods are which device wants to access the image and what type of access is desired (Read-only or Read-and-write).
 From these objects an OpenCL Image (texture on a GPU) or Buffer object can retrieved which is needed to perform OpenCL computations on the image or pointer to main memory can be request for doing processing on the CPU using C++.
 The DataAccess objects also have methods for releasing the access, thus enabling other devices to perform write operations on the image.
