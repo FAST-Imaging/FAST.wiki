@@ -227,9 +227,33 @@ int main() {
 }
 ```
 
-
 Streaming data through a pipeline
 --------------------------------
+
+FAST also supports executing a pipeline of streams of data.
+Data streams in this context can be real-time images from an ultrasound probe or a series of images stored on disk.
+Streams of images are created using Streamer objects which creates a DynamicImage object which can be sent to algorithms and renderers.
+
+In the example below, MetaImage images with the name image_0.mhd, image_1.mhd, image_2.mhd and so on will be streamed to the default device, then processed with the GaussianSmoothingFilter and visualized with the ImageRenderer.
+```C++
+// Set up streamer
+MetaImageStreamer::pointer streamer = MetaImageImporter::New();
+streamer->setFilenameFormat("image_#.mhd");
+DynamicImage dynamicImage = streamer->getOutput();
+
+// Filter the image
+GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
+filter->setStandardDeviation(1.5);
+filter->setInput(dynamicImage);
+
+// Render filtered image
+ImageRenderer::pointer renderer = ImageRenderer::New();
+renderer->setInput(filter->getOutput());
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+}
+```
 
 Extending FAST
 --------------------------------
