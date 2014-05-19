@@ -128,6 +128,17 @@ This is ensure that the user doesn't have multiple access to one image object at
 
 **Data change**
 
+Every time an image is changed on a device, the change should be reflected on the other devices as well.
+However, this doesn't have to be done immediately after the change is finished.
+The updating of data can be done the next time the data is requested on another device.
+This is often referred to as lazy loading.
+The benefit of lazy loading is that the number of data transfers can be reduced.
+However, the drawback is that there will be a transfer cost the next time some processing has to be performed on another device which doesn't have the updated data.
+
+Thus, each image object has a set of flags indicating whether the data (in the form of OpenCL buffers and images and data array) is up to date for each device.
+When one device has changed some data, these are set to false for all devices except the device in which the change was performed.
+Next time the data is requested on a device, the flag is checked and if is false a data transfer will start and the flag will be set to true for that device.
+
 **Data removal**
 
 **Memory usage**
@@ -138,5 +149,9 @@ Concurrent data streaming
 
 Visualization
 ------------------------------------
+
+Tests
+------------------------------------
+
 
 One window can contain many views which may contain several renderers.
