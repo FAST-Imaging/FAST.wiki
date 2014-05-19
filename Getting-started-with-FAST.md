@@ -72,7 +72,7 @@ Image::pointer filteredImage = filter->getOutput();
 filter->update();
 ```
 
-DeviceManager
+Device manager
 --------------------------------
 
 Export data
@@ -88,6 +88,9 @@ exporter->update();
 Visualize data
 --------------------------------
 
+Visualizing image data in FAST is done using renderer objects and these renderer objects have to be added to a window.
+Here is an example of creating a ImageRenderer object (for rendering 2D images) and a SimpleWindow object:
+
 ```C++
 ImageRenderer::pointer renderer = ImageRenderer::New();
 renderer->setInput(filteredImage);
@@ -97,10 +100,14 @@ window->addRenderer(renderer);
 window->runMainLoop();
 ```
 
+The final call, runMainLoop will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
+Any code after the runMainLoop call will not execute until the window has been closed (which can be done by pressing Q or Escape).
+
 A simple pipeline
 --------------------------------
 Below is a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
-Note that no update calls are performed here. The runMainLoop method will call update on the pipeline which will trigger the execution of the hole pipeline.
+Note that there are no explicit update calls here. 
+The runMainLoop method will call update on the pipeline which will trigger the execution of the whole pipeline.
 Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
 
 ```C++
