@@ -148,6 +148,18 @@ Next time the data is requested on a device, the flag is checked and if is false
 Concurrent data streaming
 ------------------------------------
 
+Streamers are objects that provide access to dynamic image data (i.e. a stream of images).
+This can be for instance real-time images from an ultrasound probe or a series of images stored on disk.
+The output of streamer objects is an object called DynamicImage which has a method called getNextFrame() which returns an Image object.
+The streamers read image data into the DynamicImage in a separate thread so that processing and data streaming can be performed concurrently.
+
+Currently, only two streamers have been implemented: MetaImageStreamer and ImageStreamer which both read images from disk.
+
+Streamers have three different streaming modes:
+* STREAMING_MODE_NEWEST_FRAME_ONLY - This will only keep the newest frame in the DynamicImage object. So that its size is always 1.
+* STREAMING_MODE_PROCESS_ALL_FRAMES - This will keep all frames in the DynamicImage object, but will remove the frame from the object after it has been returned by the getNextFrame() method.
+* STREAMING_MODE_STORE_ALL_FRAMES - This will store all frames in the DynamicImage object.
+
 Visualization
 ------------------------------------
 
