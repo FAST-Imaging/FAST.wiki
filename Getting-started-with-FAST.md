@@ -83,6 +83,7 @@ All image data has to be stored on some device and all algorithms have to be exe
 When no device is specified to the importers or algorithms, the device manager is used to request a default device.
 The default device can also be changed.
 This is done using the DeviceManager object which is a singleton like this:
+
 ```C++
 // Get a GPU device and set it as the default device
 DeviceManager& deviceManager = DeviceManager::getInstance();
@@ -90,6 +91,7 @@ deviceManager.setDefaultDevice(deviceManager.getOneGPUDevice());
 ```
 
 Which device is to be used for a processing object in a pipeline can also be set explicitly like this:
+
 ```C++
 DeviceManager& deviceManager = DeviceManager::getInstance();
 OpenCLDevice device = deviceManager.getOneGPUDevice());
@@ -169,29 +171,38 @@ window->runMainLoop();
 
 TODO
 
-A simple pipeline
+Complete example of a simple pipeline
 --------------------------------
-Below is a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
+Below is a complete example of a program with a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
 Note that there are no explicit update calls here. 
 The runMainLoop method will call update on the pipeline which will trigger the execution of the whole pipeline.
 Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
 
 ```C++
-// Import image
-ImageImporter::pointer importer = ImageImporter::New();
-importer->setFilename("someimage.jpg");
+#include "ImageImporter.hpp"
+#include "GaussianSmoothingFilter.hpp"
+#include "ImageRenderer.hpp"
+#include "SimpleWindow.hpp"
 
-// Filter the image
-GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
-filter->setStandardDeviation(1.5);
-filter->setInput(importer->getOutput());
+using namespace fast;
 
-// Render filtered image
-ImageRenderer::pointer renderer = ImageRenderer::New();
-renderer->setInput(filter->getOutput());
-SimpleWindow::pointer window = SimpleWindow::New();
-window->addRenderer(renderer);
-window->runMainLoop();
+int main() {
+    // Import image
+    ImageImporter::pointer importer = ImageImporter::New();
+    importer->setFilename("someimage.jpg");
+
+    // Filter the image
+    GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
+    filter->setStandardDeviation(1.5);
+    filter->setInput(importer->getOutput());
+
+    // Render filtered image
+    ImageRenderer::pointer renderer = ImageRenderer::New();
+    renderer->setInput(filter->getOutput());
+    SimpleWindow::pointer window = SimpleWindow::New();
+    window->addRenderer(renderer);
+    window->runMainLoop();
+}
 ```
 
 
