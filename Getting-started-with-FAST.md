@@ -20,6 +20,33 @@ The first line creates a new MetaImageImporter object and a smart pointer (::poi
 The third line retrieves a smart pointer to the image which the importer creates after being executed.
 Finally, the last line importer->update() triggers the execution of the pipeline which in this case only consist of one import operation.
 
+Below are several other examples of using the other importers in FAST.
+**Image (.jpg, .png etc.)**
+```C++
+ImageImporter::pointer importer = ImageImporter::New();
+importer->setFilename("xx");
+Image::pointer image = importer->getOutput();
+importer->update();
+```
+
+**VTK Image**
+```C++
+VTKImageImporter::pointer importer = VTKImageImporter::New();
+importer->setInput(vtkImage);
+Image::pointer image = importer->getOutput();
+importer->update();
+```
+where the variable vtkImage is a VTK image.
+
+**ITK Image**
+```C++
+ITKImageImporter<ImageType>::pointer importer = ITKImageImporter<ImageType>::New();
+importer->setInput(itkImage);
+Image::pointer image = importer->getOutput();
+importer->update();
+```
+
+
 Execute an algorithm
 --------------------------------
 
