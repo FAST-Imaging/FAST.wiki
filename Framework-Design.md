@@ -109,17 +109,20 @@ To facilitate this, several DataAccess objects are introduced:
 * OpenCLImageAccess3D - provides access to an OpenCL 3D image object. Not valid for 2D images.
 * ImageAccess - provides access to an data array (void *) on the host. The pixels are stored as x+y*width (2D) and x+y*width+z*width*height (3D).
 
-These objects are created by calling \textit{getAccess} methods on the Image object.
-Arguments to this method are which device wants to access the image and what type of access is desired (Read-only or Read-and-write).
+These objects are created by calling one of the following methods on the Image object:
+* getOpenCLBufferAccess()
+* getOpenCLImageAccess2D()
+* getOpenCLImageAccess3D()
+* getImageAccess()
+Arguments to these methods are which device wants to access the image and what type of access is desired (Read-only or Read-and-write).
 From these objects an OpenCL Image (texture on a GPU) or Buffer object can retrieved which is needed to perform OpenCL computations on the image or pointer to main memory can be request for doing processing on the CPU using C++.
 The DataAccess objects also have methods for releasing the access, thus enabling other devices to perform write operations on the image.
 The access will also be released in the destructor of this object to avoid programmers creating a deadlock.
 When the access is released, the OpenCL Image/Buffer object pointer is invalidated to ensure that the program can no longer manipulate the data.
 However, this does not delete the actual data on the device.
-When access to an object is requested, the framework should check that any previous access objects have been released.
+When access to an object is requested, the framework will check that any previous access objects has been released.
 If not an exception should be thrown.
 This is ensure that the user doesn't have multiple access to one image object at the same time.
-
 
 
 **Data change**
