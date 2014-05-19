@@ -89,6 +89,21 @@ Visualize data
 --------------------------------
 
 ```C++
+ImageRenderer::pointer renderer = ImageRenderer::New();
+renderer->setInput(filteredImage);
+
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+```
+
+A simple pipeline
+--------------------------------
+Below is a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
+Note that no update calls are performed here. The runMainLoop method will call update on the pipeline which will trigger the execution of the hole pipeline.
+Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
+
+```C++
 // Import image
 ImageImporter::pointer importer = ImageImporter::New();
 importer->setFilename("someimage.jpg");
@@ -101,19 +116,6 @@ filter->setInput(importer->getOutput());
 // Render filtered image
 ImageRenderer::pointer renderer = ImageRenderer::New();
 renderer->setInput(filter->getOutput());
-SimpleWindow::pointer window = SimpleWindow::New();
-window->addRenderer(renderer);
-window->runMainLoop();
-```
-
-A simple pipeline
---------------------------------
-
-```C++
-
-ImageRenderer::pointer renderer = ImageRenderer::New();
-renderer->setInput(filteredImage);
-
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
 window->runMainLoop();
