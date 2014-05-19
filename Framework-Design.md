@@ -150,8 +150,6 @@ Concurrent data streaming
 Visualization
 ------------------------------------
 
-Currently, the framework only has one type of window called SimpleWindow which contains one View while a View can contain several renderers.
-
 The Qt framework is chosen as the graphical user interface (GUI) because:
 * Popular C++ framework, also in the medical domain.
 * Cross-platform. Supports Windows, Linux and Mac.
@@ -160,6 +158,11 @@ The Qt framework is chosen as the graphical user interface (GUI) because:
 * Supports event handling (keyboard and mouse).
 * Enables creation of simple forms and buttons.
 * Object oriented (C++).
+
+
+Currently, the framework only has one type of window called SimpleWindow which contains one View while a View can contain several renderers.
+All windows will be implemented using a QWidget, while the View object is based on the QGLWidget which is a widget that may be rendered to by OpenGL.
+The renderers does the actual renderering of images.
 
 Four different types of renderers is available in the framework (the first three are for 3D images, while the last one is for 2D images):
 * Surface renderer - Extracts a surface from a volume using the marching cubes algorithm and a threshold parameter. The surface is a triangle mesh which is displayed with OpenGL.
