@@ -9,6 +9,7 @@ Before getting started, make sure that you are able to build the framework on yo
 * [Device manager](#device-manager)
 * [Export data](#export-data)
 * [Visualize data](#visualize-data)
+* [A simple pipeline](#a-simple-pipeline)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
 * [Extending FAST](#extending-fast)
 
@@ -88,6 +89,28 @@ Visualize data
 --------------------------------
 
 ```C++
+// Import image
+ImageImporter::pointer importer = ImageImporter::New();
+importer->setFilename("someimage.jpg");
+
+// Filter the image
+GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
+filter->setStandardDeviation(1.5);
+filter->setInput(importer->getOutput());
+
+// Render filtered image
+ImageRenderer::pointer renderer = ImageRenderer::New();
+renderer->setInput(filter->getOutput());
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+```
+
+A simple pipeline
+--------------------------------
+
+```C++
+
 ImageRenderer::pointer renderer = ImageRenderer::New();
 renderer->setInput(filteredImage);
 
