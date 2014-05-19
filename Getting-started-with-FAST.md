@@ -174,6 +174,9 @@ TODO
 Complete example of a simple pipeline
 --------------------------------
 Below is a complete example of a program with a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
+First, all the needed header files are included.
+Next is the line which tells the program to use the namespace fast which all objects in FAST are created in.
+Below that is the main method which sets up the pipeline.
 Note that there are no explicit update calls here. 
 The runMainLoop method will call update on the pipeline which will trigger the execution of the whole pipeline.
 Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
