@@ -63,6 +63,10 @@ importer->update();
 Execute an algorithm
 --------------------------------
 
+The following example executes the Gaussian smoothing filter algorithm which blurs an image.
+The algorithm has two parameters: standard deviation of the Gaussian and the mask size to use for the convolution.
+In addition, the algorithm needs an input image.
+
 ```C++
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setStandardDeviation(1.5);
