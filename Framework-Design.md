@@ -67,11 +67,32 @@ Data organization on heterogeneous devices
 ------------------------------------
 
 Data organization and synchronization is one of the key components in this framework as everything will be built on top of it. 
-First off, image data is represented by an object called Image. These image objects represents an image on all devices and its data is guaranteed to be coherent on any devices after being altered. I.e. if an image is changed on one device it will also be changed on the other devices before the data is used on those devices.
+First off, image data is represented by an object called Image which are used for both 2D and 3D image data. 
+These image objects represents an image on all devices and its data is guaranteed to be coherent on any devices after being altered. 
+I.e. if an image is changed on one device it will also be changed on the other devices before the data is used on those devices.
 
 **Data import and export**
 
+Data can be imported and exported to and from the framework in several different forms such as:
+* ITK image
+* VTK image
+* Metaimage (.mhd and .raw)
+* Image file (.jpg, .png etc.)
+Image data can also be created as an empty image with a specified size and data type.
+
 **Images of different data types**
+
+Medical images are represented in different formats.
+Some common examples are: Ultrasound (unsigned 8 bit integer), CT (signed/unsigned 16 bit integer) and MR (unsigned 16 bit integer).
+
+The framework currently supports the following data formats for images:
+* TYPE_FLOAT - 32 bit floating point number
+* TYPE_UINT8 - 8 bit unsigned integer
+* TYPE_INT8 - 8 bit signed integer
+* TYPE_UINT16 - 16 bit unsigned integer
+* TYPE_INT16 - 16 bit signed integer
+
+An image can also have multiple channels, or components, and currently 1-4 channels are supported.
 
 **Data access**
 
