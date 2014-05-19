@@ -1,0 +1,1 @@
+This page is a tutorial on how to create your own algorithm in FAST.
