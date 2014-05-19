@@ -93,7 +93,7 @@ Here is an example of creating a ImageRenderer object (for rendering 2D images) 
 
 ```C++
 ImageRenderer::pointer renderer = ImageRenderer::New();
-renderer->setInput(filteredImage);
+renderer->setInput(image);
 
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
@@ -102,6 +102,46 @@ window->runMainLoop();
 
 The final call, runMainLoop will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
 Any code after the runMainLoop call will not execute until the window has been closed (which can be done by pressing Q or Escape).
+
+
+Below are examples of using the other renderers in FAST.
+
+**SliceRenderer**
+
+This object renders an orthogonal slice of 3D image. 
+Which plane and which slice to renderer get be set with the methods setSlicePlane() and setSliceToRender().
+
+```C++
+SliceRenderer::pointer renderer = SliceRenderer::New();
+renderer->setInput(image);
+renderer->setSlicePlane(PLANE_Z);
+renderer->setSliceToRender(20);
+
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+```
+
+**SurfaceRenderer**
+
+The SurfaceRenderer performs the marching cubes algorithm to create a surface of objects in a 3D image.
+This is done using a threshold value which can be set through the setThreshold() method.
+Any voxels which has an intensity value below the threshold is considered to be inside the object and voxels with intensity above is considered to be outside.
+A surface is then created between voxels which are inside and outside of the object.
+
+```C++
+SurfaceRenderer::pointer renderer = SurfaceRenderer::New();
+renderer->setInput(image);
+renderer->setThreshold(50);
+
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->runMainLoop();
+```
+
+**VolumeRenderer**
+
+TODO
 
 A simple pipeline
 --------------------------------
