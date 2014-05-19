@@ -3,6 +3,12 @@ Before getting started, make sure that you are able to build the framework on yo
 * [Windows](https://github.com/smistad/FAST/wiki/Windows-instructions)
 * [Mac OS X](https://github.com/smistad/FAST/wiki/Mac-instructions)
 
+**Contents**
+* [Importing data](#importing-data)
+* [Execute an algorithm](#execute-an-algorithm)
+
+***
+
 Importing data
 --------------------------------
 
@@ -21,6 +27,7 @@ The third line retrieves a smart pointer to the image which the importer creates
 Finally, the last line importer->update() triggers the execution of the pipeline which in this case only consist of one import operation.
 
 Below are several other examples of using the other importers in FAST.
+
 **Image (.jpg, .png etc.)**
 ```C++
 ImageImporter::pointer importer = ImageImporter::New();
