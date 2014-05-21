@@ -1,6 +1,6 @@
 FAST (Framework for Heterogeneous Medical Image Computing) is an open-source cross-platform framework with the main goal of making it easier to do processing and visualization of medical images on heterogeneous systems (CPU+GPU).
 
-A detailed description of the framework design can be found [here](https://github.com/smistad/FAST/wiki/Framework-Design)
+A detailed description of the framework design can be found [here](https://github.com/smistad/FAST/wiki/Framework-Design).
 
 ***
 
