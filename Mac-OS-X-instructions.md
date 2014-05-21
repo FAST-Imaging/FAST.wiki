@@ -16,8 +16,21 @@ brew install glew
 
 Download and run the Qt 4 Mac installer from http://qt-project.org/downloads#qt-lib
 
-Install cmake and Xcode (also run Xcode once to set it up)
+Install cmake and Xcode.
+Open Xcode once to make sure it is set up.
+
+**Download the code**
+```
+git clone https://github.com/smistad/FAST.git
+cd FAST
+git submodule init
+git submodule update
+``
 
 **Compile**
 
-Open CMake
+Open CMake and set the source folder to where you put FAST. Press configure.
+Most likely CMake will not be able to find boost so you will have to set the BOOST_ROOT path manually.
+To find out where boost is installed type in the command "brew info boost" in the terminal.
+The path on my system was /usr/local/Cellar/boost/1.53.0.
+In CMake, choose add entry, set name to BOOST_ROOT, type to PATH and set value to the path to where boost is installed. Run configure again.
