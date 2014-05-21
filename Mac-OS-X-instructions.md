@@ -18,6 +18,7 @@ Download and run the Qt 4 Mac installer from http://qt-project.org/downloads#qt-
 
 Install cmake and Xcode.
 Open Xcode once to make sure it is set up.
+Run "xcode-select --install" in your terminal to install the command line tools.
 
 **Download the code**
 ```
