@@ -1,3 +1,6 @@
+Install dependencies
+-----------------------------
+
 Install brew (package manager for OS X, http://brew.sh) using:
 
 ```
