@@ -10,4 +10,4 @@ brew install boost
 brew install glew
 ```
 
-Download the Qt 4 Mac installer from http://qt-project.org/downloads#qt-lib
+Download and run the Qt 4 Mac installer from http://qt-project.org/downloads#qt-lib
