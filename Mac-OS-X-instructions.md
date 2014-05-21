@@ -25,7 +25,7 @@ git clone https://github.com/smistad/FAST.git
 cd FAST
 git submodule init
 git submodule update
-``
+```
 
 **Compile**
 
