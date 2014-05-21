@@ -12,8 +12,9 @@ This page contains a detailed description of the design of FAST.
 
 Overall design
 ------------------------------------
+![Framework diagram](http://idi.ntnu.no/~smistad/framework_diagram.png)
 
-The framework will consist of six main layers as illustrated with colors in figure X.
+The framework will consist of six main layers as illustrated with colors in the figure above.
 The first bottom layer consist of the actual hardware, i.e. the CPUs and GPUs with all of its memory.
 The second layer consist of drivers for this hardware and are provided by the hardware manufacturers.
 Next is the library layer in turquoise which consist of several libraries that are needed in the framework.
