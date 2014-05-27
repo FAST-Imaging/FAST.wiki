@@ -36,8 +36,10 @@ To find out where boost is installed type in the command "brew info boost" in th
 The path on my system was /usr/local/Cellar/boost/1.53.0.
 In CMake, choose add entry, set name to BOOST_ROOT, type to PATH and set value to the path to where boost is installed. Run configure again.
 
-Finally, find out where glew is installed by typing "brew info glew" then set the GLEW_INCLUDE_PATH and GLEW_LIBRARY. On my system they where set to /usr/local/Cellar/glew/1.9.0/include and /usr/local/Cellar/glew/1.9.0/lib/libGLEW.1.9.0.dylib respectively.
+Next, find out where glew is installed by typing "brew info glew" then set the GLEW_INCLUDE_PATH and GLEW_LIBRARY. On my system they where set to /usr/local/Cellar/glew/1.9.0/include and /usr/local/Cellar/glew/1.9.0/lib/libGLEW.1.9.0.dylib respectively.
 
-Finally press configure again and make sure there are no more errors, then press generate.
+If Qt is not found, set the QT_QMAKE_EXECUTABLE path to /usr/bin/qmake.
+
+Finally, press configure again and make sure there are no more errors, then press generate.
 
 Now go the the build directory and type make.
