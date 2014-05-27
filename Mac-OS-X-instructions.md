@@ -2,7 +2,7 @@ This is for Mac OS X Mavericks (10.9)
 
 **Install dependencies**
 
-Install brew (package manager for OS X, http://brew.sh) using:
+First, install brew, which is a package manager for OS X (http://brew.sh) using:
 
 ```
 ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
@@ -14,11 +14,16 @@ brew install boost
 brew install glew
 ```
 
-Download and run the Qt 4 Mac installer from http://qt-project.org/downloads#qt-lib
+Download and run the Qt 4 Mac installer from [http://qt-project.org/downloads#qt-lib](http://qt-project.org/downloads#qt-lib)
 
-Install cmake and Xcode.
+Download and install CMake from [http://www.cmake.org/cmake/resources/software.html](http://www.cmake.org/cmake/resources/software.html).
+
+Download and install Xcode from the App store.
 Open Xcode once to make sure it is set up.
-Run "xcode-select --install" in your terminal to install the command line tools.
+Then run the following command in your terminal to install the command line tools:
+```
+xcode-select --install
+```
 
 **Download the code**
 ```
@@ -26,11 +31,14 @@ git clone https://github.com/smistad/FAST.git
 cd FAST
 git submodule init
 git submodule update
+# Create a build directory
+mkdir build
 ```
 
 **Compile**
 
-Open CMake and set the source folder to where you put FAST. Press configure.
+Open CMake and set the source folder to where you put FAST and the build folder to the build folder that was created inside the FAST folder. Press configure.
+
 Most likely CMake will not be able to find boost so you will have to set the BOOST_ROOT path manually.
 To find out where boost is installed type in the command "brew info boost" in the terminal.
 The path on my system was /usr/local/Cellar/boost/1.53.0.
@@ -42,4 +50,11 @@ If Qt is not found, set the QT_QMAKE_EXECUTABLE path to /usr/bin/qmake.
 
 Finally, press configure again and make sure there are no more errors, then press generate.
 
-Now go the the build directory and type make.
+Now go to the build directory, compile the code and run the tests:
+```
+cd build
+make -j8
+
+# Run the tests
+./Tests/test
+```
