@@ -54,7 +54,7 @@ Now go to the build directory, compile the code and run the tests:
 ```
 cd build
 make -j8
-
-# Run the tests
-./Tests/test
 ```
+
+**Running the tests**
+Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
