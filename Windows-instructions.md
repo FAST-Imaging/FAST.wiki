@@ -1,6 +1,6 @@
 The instuction is for building and compiling the project on Visual Stadio 2010 - 64bit; installing for the other version of Visual Stadio and/or platform models should be the same:
 
-**Install dependencies:**
+**Install dependencies**
 
 Install OpenCL. This is done by downloading the latest display drivers and AMD APP SDK (if you have a AMD card) or CUDA Toolkit (if you have an NVIDIA card).
 
@@ -39,3 +39,6 @@ Then by pushing first 'Configuer' and next 'Generate' bottom of CMake, your solu
 
 Finally you can compile and run the project from inside Visual Stadio
 ```
+
+**Running the tests**
+Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
