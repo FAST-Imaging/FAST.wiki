@@ -12,6 +12,7 @@ Before getting started, make sure that you are able to build the framework on yo
 * [Complete example of a simple pipeline](#complete-example-of-a-simple-pipeline)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
 * [Extending FAST](#extending-fast)
+* [Running the tests](https://github.com/smistad/FAST/wiki/Running-the-tests)
 
 ***
 
