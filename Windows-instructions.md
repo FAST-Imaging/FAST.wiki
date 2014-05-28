@@ -21,7 +21,8 @@ configure.exe
 nmake
 ```
 
-**Compile and run tests:**
+**Compile**
+
 ```bash
 Download the FAST project and open CMake-gui (we used CMake 2.8.7)
 
@@ -41,4 +42,5 @@ Finally you can compile and run the project from inside Visual Stadio
 ```
 
 **Running the tests**
+
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
