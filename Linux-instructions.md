@@ -1,4 +1,4 @@
-**Install dependencies:**
+**Install dependencies**
 
 First, make sure you have all the tools necessary to download and compile the code:
 ```bash
@@ -25,7 +25,7 @@ sudo apt-get install libinsighttoolkit3-dev
 sudo apt-get install libvtk5-dev
 ```
 
-**Compile and run tests:**
+**Compile**
 
 ```bash
 git clone https://github.com/smistad/FAST.git
@@ -37,5 +37,7 @@ cd build
 # Change ON to OFF if VTK and ITK interop is not desired
 cmake ../ -DVTK_INTEROP=ON -DITK_INTEROP=ON 
 make -j8
-./Tests/test
 ```
+
+**Running the tests**
+Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
