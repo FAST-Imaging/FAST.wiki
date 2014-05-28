@@ -1,4 +1,4 @@
-This is for Mac OS X Mavericks (10.9)
+This has been tested on Mac OS X Mavericks (10.9)
 
 **Install dependencies**
 
