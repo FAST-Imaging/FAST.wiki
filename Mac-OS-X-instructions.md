@@ -50,11 +50,12 @@ If Qt is not found, set the QT_QMAKE_EXECUTABLE path to /usr/bin/qmake.
 
 Finally, press configure again and make sure there are no more errors, then press generate.
 
-Now go to the build directory, compile the code and run the tests:
+Now go to the build directory and compile the code:
 ```
 cd build
 make -j8
 ```
 
 **Running the tests**
+
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
