@@ -127,7 +127,14 @@ exporter->update();
 
 **VTK**
 
-TODO
+```C++
+vtkSmartPointer<VTKImageExporter> vtkExporter = VTKImageExporter::New();
+vtkExporter->SetInput(image);
+vtkSmartPointer<vtkImageData> vtkImage = vtkExporter->GetOutput();
+vtkExporter->Update();
+```
+
+where the variable image is an Image::pointer from FAST.
 
 **ITK**
 
