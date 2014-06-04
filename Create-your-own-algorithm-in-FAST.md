@@ -31,9 +31,7 @@ class DoubleFilter : public ProcessObject {
         Image::pointer mInput;
 
         // This is a pointer to the image which will be the output
-        // Note that we here need both a WeakPointer and a regular pointer (::pointer)
-        WeakPointer<Image> mOutput;
-        Image::pointer mOutputTemp;
+        Image::pointer mOutput;
 
         // This is the device to execute the algorithm on
         ExecutionDevice::pointer mDevice;
@@ -56,8 +54,7 @@ DoubleFilter::DoubleFilter() {
     mDevice = DeviceManager::getInstance().getDefaultComputationDevice();
 
     // Create output data
-    mOutputTemp = Image::New();
-    mOutput = mOutputTemp;
+    mOutput= Image::New();
 }
 
 void DoubleFilter::setInput(Image::pointer image) {
@@ -78,17 +75,8 @@ void DoubleFilter::setDevice(ExecutionDevice::pointer device) {
 }
 
 Image::pointer DoubleFilter::getOutput() {
-    // If output has not been returned yet, create a smart pointer and return it
-    if(mOutputTemp.isValid()) {
-        mOutputTemp->setParent(mPtr.lock());
-
-        Image::pointer newSmartPtr;
-        newSmartPtr.swap(mOutputTemp);
-
-        return newSmartPtr;
-    } else {
-        return mOutput.lock();
-    }
+    mOutput->setSource(mPtr.lock());
+    return mOutput;
 }
 
 /*
@@ -112,10 +100,6 @@ void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) {
 void DoubleFilter::execute() {
     if(!mInput.isValid()) {
         throw Exception("No input supplied to GaussianSmoothingFilter");
-    }
-    if(!mOutput.lock().isValid()) {
-        // output object is no longer valid, do nothing
-        return;
     }
 
     Image::pointer input = mInput;
@@ -190,16 +174,6 @@ void DoubleFilter::execute() {
 
     // Update timestamp of the output data
     output->updateModifiedTimestamp();
-}
-```
-
-And the OpenCL code for the filter (DoubleFilter.cl):
-```C
-__kernel void doubleFilter(
-        __global TYPE * input,
-        __global TYPE * output
-        ) {
-    output[get_global_id(0)] = input[get_global_id(0)]*2;
 }
 ```
 
