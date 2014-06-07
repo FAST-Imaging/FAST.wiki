@@ -177,6 +177,16 @@ void DoubleFilter::execute() {
 }
 ```
 
+And the OpenCL kernel code:
+```C
+__kernel void doubleFilter(
+        __global TYPE * input,
+        __global TYPE * output
+        ) {
+    output[get_global_id(0)] = input[get_global_id(0)]*2;
+}
+```
+
 Extending the filter to also handle dynamic image data
 --------------------------------------------------------
 TODO
