@@ -177,7 +177,7 @@ void DoubleFilter::execute() {
 }
 ```
 
-And the OpenCL kernel code:
+And the OpenCL kernel code (DoubleFilter.cl):
 ```C
 __kernel void doubleFilter(
         __global TYPE * input,
