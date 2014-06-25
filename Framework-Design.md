@@ -181,7 +181,7 @@ All windows will be implemented using a QWidget, while the View object is based 
 The renderers does the actual renderering of images.
 
 Four different types of renderers is available in the framework (the first three are for 3D images, while the last one is for 2D images):
-* Surface renderer - Extracts a surface from a volume using the marching cubes algorithm and a threshold parameter. The surface is a triangle mesh which is displayed with OpenGL.
+* Surface renderer - Renders a surface mesh of triangles
 * Slice renderer - Extracts data from a volume in an arbitrary plane using trilinear interpolation.
 * Volume renderer - Creates an image of a volume using ray casting.
 * Image renderer - For displaying 2D images.
