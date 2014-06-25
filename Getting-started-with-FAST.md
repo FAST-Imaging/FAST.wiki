@@ -179,15 +179,12 @@ window->runMainLoop();
 
 **SurfaceRenderer**
 
-The SurfaceRenderer performs the marching cubes algorithm to create a surface of objects in a 3D image.
-This is done using a threshold value which can be set through the setThreshold() method.
-Any voxels which has an intensity value below the threshold is considered to be inside the object and voxels with intensity above is considered to be outside.
-A surface is then created between voxels which are inside and outside of the object.
+The SurfaceRenderer renders a Surface object in the form of triangles.
+A Surface object can be created with the SurfaceExtraction algorithm on a 3D image.
 
 ```C++
 SurfaceRenderer::pointer renderer = SurfaceRenderer::New();
-renderer->setInput(image);
-renderer->setThreshold(50);
+renderer->setInput(surface);
 
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
