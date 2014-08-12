@@ -13,7 +13,7 @@ Next, install the other dependencies (these instructions are for Ubuntu 12.04):
 sudo apt-get install libboost-system1.48-dev libboost-thread1.48-dev libboost-iostreams1.48-dev libboost-chrono1.48-dev
 
 # Install Qt 4
-sduo apt-get install libqt4-dev libqt4-opengl-dev
+sudo apt-get install libqt4-dev libqt4-opengl-dev
 
 # Install GLEW (in newer versions the package might be called just libglew-dev)
 sudo apt-get install libglew1.6-dev 
