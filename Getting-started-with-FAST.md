@@ -95,7 +95,7 @@ Which device is to be used for a processing object in a pipeline can also be set
 
 ```C++
 DeviceManager& deviceManager = DeviceManager::getInstance();
-ExecutionDevice::pointer device = deviceManager.getOneGPUDevice());
+ExecutionDevice::pointer device = deviceManager.getOneGPUDevice();
 
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setDevice(device); // Specify the device which the filter should be executed on
