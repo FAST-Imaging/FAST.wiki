@@ -42,3 +42,22 @@ make -j8
 **Running the tests**
 
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
+
+**Qt 5**
+
+We will be changing from Qt version 4 to 5 soon.
+If your linux distro has packages for qt 5 install those. For instance on ubuntu 14:
+```bash
+sudo apt-get install libqt5widgets5 libqt5opengl5
+```
+If you have an older linux distro that doesn't have qt 5 packages download Qt manually from http://qt-project.org/downloads, install it and when you run cmake set CMAKE_PREFIX_PATH to where you installed Qt. For instance on my system it was like this:
+```bash
+mkdir build
+cd build
+cmake ../source/ -DCMAKE_PREFIX_PATH=/home/smistad/Qt/5.3/gcc_64/
+```
+You might get an error containing something like this: Qt5Gui_EGL_LIBRARY-NOTFOUND
+To fix this error, install EGL and try again:
+```bash
+sudo apt-get install libegl1-mesa-dev
+```
