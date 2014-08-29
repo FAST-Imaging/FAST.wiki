@@ -21,6 +21,13 @@ configure.exe
 nmake
 ```
 
+**Qt 5**
+
+We will be changing from Qt version 4 to 5 soon. To use Qt 5 download Qt 5 **WITH OpenGL** from http://qt-project.org/downloads. Qt 5 uses some other GL crap by default now, so make sure you download the ones with OpenGL in the title.
+Also, the Qt download page lacks some 64 bit versions which you can find here: http://sourceforge.net/projects/qtx64/files/qt-x64/
+
+Then set CMAKE_PREFIX_PATH to where you installed Qt. Example: C:\Qt\qt-5.3.1-x64-msvc2010-opengl\qt-5.3.1-x64-msvc2010-opengl\bin
+
 **Compile**
 
 ```bash
