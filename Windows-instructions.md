@@ -13,6 +13,9 @@ b2 --toolset=msvc-10.0 address-model=64 --build-type=complete
 # then your liberery would be ready on stage\lib folder
 # preferable move the content of this folder to another folder like \lib\x64
 ```
+
+Or just download precompiled from here: http://sourceforge.net/projects/boost/files/boost-binaries/1.56.0/
+
 * Qt Library:
 ```bash
 # 1)Download and install the Qt file (we downloaded and run qt-everywhere-opensource-src-4.7.4.zip)
