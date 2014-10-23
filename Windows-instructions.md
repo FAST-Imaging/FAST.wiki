@@ -1,55 +1,45 @@
-The instuction is for building and compiling the project on Visual Stadio 2010 - 64bit; installing for the other version of Visual Stadio and/or platform models should be the same:
+These instuctions are for building and compiling the project on Visual Studio 2013 - 64bit; installing for other versions of Visual Studio should be similar.
 
 **Install dependencies**
 
-Install OpenCL. This is done by downloading the latest display drivers and AMD APP SDK (if you have a AMD card) or CUDA Toolkit (if you have an NVIDIA card).
+*CMake*
 
-* Boost C++ Libraries:
-```bash
-# 1)Download and unzip the file (we download and used boost_1_47_0.zip)
-# 2)On the command line, go to the root of the unpacked folder and run the foowing commands:
-bootstrap.bat
-b2 --toolset=msvc-10.0 address-model=64 --build-type=complete
-# then your liberery would be ready on stage\lib folder
-# preferable move the content of this folder to another folder like \lib\x64
-```
+Download CMake from http://www.cmake.org/download/ and install it.
 
-Or just download precompiled from here: http://sourceforge.net/projects/boost/files/boost-binaries/1.56.0/
+*OpenCL*
 
-* Qt Library:
-```bash
-# 1)Download and install the Qt file (we downloaded and run qt-everywhere-opensource-src-4.7.4.zip)
-# 2)On the VISUAL STADIO x64 COMMAND PROMPT, go to the root of the unpacked folder and run the foowing commands:
-configure.exe
-nmake
-```
+Install OpenCL by downloading the latest display drivers and [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
 
-**Qt 5**
+*Boost C++ Libraries*
 
-We will be changing from Qt version 4 to 5 soon. To use Qt 5 download Qt 5 **WITH OpenGL** from http://qt-project.org/downloads. Qt 5 uses some other GL crap by default now, so make sure you download the ones with OpenGL in the title.
+Download boost from http://boost.teeks99.com/, remember to select your Visual studio version and 64 bit.
+Extract to some location on your harddrive.
+
+*Qt 5*
+
+Download Qt 5 **WITH OpenGL** from http://qt-project.org/downloads. Qt 5 uses some other GL garbage by default now, so make sure you download the ones with OpenGL in the title.
 Also, the Qt download page lacks some 64 bit versions which you can find here: http://sourceforge.net/projects/qtx64/files/qt-x64/
+Remeber to download for your visual studio version.
 
 Then set CMAKE_PREFIX_PATH to where you installed Qt. Example: C:\Qt\qt-5.3.1-x64-msvc2010-opengl\qt-5.3.1-x64-msvc2010-opengl\bin
 
+*GLEW*
+
+Download GLEW from http://glew.sourceforge.net/ and install it.
+
 **Compile**
 
-```bash
-Download the FAST project and open CMake-gui (we used CMake 2.8.7)
+Download the FAST source code.
+Open the CMake and set the source directory to the C:/path/to/where/you/installed/FAST/source/ directory.
+Then set the build directory to where you want to create your visual studio project.
 
-Add the following entry by clicking on Add Entry bottom:
-Name: Boost_USE_STATIC_LIBS
-Type: Bool
-Value: True
+Set the following entries by pressing the "Add entry" button:
+* Boost_USE_STATIC_LIBS, Bool, True
+* BOOST_ROOT, path, C:/path/to/where/you/installed/boost/
+* Boost_LIBRARYDIR, path, C:/path/to/where/you/installed/boost/mvc2013/
+* OPENCL_LIBRARY,
 
-Make the following entries are correctly set:
-1) OPENCL_LIBRARY -> your 64bit version of OpenCL.lib (example: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v5.5/lib/x64/OpenCL.lib)
-2) _OPENCL_CPP_INCLUDE_DIRS  -> the OpenCLUtilityLibrary in the provided project (example: C:/FAST/OpenCLUtilityLibrary)
-3) ITK_INTEROP and ITK_INTEROP are optional and could be leave empty if not needed
-
-Then by pushing first 'Configuer' and next 'Generate' bottom of CMake, your solution file to the Visual Stadio will be ready (FAST.sln)
-
-Finally you can compile and run the project from inside Visual Stadio
-```
+Finally, press 'Configure' and then 'Generate'. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio.
 
 **Running the tests**
 
