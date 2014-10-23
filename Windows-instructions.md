@@ -34,10 +34,16 @@ Open the CMake and set the source directory to the C:/path/to/where/you/installe
 Then set the build directory to where you want to create your visual studio project.
 
 Set the following entries by pressing the "Add entry" button:
-* Boost_USE_STATIC_LIBS, Bool, True
-* BOOST_ROOT, path, C:/path/to/where/you/installed/boost/
-* Boost_LIBRARYDIR, path, C:/path/to/where/you/installed/boost/mvc2013/
-* OPENCL_LIBRARY,
+* Boost_USE_STATIC_LIBS - Bool, True
+* BOOST_ROOT - path, C:/path/to/where/you/installed/boost/
+* Boost_LIBRARYDIR - path, C:/path/to/where/you/installed/boost/lib64-msvc-12.0
+* OPENCL_LIBRARY - filepath, C:/path/to/OpenCL.lib. Example: C:/Program Files (x86)/AMD APP SDK/2.9-1/lib/x86_64/OpenCL.lib
+* OPENCL_INCLUDE_DIRS - path, C:/path/to/opencl/include. Example: C:/Program Files (x86)/AMD APP SDK/2.9-1/include
+* GLEW_INCLUDE_DIR - path, C:/path/to/glew/include. Example: C:/Users/FAST PC 1/glew-1.11.0/include
+* GLEW_LIBRARY - filepath, C:/path/to/glew/lib/glew32.lib. Example: C:/Users/FAST PC 1/glew-1.11.0/lib/Release/x64/glew32.lib
+* CMAKE_PREFIX_PATH - path, C:/path/to/qt/build/folder. Example: C:/Qt/Qt5.3.2/5.3/msvc2013_64_opengl
+
+You may also need to add the Qt bin folder to the PATH environment variable if this is not already done. Example: C:\Qt\Qt5.3.2\5.3\msvc2013_64_opengl\bin
 
 Finally, press 'Configure' and then 'Generate'. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio.
 
