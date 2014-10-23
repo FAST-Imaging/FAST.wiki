@@ -5,21 +5,21 @@ First, make sure you have all the tools necessary to download and compile the co
 sudo apt-get install cmake g++ git
 ```
 
-Install OpenCL. This is done by downloading the latest display drivers and AMD APP SDK (if you have a AMD card) or CUDA Toolkit (if you have an NVIDIA card).
+Install OpenCL. This is done by downloading the latest display drivers and [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
 
-Next, install the other dependencies (these instructions are for Ubuntu 12.04):
+Next, install the other dependencies (these instructions are for Ubuntu 14.04):
 ```bash
 # Install boost, note that the version number in the package names may be different on your system
-sudo apt-get install libboost-system1.48-dev libboost-thread1.48-dev libboost-iostreams1.48-dev libboost-chrono1.48-dev
+sudo apt-get install libboost-system1.55-dev libboost-thread1.55-dev libboost-iostreams1.55-dev libboost-chrono1.55-dev
 
-# Install Qt 4
-sudo apt-get install libqt4-dev libqt4-opengl-dev
+# Install Qt 5
+sudo apt-get install libqt5widgets5 libqt5opengl5-dev
 
-# Install GLEW (in newer versions the package might be called just libglew-dev)
-sudo apt-get install libglew1.6-dev 
+# Install GLEW
+sudo apt-get install libglew-dev
 
 # Install ITK (Optional)
-sudo apt-get install libinsighttoolkit3-dev
+sudo apt-get install libinsighttoolkit4-dev
 
 # Install VTK (Optional)
 sudo apt-get install libvtk5-dev
@@ -43,14 +43,9 @@ make -j8
 
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
 
-**Qt 5**
+**Manually installing Qt 5**
 
-We will be changing from Qt version 4 to 5 soon.
-If your linux distro has packages for qt 5 install those. For instance on ubuntu 14:
-```bash
-sudo apt-get install libqt5widgets5 libqt5opengl5-dev
-```
-If you have an older linux distro that doesn't have qt 5 packages download Qt manually from http://qt-project.org/downloads, install it and when you run cmake set CMAKE_PREFIX_PATH to where you installed Qt. For instance on my system it was like this:
+If you have an older linux distro that doesn't have Qt 5 packages download Qt manually from http://qt-project.org/downloads, install it and when you run cmake set CMAKE_PREFIX_PATH to where you installed Qt. For instance on my system it was like this:
 ```bash
 mkdir build
 cd build
