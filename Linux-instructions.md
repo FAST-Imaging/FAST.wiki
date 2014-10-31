@@ -18,6 +18,9 @@ sudo apt-get install libqt5widgets5 libqt5opengl5-dev
 # Install GLEW
 sudo apt-get install libglew-dev
 
+# Install Eigen 3
+sudo apt-get install libeigen3-dev
+
 # Install ITK (Optional)
 sudo apt-get install libinsighttoolkit4-dev
 
