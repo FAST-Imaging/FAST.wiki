@@ -27,6 +27,10 @@ Then set CMAKE_PREFIX_PATH to where you installed Qt. Example: C:\Qt\qt-5.3.1-x6
 
 Download GLEW from http://glew.sourceforge.net/ and install it.
 
+*Eigen 3*
+
+Download Eigen 3 from http://eigen.tuxfamily.org and extract the it.
+
 **Compile**
 
 Download the FAST source code.
@@ -41,6 +45,7 @@ Set the following entries by pressing the "Add entry" button:
 * OPENCL_INCLUDE_DIRS - path, C:/path/to/opencl/include. Example: C:/Program Files (x86)/AMD APP SDK/2.9-1/include
 * GLEW_INCLUDE_DIR - path, C:/path/to/glew/include. Example: C:/Users/FAST PC 1/glew-1.11.0/include
 * GLEW_LIBRARY - filepath, C:/path/to/glew/lib/glew32.lib. Example: C:/Users/FAST PC 1/glew-1.11.0/lib/Release/x64/glew32.lib
+* EIGEN3_INCLUDE_DIR - path, C:/path/to/eigen3. Example: C:/Users/FAST PC 1/eigen3.2.2
 * CMAKE_PREFIX_PATH - path, C:/path/to/qt/build/folder. Example: C:/Qt/Qt5.3.2/5.3/msvc2013_64_opengl
 
 You may also need to add the Qt bin folder to the PATH environment variable if this is not already done. Example: C:\Qt\Qt5.3.2\5.3\msvc2013_64_opengl\bin
