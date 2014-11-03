@@ -8,10 +8,12 @@ First, install brew, which is a package manager for OS X (http://brew.sh) using:
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-Then install boost and glew using brew:
+Then, run brew doctor and install boost, GLEW and Eigen:
 ```
+brew doctor
 brew install boost
 brew install glew
+brew install eigen
 ```
 
 Download and run the Qt 5 Mac installer from [http://qt-project.org/downloads#qt-lib](http://qt-project.org/downloads#qt-lib)
