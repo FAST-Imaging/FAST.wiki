@@ -14,7 +14,7 @@ brew install boost
 brew install glew
 ```
 
-Download and run the Qt 4 Mac installer from [http://qt-project.org/downloads#qt-lib](http://qt-project.org/downloads#qt-lib)
+Download and run the Qt 5 Mac installer from [http://qt-project.org/downloads#qt-lib](http://qt-project.org/downloads#qt-lib)
 
 Download and install CMake from [http://www.cmake.org/cmake/resources/software.html](http://www.cmake.org/cmake/resources/software.html).
 
