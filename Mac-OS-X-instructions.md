@@ -58,10 +58,13 @@ cd build
 make -j8
 ```
 
-**Optional: Install and use FAST with VTK and ITK**
+**Optional: Install and use VTK and ITK with FAST**
+
+Use brew to install ITK and VTK:
 ```
 brew install homebrew/install/insighttoolkit
 ```
+
 Configure cmake with VTK_INTEROP and ITK_INTEROP set ON/True and compile
 
 **Running the tests**
