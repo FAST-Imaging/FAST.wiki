@@ -58,6 +58,12 @@ cd build
 make -j8
 ```
 
+**Optional: Install and use FAST with VTK and ITK**
+```
+brew install homebrew/install/insighttoolkit
+```
+Configure cmake with VTK_INTEROP and ITK_INTEROP set ON/True and compile
+
 **Running the tests**
 
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
