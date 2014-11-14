@@ -21,8 +21,6 @@ Download Qt 5 **WITH OpenGL** from http://qt-project.org/downloads. Qt 5 uses so
 Also, the Qt download page lacks some 64 bit versions which you can find here: http://sourceforge.net/projects/qtx64/files/qt-x64/
 Remeber to download for your visual studio version.
 
-Then set CMAKE_PREFIX_PATH to where you installed Qt. Example: C:\Qt\qt-5.3.1-x64-msvc2010-opengl\qt-5.3.1-x64-msvc2010-opengl\bin
-
 *GLEW*
 
 Download GLEW from http://glew.sourceforge.net/ and install it.
