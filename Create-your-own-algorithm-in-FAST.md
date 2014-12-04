@@ -1,8 +1,8 @@
 This page is a tutorial on how to create your own algorithm in FAST. 
 
-The algorithm to be created is very simple, it will double the value of every pixel/voxel in an image and thus we call it DoubleFilter.
+The algorithm we will create in this tutorial is very simple. It will double the value of every pixel/voxel in an image and thus we call it DoubleFilter.
 
-First off, we have to define the DoubleFilter class. All algorithms has to extend the ProcessObject class and thus implement a method called execute. This method is used to execute the algorithm and is called when the pipeline is updated. See the [framework design page](https://github.com/smistad/FAST/wiki/Framework-Design#the-execution-pipeline) for details on how the execution pipeline works.
+First off, we have to define the DoubleFilter class. All algorithms have to extend the ProcessObject class and implement a method called execute. This method is used to execute the algorithm and is called when the pipeline is updated. See the [framework design page](https://github.com/smistad/FAST/wiki/Framework-Design#the-execution-pipeline) for details on how the execution pipeline works.
 
 In a file called DoubleFilter.hpp, write the following:
 ```C++
@@ -33,7 +33,7 @@ And here is the implementation of the class (DoubleFilter.cpp):
 ```C++
 #include "DoubleFilter.hpp"
 
-using namespace fast;
+namespace fast {
 
 void DoubleFilter::setInput(Image::pointer image) {
     setInputData(0, image);
@@ -121,6 +121,7 @@ void DoubleFilter::execute() {
     }
 }
 
+} // end namespace fast
 ```
 
 And the OpenCL kernel code (DoubleFilter.cl):
@@ -135,11 +136,7 @@ __kernel void doubleFilter(
 
 Extending the filter to handle both static dynamic image data
 --------------------------------------------------------
-The DoubleFilter above can only handle static image data.
-However, with only a few modifications this filter can also accept dynamic input and create dynamic output.
-First, change the declarations of the methods setInput and getOutput to use the base class ImageData as shown below.
-The ImageData class is the base of both static image data (Image) and dynamic image data (DynamicImage).
-This is the same for other data as well, such as meshes where the objects MeshData, Mesh and DynamicMesh are used.
+The DoubleFilter above can only handle static image data. However, with only a few modifications, this filter can also accept dynamic input and create dynamic output. First, change the declarations of the methods setInput and getOutput to use the base class ImageData as shown below. The ImageData class is a base class of both static image data (Image) and dynamic image data (DynamicImage). This is the same for other data as well, such as meshes where the objects MeshData, Mesh and DynamicMesh are used.
 Also, add a private constructor DoubleFilter().
 
 ```C++
