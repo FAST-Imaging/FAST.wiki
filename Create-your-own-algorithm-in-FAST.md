@@ -48,7 +48,7 @@ Image::pointer DoubleFilter::getOutput() {
  * It is templated so that it can support images of different data types.
  */
 template<class T>
-void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) {
+inline void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) {
     ImageAccess inputAccess = input->getImageAccess(ACCESS_READ);
     ImageAccess outputAccess = output->getImageAccess(ACCESS_READ_WRITE);
 
@@ -62,8 +62,8 @@ void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) {
 }
 
 void DoubleFilter::execute() {
-    Image::pointer input = getInputData(0);
-    Image::pointer output = getOutputData<Image>(0);
+    Image::pointer input = getStaticInputData<Image>(0);
+    Image::pointer output = getStaticOutputData<Image>(0);
 
     // Initialize output image
     output->createFromImage(input, getMainDevice());
@@ -133,6 +133,43 @@ __kernel void doubleFilter(
 }
 ```
 
-Extending the filter to also handle dynamic image data
+Extending the filter to handle both static dynamic image data
 --------------------------------------------------------
-TODO
+The DoubleFilter above can only handle static image data.
+However, with only a few modifications this filter can also accept dynamic input and create dynamic output.
+First, change the declarations of the methods setInput and getOutput to use the base class ImageData as shown below.
+The ImageData class is the base of both static image data (Image) and dynamic image data (DynamicImage).
+This is the same for other data as well, such as meshes where the objects MeshData, Mesh and DynamicMesh are used.
+Also, add a private constructor DoubleFilter().
+
+```C++
+class DoubleFilter : public ProcessObject {
+    FAST_OBJECT(DoubleFilter)
+    public:
+        void setInput(ImageData::pointer image);
+        ImageData::pointer getOutput();
+    private:
+        DoubleFilter();
+        // This method will execute the algorithm
+        void execute();
+};
+```
+
+Next, change the definition of the setInput and getOutput methods to use ImageData instead of the Image object.
+Use the extended getOutputData method which can also handle dynamic data (getOutputData<Image, DynamicImage>).
+Create the constructor and setOutputDataDynamicDependsOnInputData(A, B) which says to FAST that output A should be dynamic if input B is dynamic and vica versa.
+```C++
+void DoubleFilter::setInput(ImageData::pointer image) {
+    setInputData(0, image);
+}
+
+ImageData::pointer DoubleFilter::getOutput() {
+    return getOutputData<Image, DynamicImage>(0);
+}
+
+DoubleFilter::DoubleFilter() {
+    setOutputDataDynamicDependsOnInputData(0, 0);
+}
+```
+
+And that's it! No change of the actual algorithm in execute is required.
