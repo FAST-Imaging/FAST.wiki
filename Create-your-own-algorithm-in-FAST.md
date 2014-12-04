@@ -134,7 +134,7 @@ __kernel void doubleFilter(
 }
 ```
 
-Extending the filter to handle both static dynamic image data
+Extending the filter to handle both static and dynamic image data
 --------------------------------------------------------
 The DoubleFilter above can only handle static image data. However, with only a few modifications, this filter can also accept dynamic input and create dynamic output. First, change the declarations of the methods setInput and getOutput to use the base class ImageData as shown below. The ImageData class is a base class of both static image data (Image) and dynamic image data (DynamicImage). This is the same for other data as well, such as meshes where the objects MeshData, Mesh and DynamicMesh are used.
 Also, add a private constructor DoubleFilter().
