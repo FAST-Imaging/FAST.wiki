@@ -18,23 +18,10 @@ class DoubleFilter : public ProcessObject {
     FAST_OBJECT(DoubleFilter)
     public:
         void setInput(Image::pointer image);
-        void setDevice(ExecutionDevice::pointer device);
         Image::pointer getOutput();
     private:
-        // Constructor
-        DoubleFilter();
-
         // This method will execute the algorithm
         void execute();
-
-        // This is a pointer to the image which will be the input
-        Image::pointer mInput;
-
-        // This is a pointer to the image which will be the output
-        Image::pointer mOutput;
-
-        // This is the device to execute the algorithm on
-        ExecutionDevice::pointer mDevice;
 };
 
 }; // namespace fast
@@ -45,38 +32,15 @@ class DoubleFilter : public ProcessObject {
 And here is the implementation of the class (DoubleFilter.cpp):
 ```C++
 #include "DoubleFilter.hpp"
-#include "DeviceManager.hpp"
 
 using namespace fast;
 
-DoubleFilter::DoubleFilter() {
-    // Get the default computation device from the DeviceManager
-    mDevice = DeviceManager::getInstance().getDefaultComputationDevice();
-
-    // Create output data
-    mOutput= Image::New();
-}
-
 void DoubleFilter::setInput(Image::pointer image) {
-    mInput = image;
-
-    // Add input as a parent to the DoubleFilter
-    addParent(mInput);
-
-    // Because a parameter now has changed we mark the object as modified
-    mIsModified = true;
-}
-
-void DoubleFilter::setDevice(ExecutionDevice::pointer device) {
-    mDevice = device;
-
-    // Because a parameter now has changed we mark the object as modified
-    mIsModified = true;
+    setInputData(0, image);
 }
 
 Image::pointer DoubleFilter::getOutput() {
-    mOutput->setSource(mPtr.lock());
-    return mOutput;
+    return getOutputData<Image>(0);
 }
 
 /*
@@ -98,17 +62,13 @@ void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) {
 }
 
 void DoubleFilter::execute() {
-    if(!mInput.isValid()) {
-        throw Exception("No input supplied to GaussianSmoothingFilter");
-    }
-
-    Image::pointer input = mInput;
-    Image::pointer output = mOutput;
+    Image::pointer input = getInputData(0);
+    Image::pointer output = getOutputData<Image>(0);
 
     // Initialize output image
-    output->createFromImage(input, mDevice);
+    output->createFromImage(input, getMainDevice());
 
-    if(mDevice->isHost()) {
+    if(getMainDevice()->isHost()) {
         // Execution device is Host, use the executeAlgorithmOnHost function with the given data type
         switch(input->getDataType()) {
             // This macro creates a case statement for each data type and sets FAST_TYPE to the correct C++ data type
@@ -116,7 +76,7 @@ void DoubleFilter::execute() {
         }
     } else {
         // Execution device is an OpenCL device
-        OpenCLDevice::pointer device = boost::static_pointer_cast<OpenCLDevice>(mDevice);
+        OpenCLDevice::pointer device = getMainDevice();
 
         // Set build options based on the data type of the data
         std::string buildOptions = "";
@@ -139,7 +99,7 @@ void DoubleFilter::execute() {
         }
 
         // Compile the code
-        int programNr = device->createProgramFromSource(std::string(FAST_ROOT_DIR) + "Tests/Algorithms/DoubleFilter.cl", buildOptions);
+        int programNr = device->createProgramFromSource(std::string(FAST_SOURCE_DIR) + "Tests/Algorithms/DoubleFilter.cl", buildOptions);
         cl::Kernel kernel = cl::Kernel(device->getProgram(programNr), "doubleFilter");
 
         // Get global size for the kernel
@@ -159,10 +119,8 @@ void DoubleFilter::execute() {
                 cl::NullRange
         );
     }
-
-    // Update timestamp of the output data
-    output->updateModifiedTimestamp();
 }
+
 ```
 
 And the OpenCL kernel code (DoubleFilter.cl):
