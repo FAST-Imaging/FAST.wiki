@@ -2,7 +2,7 @@
 /**
  * Examples/DataImport/importImageFromFile.cpp
  *
- * If you edit this file, please also update the wiki.
+ * If you edit this example, please also update the wiki and source code file in the repository.
  */
 #include "ImageFileImporter.hpp"
 #include "ImageRenderer.hpp"
