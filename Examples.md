@@ -10,6 +10,7 @@
 
 To build all examples, set the BUILD_EXAMPLES cmake option.
 You will find all example executables in the examples directory in your build directory.
+Most of the examples requires that you have installed the test data.
 
 Data import
 ------------------------
