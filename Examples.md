@@ -12,7 +12,7 @@ Data import
 ------------------------
 | Name        | Description  | Objects used |
 | ----------- |--------------|--------------|
-| [Import image from file]() | | ImageFileImporter, ImageRenderer |
+| [Import image from file](Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
 
 Data export
 ------------------------
