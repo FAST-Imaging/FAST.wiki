@@ -44,6 +44,7 @@ Registration
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
+| [Iterative closest point](https://github.com/smistad/FAST/wiki/Example:-Iterative-closest-point) | IterativeClosestPoint, VTKPointSetFileImporter, PointRenderer |
 
 Visualization
 ------------------------
