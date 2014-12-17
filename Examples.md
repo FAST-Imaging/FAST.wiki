@@ -37,6 +37,7 @@ Segmentation
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
+| [Binary thresholding](https://github.com/smistad/FAST/wiki/Example:-Binary-thresholding) | BinaryThresolding, ImageFileImporter, ImageRenderer |
 | [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
 
 Registration
