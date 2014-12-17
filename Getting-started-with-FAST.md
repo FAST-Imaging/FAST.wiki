@@ -152,11 +152,11 @@ renderer->setInput(image);
 
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
-window->runMainLoop();
+window->start();
 ```
 
-The final call, runMainLoop will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
-Any code after the runMainLoop call will not execute until the window has been closed (which can be done by pressing Q or Escape).
+The final call, start will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
+Any code after the start call will not execute until the window has been closed (which can be done by pressing Q or Escape).
 
 
 Below are examples of using the other renderers in FAST.
