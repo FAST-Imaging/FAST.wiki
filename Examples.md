@@ -18,6 +18,9 @@ Data import
 | ----------- |--------------|--------------|
 | [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
 | [Stream images from disk](https://github.com/smistad/FAST/wiki/Example:-Stream-images-from-disk) | | ImageFileStreamer, ImageRenderer |
+| [Import mesh from file](https://github.com/smistad/FAST/wiki/Example:-Import-Mesh-From-File) | | VTKMeshFileImporter, MeshRenderer |
+| [Import point set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Point-Set-From-File) | | VTKPointSetFileImporter, PointRenderer |
+| [Import line set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Line-Set-From-File) | | VTKLineSetFileImporter, LineRenderer |
 
 Data export
 ------------------------
