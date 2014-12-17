@@ -16,6 +16,7 @@ Data import
 | Name        | Description  | Objects used |
 | ----------- |--------------|--------------|
 | [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
+| [Stream images from disk](https://github.com/smistad/FAST/wiki/Example:-Stream-images-from-disk) | | ImageFileStreamer, ImageRenderer |
 
 Data export
 ------------------------
