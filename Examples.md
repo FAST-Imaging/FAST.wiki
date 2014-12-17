@@ -14,47 +14,47 @@ Most of the examples requires that you have installed the [test data](https://gi
 
 Data import
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
-| [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
-| [Stream images from disk](https://github.com/smistad/FAST/wiki/Example:-Stream-images-from-disk) | | ImageFileStreamer, ImageRenderer |
-| [Import mesh from file](https://github.com/smistad/FAST/wiki/Example:-Import-Mesh-From-File) | | VTKMeshFileImporter, MeshRenderer |
-| [Import point set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Point-Set-From-File) | | VTKPointSetFileImporter, PointRenderer |
-| [Import line set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Line-Set-From-File) | | VTKLineSetFileImporter, LineRenderer |
+| Name        | Objects used |
+| ----------- |--------------|
+| [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | ImageFileImporter, ImageRenderer |
+| [Stream images from disk](https://github.com/smistad/FAST/wiki/Example:-Stream-images-from-disk) | ImageFileStreamer, ImageRenderer |
+| [Import mesh from file](https://github.com/smistad/FAST/wiki/Example:-Import-Mesh-From-File) | VTKMeshFileImporter, MeshRenderer |
+| [Import point set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Point-Set-From-File) | VTKPointSetFileImporter, PointRenderer |
+| [Import line set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Line-Set-From-File) | VTKLineSetFileImporter, LineRenderer |
 
 Data export
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Filtering
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Segmentation
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Registration
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Visualization
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Extending FAST
 ------------------------
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
 
 Wishlist
 ------------------------
 Do you have any suggestions for good examples? Write a description of what you want to see here.
 
-| Name        | Description  | Objects used |
-| ----------- |--------------|--------------|
+| Name        | Objects used |
+| ----------- |--------------|
