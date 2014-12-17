@@ -31,6 +31,7 @@ Filtering
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
+| [Gaussian smoothing filter](https://github.com/smistad/FAST/wiki/Example:-Gaussian-smoothing-filter) | GaussianSmoothingFilter, ImageFileImporter, ImageRenderer |
 
 Segmentation
 ------------------------
