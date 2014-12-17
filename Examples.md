@@ -12,7 +12,7 @@ Data import
 ------------------------
 | Name        | Description  | Objects used |
 | ----------- |--------------|--------------|
-| [Import image from file](Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
+| [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | | ImageFileImporter, ImageRenderer |
 
 Data export
 ------------------------
