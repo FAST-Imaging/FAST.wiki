@@ -36,6 +36,7 @@ Segmentation
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
+| [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
 
 Registration
 ------------------------
