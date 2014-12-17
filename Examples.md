@@ -10,6 +10,9 @@
 
 Data import
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
+| [Import image from file]() | | ImageFileImporter, ImageRenderer |
 
 Data export
 ------------------------
