@@ -8,6 +8,9 @@
 * [Extending FAST](#extending-fast)
 * [Wishlist](#wishlist)
 
+To build all examples, set the BUILD_EXAMPLES cmake option.
+You will find all example executables in the examples directory in your build directory.
+
 Data import
 ------------------------
 | Name        | Description  | Objects used |
