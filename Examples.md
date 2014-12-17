@@ -20,22 +20,37 @@ Data import
 
 Data export
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Filtering
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Segmentation
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Registration
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Visualization
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Extending FAST
 ------------------------
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
 
 Wishlist
 ------------------------
 Do you have any suggestions for good examples? Write a description of what you want to see here.
+
+| Name        | Description  | Objects used |
+| ----------- |--------------|--------------|
