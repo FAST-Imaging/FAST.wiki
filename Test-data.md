@@ -1,4 +1,4 @@
-To be able to run all the tests you must download the public test data from:
+To be able to run all the tests and examples you must download the public test data from:
 
 [http://www.idi.ntnu.no/~smistad/FAST_Test_Data.zip](http://www.idi.ntnu.no/~smistad/FAST_Test_Data.zip)
 
