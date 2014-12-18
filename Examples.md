@@ -55,6 +55,7 @@ Extending FAST
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
+|[Create an algorithm in FAST](https://github.com/smistad/FAST/wiki/Create-your-own-algorithm-in-FAST) | ProcessObject, Image|
 
 Wishlist
 ------------------------
