@@ -150,3 +150,24 @@ DoubleFilter::DoubleFilter() {
 ```
 
 And that's it! No change of the actual algorithm in execute is required.
+
+Using the filter
+----------------------------------------------
+```C++
+// Import an image
+ImageFileImporter::pointer importer = ImageFileImporter::New();
+importer->setFilename("someimage.png");
+
+// Run the filter
+DoubleFilter::pointer filter = DoubleFilter::New();
+filter->setInputConnection(importer->getOutputPort());
+
+// Render image
+ImageRenderer::pointer renderer = ImageRenderer::New();
+renderer->addInputConnection(filter->getOutputPort());
+
+// Create window and start pipeline
+SimpleWindow::pointer window = SimpleWindow::New();
+window->addRenderer(renderer);
+window->start();
+```
