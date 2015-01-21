@@ -10,15 +10,14 @@ In a file called DoubleFilter.hpp, write the following:
 #define DOUBLEFILTER_HPP
 
 #include "ProcessObject.hpp"
-#include "Image.hpp"
 
 namespace fast {
 
+/**
+ * This is an example filter which doubles the value of each element in an image
+ */
 class DoubleFilter : public ProcessObject {
     FAST_OBJECT(DoubleFilter)
-    public:
-        void setInput(Image::pointer image);
-        Image::pointer getOutput();
     private:
         // This method will execute the algorithm
         void execute();
@@ -32,16 +31,9 @@ class DoubleFilter : public ProcessObject {
 And here is the implementation of the class (DoubleFilter.cpp):
 ```C++
 #include "DoubleFilter.hpp"
+#include "Image.hpp"
 
 namespace fast {
-
-void DoubleFilter::setInput(Image::pointer image) {
-    setInputData(0, image);
-}
-
-Image::pointer DoubleFilter::getOutput() {
-    return getOutputData<Image>(0);
-}
 
 /*
  * This function performs the filter serially on the Host using plain old C++.
@@ -62,6 +54,7 @@ inline void executeAlgorithmOnHost(Image::pointer input, Image::pointer output) 
 }
 
 void DoubleFilter::execute() {
+    // Get input and output data
     Image::pointer input = getStaticInputData<Image>(0);
     Image::pointer output = getStaticOutputData<Image>(0);
 
@@ -136,34 +129,21 @@ __kernel void doubleFilter(
 
 Extending the filter to handle both static and dynamic image data
 --------------------------------------------------------
-The DoubleFilter above can only handle static image data. However, with only a few modifications, this filter can also accept dynamic input and create dynamic output. First, change the declarations of the methods setInput and getOutput to use the base class ImageData as shown below. The ImageData class is a base class of both static image data (Image) and dynamic image data (DynamicImage). This is the same for other data as well, such as meshes where the objects MeshData, Mesh and DynamicMesh are used.
-Also, add a private constructor DoubleFilter().
+The DoubleFilter above can only handle static image data. However, with only a few modifications, this filter can also accept dynamic input and create dynamic output. First, add a private constructor DoubleFilter() as shown below
 
 ```C++
 class DoubleFilter : public ProcessObject {
     FAST_OBJECT(DoubleFilter)
-    public:
-        void setInput(ImageData::pointer image);
-        ImageData::pointer getOutput();
     private:
+        // Constructor
         DoubleFilter();
         // This method will execute the algorithm
         void execute();
 };
 ```
 
-Next, change the definition of the setInput and getOutput methods to use ImageData instead of the Image object.
-Use the extended getOutputData method which can also handle dynamic data (getOutputData<Image, DynamicImage>).
-Create the constructor and setOutputDataDynamicDependsOnInputData(A, B) which says to FAST that output A should be dynamic if input B is dynamic and vica versa.
+Create the constructor in the DoubleFilter.cpp file and use the setOutputDataDynamicDependsOnInputData(A, B) method, which says to FAST that output A should be dynamic if input B is dynamic and vica versa.
 ```C++
-void DoubleFilter::setInput(ImageData::pointer image) {
-    setInputData(0, image);
-}
-
-ImageData::pointer DoubleFilter::getOutput() {
-    return getOutputData<Image, DynamicImage>(0);
-}
-
 DoubleFilter::DoubleFilter() {
     setOutputDataDynamicDependsOnInputData(0, 0);
 }
