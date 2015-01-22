@@ -49,7 +49,7 @@ In CMake, choose add entry, set name to BOOST_ROOT, type to PATH and set value t
 
 Next, find out where glew is installed by typing "brew info glew" then set the GLEW_INCLUDE_PATH and GLEW_LIBRARY. On my system they where set to /usr/local/Cellar/glew/1.9.0/include and /usr/local/Cellar/glew/1.9.0/lib/libGLEW.1.9.0.dylib respectively.
 
-If Qt is not found, set the QT_QMAKE_EXECUTABLE path to /usr/bin/qmake.
+If Qt is not found, set the CMAKE_PREFIX_PATH to build directory of Qt. For example: /Users/fast/Qt/5.3/clang_64/
 
 Finally, press configure again and make sure there are no more errors, then press generate.
 
