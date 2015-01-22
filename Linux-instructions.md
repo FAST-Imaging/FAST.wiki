@@ -21,6 +21,9 @@ sudo apt-get install libglew-dev
 # Install Eigen 3
 sudo apt-get install libeigen3-dev
 
+# Install zlib for decompressing raw files (zraw) (Optional)
+sudo apt-get install zlib1g-dev
+
 # Install ITK (Optional)
 sudo apt-get install libinsighttoolkit4-dev
 
