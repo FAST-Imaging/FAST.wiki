@@ -14,6 +14,7 @@ brew doctor
 brew install boost
 brew install glew
 brew install eigen
+brew install homebrew/dupes/zlib # Optional, for compressing/decompressing raw files
 ```
 
 Download and run the Qt 5 Mac installer from [http://qt-project.org/downloads#qt-lib](http://qt-project.org/downloads#qt-lib)
