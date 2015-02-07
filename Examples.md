@@ -9,7 +9,8 @@
 * [Wishlist](#wishlist)
 
 To build all examples, set the BUILD_EXAMPLES cmake option.
-You will find all example executables in your build directory.
+The example executables will be in your build directory.
+You will find all example source files in the folder source/Examples.
 Most of the examples requires that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).
 
 Data import
