@@ -18,9 +18,10 @@ int main() {
 
     // Renderer image
     ImageRenderer::pointer renderer = ImageRenderer::New();
-    renderer->addInput(streamer->getOutput());
+    renderer->addInputConnection(streamer->getOutputPort());
     SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(renderer);
+    window->set2DMode();
     window->setTimeout(5*1000); // automatically close window after 5 seconds
     window->start();
 }
