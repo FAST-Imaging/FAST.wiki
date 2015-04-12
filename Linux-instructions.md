@@ -40,8 +40,7 @@ git submodule init
 git submodule update
 mkdir build
 cd build
-# Change ON to OFF if VTK and ITK interop is not desired
-cmake ../source/ -DVTK_INTEROP=ON -DITK_INTEROP=ON 
+cmake ../source/
 make -j8
 ```
 
