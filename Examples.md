@@ -5,6 +5,7 @@
 * [Segmentation](#segmentation)
 * [Registration](#registration)
 * [Visualization](#visualization)
+* [Interoperability](#interoperability)
 * [Extending FAST](#extending-fast)
 * [Wishlist](#wishlist)
 
@@ -52,6 +53,12 @@ Visualization
 | Name        | Objects used |
 | ----------- |--------------|
 | [Extract surface mesh from volume and visualize it](https://github.com/smistad/FAST/wiki/Example:-Surface-extraction) | SurfaceExtraction, MeshRenderer, ImageFileImporter |
+
+Interoperability
+------------------------
+| Name        | Objects used |
+| ----------- |--------------|
+| [Use FAST in an existing Qt application](https://github.com/smistad/FAST/wiki/Example:-Qt-Interoperability) | QWidget, ImageFileStreamer, ImageRenderer |
 
 Extending FAST
 ------------------------
