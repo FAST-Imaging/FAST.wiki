@@ -9,7 +9,7 @@ In a file called DoubleFilter.hpp, write the following:
 #ifndef DOUBLEFILTER_HPP
 #define DOUBLEFILTER_HPP
 
-#include "ProcessObject.hpp"
+#include "FAST/ProcessObject.hpp"
 
 namespace fast {
 
@@ -19,6 +19,8 @@ namespace fast {
 class DoubleFilter : public ProcessObject {
     FAST_OBJECT(DoubleFilter)
     private:
+        // Constructor
+        DoubleFilter();
         // This method will execute the algorithm
         void execute();
 };
@@ -31,9 +33,21 @@ class DoubleFilter : public ProcessObject {
 And here is the implementation of the class (DoubleFilter.cpp):
 ```C++
 #include "DoubleFilter.hpp"
-#include "Image.hpp"
+#include "FAST/Data/Image.hpp"
 
 namespace fast {
+
+DoubleFilter::DoubleFilter() {
+    // This creates an input port of type Image.
+    createInputPort<Image>(0);
+
+    // This creates an output port of type Image.
+    // The OUTPUT_DEPENDS_ON_INPUT flag means that if the input
+    // is a static image, the output will also be a static image,
+    // and if the input is a dynamic image, the output will also
+    // be a dynamic image.
+    createOutputPort<Image>(0, OUTPUT_DEPENDS_ON_INPUT, 0);
+}
 
 /*
  * This function performs the filter serially on the Host using plain old C++.
@@ -126,30 +140,6 @@ __kernel void doubleFilter(
     output[get_global_id(0)] = input[get_global_id(0)]*2;
 }
 ```
-
-Extending the filter to handle both static and dynamic image data
---------------------------------------------------------
-The DoubleFilter above can only handle static image data. However, with only a few modifications, this filter can also accept dynamic input and create dynamic output. First, add a private constructor DoubleFilter() as shown below
-
-```C++
-class DoubleFilter : public ProcessObject {
-    FAST_OBJECT(DoubleFilter)
-    private:
-        // Constructor
-        DoubleFilter();
-        // This method will execute the algorithm
-        void execute();
-};
-```
-
-Create the constructor in the DoubleFilter.cpp file and use the setOutputDataDynamicDependsOnInputData(A, B) method, which says to FAST that output A should be dynamic if input B is dynamic and vica versa.
-```C++
-DoubleFilter::DoubleFilter() {
-    setOutputDataDynamicDependsOnInputData(0, 0);
-}
-```
-
-And that's it! No change of the actual algorithm in execute is required.
 
 Using the filter
 ----------------------------------------------
