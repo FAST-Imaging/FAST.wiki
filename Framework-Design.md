@@ -12,7 +12,7 @@ This page contains a description of FAST.
 
 Overview
 ------------------------------------
-![Framework diagram](http://idi.ntnu.no/~smistad/framework_diagram.png)
+[[images/framework_diagram.png]]
 
 The framework consists of six main layers as illustrated with colors in the figure above.
 The bottom layer is the actual hardware, i.e. the CPUs and GPUs.
@@ -53,7 +53,7 @@ The pipeline consist of two types of objcets: Process objects and data object, w
 
 A data object contains data and has always exactly one parent object while a process objects is an object that performs processing and may have zero, one or several parent data objects. The figure below illustrates a simple pipeline with these two types of objects.
 
-![A simple pipeline](http://idi.ntnu.no/~smistad/simple_pipeline.png)
+[[images/simple_pipeline.png]]
 
 The data objects have an internal timestamp (positive integer) which is always updated when the data is changed.
 Each process object that has parent data objects has a list of timestamps for each parent data object representing which version of the data objects was used the last time the process object was executed.
