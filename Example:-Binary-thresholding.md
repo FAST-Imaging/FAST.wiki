@@ -4,10 +4,10 @@
  *
  * If you edit this example, please also update the wiki and source code file in the repository.
  */
-#include "ImageFileImporter.hpp"
-#include "BinaryThresholding.hpp"
-#include "ImageRenderer.hpp"
-#include "SimpleWindow.hpp"
+#include "FAST/Importers/ImageFileImporter.hpp"
+#include "FAST/Algorithms/BinaryThresholding/BinaryThresholding.hpp"
+#include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
+#include "FAST/Visualization/SimpleWindow.hpp"
 
 using namespace fast;
 
@@ -31,4 +31,5 @@ int main() {
     window->setTimeout(5*1000); // automatically close window after 5 seconds
     window->start();
 }
+
 ```
