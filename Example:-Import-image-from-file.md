@@ -4,9 +4,9 @@
  *
  * If you edit this example, please also update the wiki and source code file in the repository.
  */
-#include "ImageFileImporter.hpp"
-#include "ImageRenderer.hpp"
-#include "SimpleWindow.hpp"
+#include "FAST/Importers/ImageFileImporter.hpp"
+#include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
+#include "FAST/Visualization/SimpleWindow.hpp"
 
 using namespace fast;
 
