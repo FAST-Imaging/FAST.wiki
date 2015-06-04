@@ -4,9 +4,9 @@
  *
  * If you edit this example, please also update the wiki and source code file in the repository.
  */
-#include "ImageFileStreamer.hpp"
-#include "ImageRenderer.hpp"
-#include "SimpleWindow.hpp"
+#include "FAST/Streamers/ImageFileStreamer.hpp"
+#include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
+#include "FAST/Visualization/SimpleWindow.hpp"
 
 using namespace fast;
 
