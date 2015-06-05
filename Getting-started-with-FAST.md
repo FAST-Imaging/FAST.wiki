@@ -146,7 +146,7 @@ window->start();
 ```
 More examples
 --------------------------------
-More code examples can be found on the [http://github.com/smistad/FAST/wiki/Examples](examples page)
+More code examples can be found on the [examples page](http://github.com/smistad/FAST/wiki/Examples).
 
 Extending FAST
 --------------------------------
