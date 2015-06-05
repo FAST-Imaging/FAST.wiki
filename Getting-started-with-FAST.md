@@ -6,12 +6,11 @@ Before getting started, make sure that you are able to build the framework on yo
 **Contents**
 * [Importing data](#importing-data)
 * [Execute an algorithm](#execute-an-algorithm)
-* [Export data](#export-data)
 * [Visualize data](#visualize-data)
 * [Complete example of a simple pipeline](#complete-example-of-a-simple-pipeline)
+* [Export data](#export-data)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
 * [More examples](#more-examples)
-* [Extending FAST](#extending-fast)
 
 ***
 
@@ -32,7 +31,8 @@ Execute an algorithm
 
 The following example executes the Gaussian smoothing filter algorithm which blurs an image.
 The algorithm has two parameters: standard deviation of the Gaussian and the mask size to use for the convolution.
-In addition, the algorithm needs an input image.
+In addition, the algorithm needs an input image. The setInputConnection method is used to specify that the filter should use the image imported in the previous step as input.
+The setInputConnection and getOutputPort methods are used to connect the different pipeline objects (importers, algorithms, renderers, exporters etc.) in FAST.
 
 ```C++
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
@@ -41,38 +41,26 @@ filter->setMaskSize(3);
 filter->setInputConnection(importer->getOutputPort());
 ```
 
-Export data
---------------------------------
 
-Image data in FAST can also be exported:
-
-**Image (.jpg, .png etc)**
-```C++
-ImageExporter::pointer exporter = ImageExporter::New();
-exporter->setFilename("image.jpg");
-exporter->setInputConnection(filter->getOutputPort());
-exporter->update();
-```
-
-**MetaImage (.mhd)**
-```C++
-MetaImageExporter::pointer exporter = MetaImageExporter::New();
-exporter->setFilename("image.mhd");
-exporter->setInputConnection(filter->getOutputPort());
-exporter->update();
-```
 
 Visualize data
 --------------------------------
 
-Visualizing image data in FAST is done using renderer objects and these renderer objects have to be added to a view. The window object SimpleWindow has only one view. Renderers can be added to this view with the addRenderer method.
-Here is an example of creating a ImageRenderer object (for rendering 2D images) and a SimpleWindow object:
+Visualizing image data in FAST is done using renderer objects. 
+These renderer objects have to be added to a view. The window object SimpleWindow has only one view. Renderers can be added to this view with the addRenderer method.
+A view can either be in 3D mode (default) or in 2D mode.
+In 3D mode, data is visualized in 3D and can rotate the objects and move the camera around. 
+In 2D mode, data is visualized in a 2D and can only move the camera and zoom in and out.
+Below is an example of visualizing the filtered 2D image from the previous step.
 
 ```C++
+// Create an image renderer and add the filtered image to it
 ImageRenderer::pointer renderer = ImageRenderer::New();
 renderer->addInputConnection(filter->getOutputPort());
 
+// Create a window, set it in 2D mode and start the pipeline
 SimpleWindow::pointer window = SimpleWindow::New();
+window->set2DMode();
 window->addRenderer(renderer);
 window->start();
 ```
@@ -82,13 +70,7 @@ Any code after the start call will not execute until the window has been closed 
 
 Complete example of a simple pipeline
 --------------------------------
-Below is a complete example of a program with a simple pipeline with three steps: Import data, filter data using Gaussian smoothing and finally visualize the filtered image.
-First, all the needed header files are included.
-Next is the line which tells the program to use the namespace fast which all objects in FAST are created in.
-Below that is the main method which sets up the pipeline.
-Note that there are no explicit update calls here. 
-The runMainLoop method will call update on the pipeline which will trigger the execution of the whole pipeline.
-Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
+Below is a complete example of a program with the simple pipeline: Import image, filter image using Gaussian smoothing and finally visualize the filtered image.
 
 ```C++
 #include "FAST/Importers/ImageFileImporter.hpp"
@@ -112,19 +94,48 @@ int main() {
     ImageRenderer::pointer renderer = ImageRenderer::New();
     renderer->setInputConnection(filter->getOutputPort());
     SimpleWindow::pointer window = SimpleWindow::New();
+    window->set2DMode();
     window->addRenderer(renderer);
     window->start();
 }
 ```
 
+First, all the required header files are included.
+Next is the line which tells the program to use the namespace fast which all objects in FAST are created in.
+Below that is the main method which sets up the pipeline.
+Note that there are no explicit update calls here. 
+The start method will call update on the pipeline which will trigger the execution of the whole pipeline.
+
+
+Export data
+--------------------------------
+
+Image data in FAST can also be exported. The examples below show how the filtered image can be exported to disk.
+
+**Image (.jpg, .png etc)**
+```C++
+ImageExporter::pointer exporter = ImageExporter::New();
+exporter->setFilename("image.jpg");
+exporter->setInputConnection(filter->getOutputPort());
+exporter->update();
+```
+
+**MetaImage (.mhd)**
+```C++
+MetaImageExporter::pointer exporter = MetaImageExporter::New();
+exporter->setFilename("image.mhd");
+exporter->setInputConnection(filter->getOutputPort());
+exporter->update();
+```
+
 Streaming data through a pipeline
 --------------------------------
 
-FAST also supports executing a pipeline on streams of data.
-Data streams in this context can be real-time images from an ultrasound probe or a series of images stored on disk.
-Streams of images are created using Streamer objects which creates a DynamicData object which can be sent to algorithms and renderers.
+FAST supports executing a pipeline on streams of data, also called dynamic data. 
+Dynamic data can be real-time images from an ultrasound probe or a series of images stored on disk.
+Pipelines created for static data can be used for dynamic data as well, without changing anything.
 
-In the example below, MetaImage images with the name image_0.mhd, image_1.mhd, image_2.mhd and so on will be streamed, then processed with the GaussianSmoothingFilter and visualized with the ImageRenderer.
+Streamers are used to import dynamic data into FAST. In the example below, MetaImage images with the names image_0.mhd, image_1.mhd, image_2.mhd ... are imported from disk using the ImageFileStreamer and then sent into a pipeline which filters the data with Gaussian smoothing and shows it on screen.
 
 ```C++
 // Set up streamer
@@ -147,10 +158,3 @@ window->start();
 More examples
 --------------------------------
 More code examples can be found on the [examples page](http://github.com/smistad/FAST/wiki/Examples).
-
-Extending FAST
---------------------------------
-* [Create your own algorithm in FAST](http://github.com/smistad/FAST/wiki/Create-your-own-algorithm-in-FAST)
-* [Create your own data importer in FAST](http://github.com/smistad/FAST/wiki/Create-your-own-data-importer-in-FAST)
-* [Create your own data exporter in FAST](http://github.com/smistad/FAST/wiki/Create-your-own-data-exporter-in-FAST)
-* [Create your own renderer in FAST](http://github.com/smistad/FAST/wiki/Create-your-own-renderer-in-FAST)
