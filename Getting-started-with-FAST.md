@@ -6,60 +6,26 @@ Before getting started, make sure that you are able to build the framework on yo
 **Contents**
 * [Importing data](#importing-data)
 * [Execute an algorithm](#execute-an-algorithm)
-* [Device manager](#device-manager)
 * [Export data](#export-data)
 * [Visualize data](#visualize-data)
 * [Complete example of a simple pipeline](#complete-example-of-a-simple-pipeline)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
+* [More examples](#more-examples)
 * [Extending FAST](#extending-fast)
-* [Running the tests](https://github.com/smistad/FAST/wiki/Running-the-tests)
 
 ***
 
 Importing data
 --------------------------------
 
-Image data is imported to FAST using importer objects.
-
-Below is one example of importing an image stored as a metaimage (.mhd):
+Image data is imported to FAST using importer objects. Below is an example of importing an image stored on disk as a metaimage (.mhd). The same method can be used to import images stored as png, jpg and bmp.
 
 ```C++
-MetaImageImporter::pointer importer = MetaImageImporter::New();
-importer->setFilename("xx");
-Image::pointer image = importer->getOutput();
-importer->update();
+ImageFileImporter::pointer importer = ImageFileImporter::New();
+importer->setFilename("path/image.mhd");
 ```
-The first line creates a new MetaImageImporter object and a smart pointer (::pointer) to that object and the second line sets the filename of the file to open.
-The third line retrieves a smart pointer to the image which the importer creates after being executed.
-Finally, the last line importer->update() triggers the execution of the pipeline which in this case only consist of one import operation.
-
-Below are examples of using the other importers in FAST.
-
-**Image (.jpg, .png etc.)**
-```C++
-ImageImporter::pointer importer = ImageImporter::New();
-importer->setFilename("xx");
-Image::pointer image = importer->getOutput();
-importer->update();
-```
-
-**VTK Image**
-```C++
-VTKImageImporter::pointer importer = VTKImageImporter::New();
-importer->setInput(vtkImage);
-Image::pointer image = importer->getOutput();
-importer->update();
-```
-where the variable vtkImage is a VTK image.
-
-**ITK Image**
-```C++
-ITKImageImporter<ImageType>::pointer importer = ITKImageImporter<ImageType>::New();
-importer->setInput(itkImage);
-Image::pointer image = importer->getOutput();
-importer->update();
-```
-
+The first line creates a new ImageFileImporter object and a smart pointer (::pointer) to that object and the second line sets the filename of the file to open.
+The image is not actually imported from disk to memory until the update method on the importer object is called.
 
 Execute an algorithm
 --------------------------------
@@ -72,36 +38,7 @@ In addition, the algorithm needs an input image.
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setStandardDeviation(1.5);
 filter->setMaskSize(3);
-filter->setInput(image);
-Image::pointer filteredImage = filter->getOutput();
-filter->update();
-```
-
-Device manager
---------------------------------
-A device is a processor (CPU or GPU) and its memory on a given system.
-All image data has to be stored on some device and all algorithms have to be executed on a device.
-When no device is specified to the importers or algorithms, the device manager is used to request a default device.
-The default device can also be changed.
-This is done using the DeviceManager object which is a singleton like this:
-
-```C++
-// Get a GPU device and set it as the default device
-DeviceManager& deviceManager = DeviceManager::getInstance();
-deviceManager.setDefaultDevice(deviceManager.getOneGPUDevice());
-```
-
-Which device is to be used for a processing object in a pipeline can also be set explicitly like this:
-
-```C++
-DeviceManager& deviceManager = DeviceManager::getInstance();
-ExecutionDevice::pointer device = deviceManager.getOneGPUDevice();
-
-GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
-filter->setDevice(device); // Specify the device which the filter should be executed on
-filter->setInput(image);
-Image::pointer filteredImage = filter->getOutput();
-filter->update();
+filter->setInputConnection(importer->getOutputPort());
 ```
 
 Export data
@@ -113,7 +50,7 @@ Image data in FAST can also be exported:
 ```C++
 ImageExporter::pointer exporter = ImageExporter::New();
 exporter->setFilename("image.jpg");
-exporter->setInput(image);
+exporter->setInputConnection(filter->getOutputPort());
 exporter->update();
 ```
 
@@ -121,34 +58,19 @@ exporter->update();
 ```C++
 MetaImageExporter::pointer exporter = MetaImageExporter::New();
 exporter->setFilename("image.mhd");
-exporter->setInput(image);
+exporter->setInputConnection(filter->getOutputPort());
 exporter->update();
 ```
-
-**VTK**
-
-```C++
-vtkSmartPointer<VTKImageExporter> vtkExporter = VTKImageExporter::New();
-vtkExporter->SetInput(image);
-vtkSmartPointer<vtkImageData> vtkImage = vtkExporter->GetOutput();
-vtkExporter->Update();
-```
-
-where the variable image is an Image::pointer from FAST.
-
-**ITK**
-
-TODO
 
 Visualize data
 --------------------------------
 
-Visualizing image data in FAST is done using renderer objects and these renderer objects have to be added to a window.
+Visualizing image data in FAST is done using renderer objects and these renderer objects have to be added to a view. The window object SimpleWindow has only one view. Renderers can be added to this view with the addRenderer method.
 Here is an example of creating a ImageRenderer object (for rendering 2D images) and a SimpleWindow object:
 
 ```C++
 ImageRenderer::pointer renderer = ImageRenderer::New();
-renderer->setInput(image);
+renderer->addInputConnection(filter->getOutputPort());
 
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
@@ -157,43 +79,6 @@ window->start();
 
 The final call, start will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
 Any code after the start call will not execute until the window has been closed (which can be done by pressing Q or Escape).
-
-
-Below are examples of using the other renderers in FAST.
-
-**SliceRenderer**
-
-This object renders an orthogonal slice of 3D image. 
-Which plane and which slice to renderer get be set with the methods setSlicePlane() and setSliceToRender().
-
-```C++
-SliceRenderer::pointer renderer = SliceRenderer::New();
-renderer->setInput(image);
-renderer->setSlicePlane(PLANE_Z);
-renderer->setSliceToRender(20);
-
-SimpleWindow::pointer window = SimpleWindow::New();
-window->addRenderer(renderer);
-window->runMainLoop();
-```
-
-**SurfaceRenderer**
-
-The SurfaceRenderer renders a Surface object in the form of triangles.
-A Surface object can be created with the SurfaceExtraction algorithm on a 3D image.
-
-```C++
-SurfaceRenderer::pointer renderer = SurfaceRenderer::New();
-renderer->setInput(surface);
-
-SimpleWindow::pointer window = SimpleWindow::New();
-window->addRenderer(renderer);
-window->runMainLoop();
-```
-
-**VolumeRenderer**
-
-TODO
 
 Complete example of a simple pipeline
 --------------------------------
@@ -206,29 +91,29 @@ The runMainLoop method will call update on the pipeline which will trigger the e
 Also note that instead of creating separate image objects for each step, the output of the previous step is set as the input for the next step directly (filter->setInput(importer->getOutput())).
 
 ```C++
-#include "ImageImporter.hpp"
-#include "GaussianSmoothingFilter.hpp"
-#include "ImageRenderer.hpp"
-#include "SimpleWindow.hpp"
+#include "FAST/Importers/ImageFileImporter.hpp"
+#include "FAST/Algorithms/GaussianSmoothingFilter/GaussianSmoothingFilter.hpp"
+#include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
+#include "FAST/Visualization/SimpleWindow.hpp"
 
 using namespace fast;
 
 int main() {
     // Import image
-    ImageImporter::pointer importer = ImageImporter::New();
+    ImageFileImporter::pointer importer = ImageFileImporter::New();
     importer->setFilename("someimage.jpg");
 
     // Filter the image
     GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
     filter->setStandardDeviation(1.5);
-    filter->setInput(importer->getOutput());
+    filter->setInputConnection(importer->getOutputPort());
 
     // Render filtered image
     ImageRenderer::pointer renderer = ImageRenderer::New();
-    renderer->setInput(filter->getOutput());
+    renderer->setInputConnection(filter->getOutputPort());
     SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(renderer);
-    window->runMainLoop();
+    window->start();
 }
 ```
 
@@ -237,28 +122,31 @@ Streaming data through a pipeline
 
 FAST also supports executing a pipeline on streams of data.
 Data streams in this context can be real-time images from an ultrasound probe or a series of images stored on disk.
-Streams of images are created using Streamer objects which creates a DynamicImage object which can be sent to algorithms and renderers.
+Streams of images are created using Streamer objects which creates a DynamicData object which can be sent to algorithms and renderers.
 
-In the example below, MetaImage images with the name image_0.mhd, image_1.mhd, image_2.mhd and so on will be streamed to the default device, then processed with the GaussianSmoothingFilter and visualized with the ImageRenderer.
+In the example below, MetaImage images with the name image_0.mhd, image_1.mhd, image_2.mhd and so on will be streamed, then processed with the GaussianSmoothingFilter and visualized with the ImageRenderer.
+
 ```C++
 // Set up streamer
-MetaImageStreamer::pointer streamer = MetaImageImporter::New();
+ImageFileStreamer::pointer streamer = ImageFileStreamer::New();
 streamer->setFilenameFormat("image_#.mhd");
-DynamicImage dynamicImage = streamer->getOutput();
 
 // Filter the image
 GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
 filter->setStandardDeviation(1.5);
-filter->setInput(dynamicImage);
+filter->setInputConnection(streamer->getOutputPort());
 
 // Render filtered image
 ImageRenderer::pointer renderer = ImageRenderer::New();
-renderer->setInput(filter->getOutput());
+renderer->setInputConnection(filter->getOutputPort());
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
-window->runMainLoop();
+window->start();
 }
 ```
+More examples
+--------------------------------
+More code examples can be found on the [http://github.com/smistad/FAST/wiki/Examples](examples page)
 
 Extending FAST
 --------------------------------
