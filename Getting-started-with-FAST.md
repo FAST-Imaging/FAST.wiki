@@ -41,8 +41,6 @@ filter->setMaskSize(3);
 filter->setInputConnection(importer->getOutputPort());
 ```
 
-
-
 Visualize data
 --------------------------------
 
@@ -90,9 +88,11 @@ int main() {
     filter->setStandardDeviation(1.5);
     filter->setInputConnection(importer->getOutputPort());
 
-    // Render filtered image
+    // Create an image renderer and add the filtered image to it
     ImageRenderer::pointer renderer = ImageRenderer::New();
     renderer->setInputConnection(filter->getOutputPort());
+
+    // Create a window, set it in 2D mode and start the pipeline
     SimpleWindow::pointer window = SimpleWindow::New();
     window->set2DMode();
     window->addRenderer(renderer);
@@ -103,7 +103,7 @@ int main() {
 First, all the required header files are included.
 Next is the line which tells the program to use the namespace fast which all objects in FAST are created in.
 Below that is the main method which sets up the pipeline.
-Note that there are no explicit update calls here. 
+The setInputConnection and getOutputPort methods are used to connect the different pipeline objects (importers, algorithms, renderers etc.) in FAST.
 The start method will call update on the pipeline which will trigger the execution of the whole pipeline.
 
 
