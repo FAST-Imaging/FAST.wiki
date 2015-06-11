@@ -23,11 +23,11 @@ To start using the framework, see the [Getting started with FAST](https://github
 Build status
 ---------------------
 **Master branch**
-* Ubuntu Linux 14.04, AMD CPU, AMD GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Ubuntu-AMD-Master-NO-Visual.svg)
-* Mac OS X 10.9, Intel CPU, NVIDIA GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Mac-Master.svg)
-* Windows 8.1, Intel CPU, NVIDIA GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Windows-Master.svg)
+* Ubuntu Linux 14.04, AMD CPU, AMD GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Ubuntu-AMD-Master-NO-Visual.svg)
+* Mac OS X 10.9, Intel CPU, NVIDIA GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Mac-Master.svg)
+* Windows 8.1, Intel CPU, NVIDIA GPU - ![Build Status](http:/eriksmistad.no/upload/build/FAST-Windows-Master.svg)
 
 **Development branch**
-* Ubuntu Linux 14.04, AMD CPU, AMD GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Ubuntu-AMD-Development-NO-Visual.svg)
-* Mac OS X 10.9, Intel CPU, NVIDIA GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Mac-Development.svg)
-* Windows 8.1, Intel CPU, NVIDIA GPU - ![Build Status](http://thebigblob.com/upload/build/FAST-Windows-Development.svg)
+* Ubuntu Linux 14.04, AMD CPU, AMD GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Ubuntu-AMD-Development-NO-Visual.svg)
+* Mac OS X 10.9, Intel CPU, NVIDIA GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Mac-Development.svg)
+* Windows 8.1, Intel CPU, NVIDIA GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Windows-Development.svg)
