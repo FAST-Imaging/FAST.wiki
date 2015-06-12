@@ -71,7 +71,7 @@ The figure below shows an example of a simple pipeline with these two types of o
 
 The data objects have an internal timestamp (positive integer) which is always updated when the data is changed.
 Each process object has a list of timestamps for each input connection representing which version of the data objects was used the last time the process object was executed.
-In addition each process object has a flag indicating whether it has been modified or not. This could be a parameter or input change.
+In addition, each process object has a flag indicating whether it has been modified or not. This could be a parameter or input change.
 
 When the update method is called on a process object it will first call update on all input connections which again will call update on their input connections. Thus update will be called on all object backwards in the pipeline until a process object with no input connection is encountered (i.e. an importer object).
 If a process object is either modified or one of its parent data objects have changed timestamps the object will re-execute by calling its execute method.
