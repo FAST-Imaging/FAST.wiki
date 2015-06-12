@@ -6,7 +6,7 @@ For a more hands introduction to FAST, see the [Getting started guide](Getting-s
 **Contents**
 * [Overview](#overview)
 * [The execution pipeline](#the-execution-pipeline)
-* [Data organization on heterogeneous devices](#data-organization-on-heterogeneous-devices)
+* [Data organization on heterogeneous systems](#data-organization-on-heterogeneous-systems)
 * [Data streaming](#data-streaming)
 * [Visualization](#visualization)
 * [Tests](#tests)
@@ -78,7 +78,7 @@ When the update method is called on a process object it will first call update o
 If a process object is either modified or one of its parent data objects have changed timestamps the object will re-execute by calling its execute method.
 Thus each process object will implement its own execute method, while the update method is the same for each process object.
 
-Data organization on heterogeneous devices
+Data organization on heterogeneous systems
 ------------------------------------
 
 Data organization and synchronization is one of the key components in this framework as everything will be built on top of it. 
