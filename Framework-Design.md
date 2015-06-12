@@ -35,7 +35,7 @@ Next is the core of the framework which is split into several groups:
 * Importers/Exporters - Data import and export objects for different formats such as MetaImage (.mhd), raw, ITK and VTK.
 * Streamers - Objects that enable streaming of data
 * Algorithms - A set of commonly used filtering, segmentation and registration algorithms.
-* Visualization - A set of renderers such as image, volume, slice and mesh renderers.
+* Visualization - A set of renderers such as image, segmentation, volume, slice and mesh renderers.
 * Tests - A set of tests for the framework which ensures that all parts of the framework are working properly.
 * Benchmarks - Mechanisms for measuring, assimilating and reporting the runtime of all operations in the framework.
 
@@ -47,25 +47,35 @@ The execution pipeline
 ------------------------------------
 
 FAST uses a demand-driven execution pipeline similar to what is used in ITK and VTK.
-This entails that each processing step is first linked together to form a pipeline and that it does not execute until some object requests data through an update call on one of the processing objects. This can currently be done in two ways:
+This entails that each processing step is first linked together to form a pipeline.
+Pipelines are not executed until the update method is called on one of the processing objects in the pipeline. 
+This can be done in two ways:
 * Explicitly by calling the update method on a object in the pipeline.
-* Implicitly with a visualization/renderer which will call update on its input data repeatedly several times per second given by its framerate.
+* Implicitly by a renderer which will call update on its input connections repeatedly.
 
-The pipeline consist of two types of objcets: Process objects and data object, which extends the abstract base classes ProcessObject and DataObject respectively.
+A pipeline consists of process objects which extend the abstract base classes ProcessObject. 
+A process object performs processing and may have zero, one or several input connections which connect it to other process objects.
+Most process objects produce data objects which extend the abstract base class DataObject.
+These data objects can be added to output ports, which are used to connect a process object to the input ports of other process objects.
+The following example shows how a process object A is connected to a process object B in FAST.
 
-A data object contains data and has always exactly one parent object while a process objects is an object that performs processing and may have zero, one or several parent data objects. The figure below illustrates a simple pipeline with these two types of objects.
+```C++
+processObjectA->setInputConnection(processObjectB->getOutputPort());
+```
+In this example, process object A uses the output of process object B as input.
+
+Similar to the newest version of VTK (version 6), FAST uses a pipeline where the data objects are not explicitly part of the pipeline.
+The figure below shows an example of a simple pipeline with these two types of objects.
 
 [[images/simple_pipeline.png]]
 
 The data objects have an internal timestamp (positive integer) which is always updated when the data is changed.
-Each process object that has parent data objects has a list of timestamps for each parent data object representing which version of the data objects was used the last time the process object was executed.
+Each process object has a list of timestamps for each input connection representing which version of the data objects was used the last time the process object was executed.
 In addition each process object has a flag indicating whether it has been modified or not. This could be a parameter or input change.
 
-When the update method is called on a process object it will first call update on all its parent data objects which again will call update on their parent process objects. Thus update will be called on all object backwards in the pipeline until a process object with no parent data is encountered (i.e. an importer object).
-
+When the update method is called on a process object it will first call update on all input connections which again will call update on their input connections. Thus update will be called on all object backwards in the pipeline until a process object with no input connection is encountered (i.e. an importer object).
 If a process object is either modified or one of its parent data objects have changed timestamps the object will re-execute by calling its execute method.
-
-Thus each process object will implement its own execute method while the update method is the same for each process object.
+Thus each process object will implement its own execute method, while the update method is the same for each process object.
 
 Data organization on heterogeneous devices
 ------------------------------------
