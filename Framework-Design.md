@@ -1,6 +1,7 @@
 **This page is currently outdated, but will be updated soon!**
 
-This page contains a description of FAST.
+This page contains a short description of FAST. For a more detailed description download the [scientific article on FAST](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf) (The final publication os available at [Springer](http://dx.doi.org/10.1007/s11548-015-1158-5)).
+For a more hands introduction to FAST, see the [Getting started guide](Getting-started-with-FAST) and the [examples page](Examples).
 
 **Contents**
 * [Overview](#overview)
