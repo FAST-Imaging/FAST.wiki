@@ -144,12 +144,7 @@ Thus, each image object has a set of flags indicating whether the data (in the f
 When one device has changed some data, these are set to false for all devices except the device in which the change was performed.
 Next time the data is requested on a device, the flag is checked and if is false a data transfer will start and the flag will be set to true for that device.
 
-**Data removal**
-
-**Memory usage**
-
-
-Concurrent data streaming
+Data streaming
 ------------------------------------
 
 Streamers are objects that provide access to dynamic image data (i.e. a stream of images).
@@ -176,21 +171,21 @@ The Qt framework is chosen as the graphical user interface (GUI) because:
 * Enables creation of simple forms and buttons.
 * Object oriented (C++).
 
-
-Currently, the framework only has one type of window called SimpleWindow which contains one View while a View can contain several renderers.
-All windows will be implemented using a QWidget, while the View object is based on the QGLWidget which is a widget that may be rendered to by OpenGL.
-The renderers does the actual renderering of images.
-
-Four different types of renderers is available in the framework (the first three are for 3D images, while the last one is for 2D images):
-* Surface renderer - Renders a surface mesh of triangles
+Currently, the framework has two types of built-in windows SimpleWindow and DualViewWindow.
+SimpleWindow has only one view, while the DualViewWindow has two views.
+A view shows one visualization and may either be 2D or 3D.
+All windows are implemented using a QWidget, while the View object is based on the QGLWidget which is a widget that may be rendered to by OpenGL.
+The rendering is done by renderer objects. Several different types of renderers are available in the framework:
+* Image renderer - For displaying 2D images.
+* Segmentation renderer - For displaying an image segmentation in 2D.
+* Mesh renderer - Renders a mesh of triangles
 * Slice renderer - Extracts data from a volume in an arbitrary plane using trilinear interpolation.
 * Volume renderer - Creates an image of a volume using ray casting.
-* Image renderer - For displaying 2D images.
-
 
 Tests
 ------------------------------------
 
-FAST also comes with a large set of unit and system tests, these are all located in the Tests folder and use data which can be downloaded separatly.
+FAST also comes with a large set of unit and system tests, these are all located in the Tests folder and use data which can be downloaded separately.
 The testing framework [Catch](https://github.com/philsquared/Catch) is used which only consist of a single header file (catch.hpp).
+FAST is compiled and tested continuously as new code is contributed to its git repository. This is done on three systems with different CPUs, GPUs and operating systems to ensure that the framework is working properly on different platforms and hardware.
 
