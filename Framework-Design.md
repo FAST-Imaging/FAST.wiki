@@ -109,10 +109,10 @@ Thus, if a device wants to write to an image, it has to wait for all other opera
 And when it is writing to the image, no other devices can read or write to the image.
 
 To facilitate this, several DataAccess objects for each data object. The following are access ojects for an Image data object in FAST.
-* OpenCLBufferAccess - provides access to an OpenCL buffer of the image. The pixels are stored as in row-major order (x+y*width (2D) and x+y*width+z*width*height (3D))
+* OpenCLBufferAccess - provides access to an OpenCL buffer of the image. The pixels are stored in row major order.
 * OpenCLImageAccess2D - provides access to an OpenCL 2D image object. Not valid for 3D images.
 * OpenCLImageAccess3D - provides access to an OpenCL 3D image object. Not valid for 2D images.
-* ImageAccess - provides access to the pixels on the host. The pixels are stored in row-major order (x+y*width (2D) and x+y*width+z*width*height (3D)).
+* ImageAccess - provides access to the pixels on the host. The pixels are stored in row-major order.
 
 These objects are created by calling one of the following methods on the Image object:
 * getOpenCLBufferAccess()
@@ -124,8 +124,7 @@ Arguments to these methods are which device wants to access the image and what t
 From these objects an OpenCL Image (texture on a GPU) or Buffer object can be retrieved which is needed to perform OpenCL computations.
 
 The DataAccess objects also have methods for releasing the access, thus enabling other devices to perform write operations on the image.
-The access will also be released in the destructor of this object to avoid programmers creating a deadlock.
-However, this does not delete the actual data on the device.
+The access will also be released in the destructor of this object to avoid programmers creating a deadlock. However, this does not delete the actual data on the device.
 When access to an object is requested, the framework will check that any previous access objects has been released.
 If not, an exception is thrown.
 This is ensure that the user doesn't have multiple access to a data object at the same time.
