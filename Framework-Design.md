@@ -29,6 +29,7 @@ The libraries in this layer are:
 * Eigen - A fast cross-platform linear algebra library.
 * Qt - A cross-platform graphical user interface (GUI) toolkit
 * Boost - A C++ utility library
+* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy
 
 Next is the core of the framework which is split into several groups:
 
