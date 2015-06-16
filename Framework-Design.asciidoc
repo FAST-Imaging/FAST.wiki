@@ -1,5 +1,3 @@
-**This page is currently outdated, but will be updated soon!**
-
 This page contains a short description of FAST. For a more detailed description download the [scientific article on FAST](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf) (The final publication os available at [Springer](http://dx.doi.org/10.1007/s11548-015-1158-5)).
 For a more hands introduction to FAST, see the [Getting started guide](Getting-started-with-FAST) and the [examples page](Examples).
 
@@ -29,7 +27,7 @@ The libraries in this layer are:
 * Eigen - A fast cross-platform linear algebra library.
 * Qt - A cross-platform graphical user interface (GUI) toolkit
 * Boost - A C++ utility library
-* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy
+* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy. (Optional)
 
 Next is the core of the framework which is split into several groups:
 
@@ -108,13 +106,13 @@ The general rule is that several devices can perform read-only operations on an 
 However, if any device needs to write to an image, only that device can have access to the image at that time.
 This is to ensure data coherency across devices.
 Thus, if a device wants to write to an image, it has to wait for all other operations on that image to finish.
-And when it is writing to the image, no other devices can read or write to that image.
+And when it is writing to the image, no other devices can read or write to the image.
 
-To facilitate this, several DataAccess objects are introduced:
-* OpenCLBufferAccess - provides access to an OpenCL buffer of the image. The pixels are stored as x+y*width (2D) and x+y*width+z*width*height (3D)
+To facilitate this, several DataAccess objects for each data object. The following are access ojects for an Image data object in FAST.
+* OpenCLBufferAccess - provides access to an OpenCL buffer of the image. The pixels are stored as in row-major order (x+y*width (2D) and x+y*width+z*width*height (3D))
 * OpenCLImageAccess2D - provides access to an OpenCL 2D image object. Not valid for 3D images.
 * OpenCLImageAccess3D - provides access to an OpenCL 3D image object. Not valid for 2D images.
-* ImageAccess - provides access to an data array (void *) on the host. The pixels are stored as x+y*width (2D) and x+y*width+z*width*height (3D).
+* ImageAccess - provides access to the pixels on the host. The pixels are stored in row-major order (x+y*width (2D) and x+y*width+z*width*height (3D)).
 
 These objects are created by calling one of the following methods on the Image object:
 * getOpenCLBufferAccess()
@@ -123,14 +121,14 @@ These objects are created by calling one of the following methods on the Image o
 * getImageAccess()
 
 Arguments to these methods are which device wants to access the image and what type of access is desired (Read-only or Read-and-write).
-From these objects an OpenCL Image (texture on a GPU) or Buffer object can retrieved which is needed to perform OpenCL computations on the image or pointer to main memory can be request for doing processing on the CPU using C++.
+From these objects an OpenCL Image (texture on a GPU) or Buffer object can be retrieved which is needed to perform OpenCL computations.
+
 The DataAccess objects also have methods for releasing the access, thus enabling other devices to perform write operations on the image.
 The access will also be released in the destructor of this object to avoid programmers creating a deadlock.
-When the access is released, the OpenCL Image/Buffer object pointer is invalidated to ensure that the program can no longer manipulate the data.
 However, this does not delete the actual data on the device.
 When access to an object is requested, the framework will check that any previous access objects has been released.
-If not an exception should be thrown.
-This is ensure that the user doesn't have multiple access to one image object at the same time.
+If not, an exception is thrown.
+This is ensure that the user doesn't have multiple access to a data object at the same time.
 
 
 **Data change**
@@ -142,9 +140,9 @@ This is often referred to as lazy loading.
 The benefit of lazy loading is that the number of data transfers can be reduced.
 However, the drawback is that there will be a transfer cost the next time some processing has to be performed on another device which doesn't have the updated data.
 
-Thus, each image object has a set of flags indicating whether the data (in the form of OpenCL buffers and images and data array) is up to date for each device.
-When one device has changed some data, these are set to false for all devices except the device in which the change was performed.
-Next time the data is requested on a device, the flag is checked and if is false a data transfer will start and the flag will be set to true for that device.
+Each image object has a set of flags indicating whether the data (in the form of OpenCL buffers, OpenCL image, data arrays etc.) is up to date for each device.
+When one device has changed some data, these are set to false for all devices except the device which performed the modification.
+Next time the data is requested on a device, the flag is checked and if it is false, a data transfer will start and the flag will be set to true for that device.
 
 Data streaming
 ------------------------------------
