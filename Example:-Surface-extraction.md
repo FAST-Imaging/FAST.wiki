@@ -1,3 +1,4 @@
+[[images/surface_extraction.png]]
 ```C++
 /**
  * Examples/Visualization/extractSurfaceAndRender.cpp
@@ -24,9 +25,8 @@ int main() {
     // Render and visualize the mesh
     MeshRenderer::pointer surfaceRenderer = MeshRenderer::New();
     surfaceRenderer->setInputConnection(extraction->getOutputPort());
-    surfaceRenderer->enableRuntimeMeasurements();
 
-	SimpleWindow::pointer window = SimpleWindow::New();
+    SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(surfaceRenderer);
     window->setTimeout(5*1000); // automatically close window after 5 seconds
     window->start();
