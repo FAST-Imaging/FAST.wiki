@@ -1,3 +1,5 @@
+[[images/seeded_region_growing.png]]
+
 ```C++
 /**
  * Examples/Segmentation/seededRegionGrowingSegmentation.cpp
