@@ -31,3 +31,5 @@ Build status
 * Ubuntu Linux 14.04, AMD CPU, AMD GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Ubuntu-AMD-Development-NO-Visual.svg)
 * Mac OS X 10.9, Intel CPU, NVIDIA GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Mac-Development.svg)
 * Windows 8.1, Intel CPU, NVIDIA GPU - ![Build Status](http://eriksmistad.no/upload/build/FAST-Windows-Development.svg)
+
+[[images/surface_extraction.png]] [[images/binary_thresholding.png]]
