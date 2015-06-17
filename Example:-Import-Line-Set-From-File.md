@@ -1,3 +1,5 @@
+[[images/line_set_importer.png]]
+
 ```C++
 /**
  * Examples/DataImport/importLineSetFromFile.cpp
