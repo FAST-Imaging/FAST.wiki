@@ -1,3 +1,5 @@
+[[images/point_set_importer.png]]
+
 ```C++
 /**
  * Examples/DataImport/importPointSetFromFile.cpp
