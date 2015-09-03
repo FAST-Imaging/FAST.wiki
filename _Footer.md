@@ -1,1 +1,1 @@
-If this wiki page lacks some information or is incorrect please let us know! You can edit this wiki page yourself or send an email to smistad@idi.ntnu.no
+If this wiki page lacks some information or is incorrect please let us know! You can edit this wiki page yourself or send an email to ersmistad@gmail.com
