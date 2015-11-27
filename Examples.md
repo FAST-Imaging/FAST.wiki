@@ -55,7 +55,7 @@ Visualization
 | ----------- |--------------|
 | [Extract surface mesh from volume and visualize it](https://github.com/smistad/FAST/wiki/Example:-Surface-extraction) | SurfaceExtraction, MeshRenderer, ImageFileImporter |
 
-Graphical user interface (GUI)
+Graphical user interface
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
