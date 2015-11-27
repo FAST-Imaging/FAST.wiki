@@ -5,6 +5,7 @@
 * [Segmentation](#segmentation)
 * [Registration](#registration)
 * [Visualization](#visualization)
+* [Graphical user interface](#graphical-user-interface)
 * [Interoperability](#interoperability)
 * [Extending FAST](#extending-fast)
 * [Wishlist](#wishlist)
@@ -54,11 +55,11 @@ Visualization
 | ----------- |--------------|
 | [Extract surface mesh from volume and visualize it](https://github.com/smistad/FAST/wiki/Example:-Surface-extraction) | SurfaceExtraction, MeshRenderer, ImageFileImporter |
 
-Graphical user interface
+Graphical user interface (GUI)
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
-| [Create a window with some buttons, input fields which control the parameters to an algorithm, and a 2D view showing the result](https://github.com/smistad/FAST/wiki/Example:-Simple-GUI) | |
+| [Simple GUI to control the parameters of an algorithm and visualize the result](https://github.com/smistad/FAST/wiki/Example:-Simple-GUI) | |
 
 Interoperability
 ------------------------
