@@ -1,4 +1,8 @@
 [[images/SimpleGUI.png]]
+
+This example will show you how to create the simple GUI shown in the image above. The GUI contains one 3D view and two sliders for changing the parameters of two different algorithms, Gaussian smoothing and surface extraction. Changing the parameters will automatically trigger the algorithms to re-execute and the new result is displayed immediately in the 3D view. FAST uses Qt for the GUI, and several Qt elements such as QSlider, QLabel, QPushButton and QBoxLayout will be used in this example.
+
+First, the SimpleGUI class which represents a window. It extends the FAST Window object.
 ```C++
 /**
  * Examples/GUI/SimpleGUI/SimpleGUI.hpp
@@ -164,6 +168,7 @@ void SimpleGUI::updateSmoothingParameter(int value) {
 } // end namespace fast
 ```
 
+Finally, the main function which instantiates the SimpleGUI object and starts the pipeline:
 ```C++
 /**
  * Examples/GUI/SimpleGUI/main.hpp
