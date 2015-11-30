@@ -1,3 +1,4 @@
+[[images/SimpleGUI.png]]
 ```C++
 /**
  * Examples/GUI/SimpleGUI/SimpleGUI.hpp
