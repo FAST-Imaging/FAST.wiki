@@ -59,7 +59,7 @@ Graphical user interface
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
-| [Simple GUI to control the parameters of an algorithm and visualize the result](https://github.com/smistad/FAST/wiki/Example:-Simple-GUI) | |
+| [Simple GUI to change parameters of algorithms and visualize the result](https://github.com/smistad/FAST/wiki/Example:-Simple-GUI) | Window, GaussianSmoothingFilter, SurfaceExtraction, MeshRenderer, ImageFileImporter |
 
 Interoperability
 ------------------------
