@@ -66,7 +66,7 @@ Use brew to install ITK and VTK:
 brew install homebrew/install/insighttoolkit
 ```
 
-Configure cmake with VTK_INTEROP and ITK_INTEROP set ON/True and compile
+Configure cmake with FAST_VTK_INTEROP and FAST_ITK_INTEROP ON and compile.
 
 **Running the tests**
 
