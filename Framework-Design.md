@@ -102,32 +102,31 @@ An image can also have multiple channels, or components, and currently 1-4 chann
 **Data access**
 
 Two forms of data access are possible in the framework: 1) Read-only, 2) Read and write.
-The general rule is that several devices can perform read-only operations on an image coherently.
+The general rule is that several devices can perform read-only operations on an image at the same time.
 However, if any device needs to write to an image, only that device can have access to the image at that time.
 This is to ensure data coherency across devices.
 Thus, if a device wants to write to an image, it has to wait for all other operations on that image to finish.
 And when it is writing to the image, no other devices can read or write to the image.
 
-To facilitate this, several DataAccess objects for each data object. The following are access ojects for an Image data object in FAST.
+To facilitate this, several DataAccess objects exists for each data object. The following are access ojects for the Image data object in FAST.
 * OpenCLBufferAccess - provides access to an OpenCL buffer of the image. The pixels are stored in row major order.
-* OpenCLImageAccess2D - provides access to an OpenCL 2D image object. Not valid for 3D images.
-* OpenCLImageAccess3D - provides access to an OpenCL 3D image object. Not valid for 2D images.
+* OpenCLImageAccess - provides access to an OpenCL 2D or 3D image object.
 * ImageAccess - provides access to the pixels on the host. The pixels are stored in row-major order.
 
 These objects are created by calling one of the following methods on the Image object:
 * getOpenCLBufferAccess()
-* getOpenCLImageAccess2D()
-* getOpenCLImageAccess3D()
+* getOpenCLImageAccess()
 * getImageAccess()
 
-Arguments to these methods are which device wants to access the image and what type of access is desired (Read-only or Read-and-write).
-From these objects an OpenCL Image (texture on a GPU) or Buffer object can be retrieved which is needed to perform OpenCL computations.
+Arguments to these methods are which device wants to access the image and what type of access is needed, read-only (ACCESS_READ) or read-and-write (ACCESS_READ_WRITE).
+These methods will also make sure that only one access object can write to the data at a specific time.
+If several devices are reading from a data object, and write access is requested, these methods will block execution until all other devices have finished reading.
+The methods will also block if a device is writing to a data object, and some other device try to request read access.
+Note that using the ACCESS_READ_WRITE flag will mark the data as modified which can trigger re-execution of any process object which has this data as input, therefore always use ACCESS_READ when only read access is needed.
 
+From the access objects, an OpenCL Image (texture on a GPU) or Buffer object can be retrieved which is needed to perform OpenCL computations.
 The DataAccess objects also have methods for releasing the access, thus enabling other devices to perform write operations on the image.
 The access will also be released in the destructor of this object to avoid programmers creating a deadlock. However, this does not delete the actual data on the device.
-When access to an object is requested, the framework will check that any previous access objects has been released.
-If not, an exception is thrown.
-This is ensure that the user doesn't have multiple access to a data object at the same time.
 
 
 **Data change**
