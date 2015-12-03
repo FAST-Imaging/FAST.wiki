@@ -153,7 +153,6 @@ renderer->setInputConnection(filter->getOutputPort());
 SimpleWindow::pointer window = SimpleWindow::New();
 window->addRenderer(renderer);
 window->start();
-}
 ```
 More examples
 --------------------------------
