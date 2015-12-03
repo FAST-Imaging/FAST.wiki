@@ -7,7 +7,7 @@ A detailed description of the framework design can be found [on the project wiki
 Erik Smistad, Mohammadmehdi Bozorgi, Frank Lindseth.  
 International Journal of Computer Assisted Radiology and Surgery. February 2015.
 
-Preprint of article can be downloaded from [here](http://www.thebigblob.com/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf).
+Preprint of article can be downloaded from [here](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf).
 If you use FAST for research, please cite this article.
 
 Getting started with FAST
