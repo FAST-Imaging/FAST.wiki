@@ -1,1 +1,1 @@
-If this wiki page lacks some information or is incorrect please let us know! You can edit this wiki page yourself or send an email to ersmistad@gmail.com
+If this wiki page lacks some information or is incorrect please let us know! You can edit this wiki page yourself, send an email to ersmistad@gmail.com or [![Join the chat at https://gitter.im/smistad/FAST](https://badges.gitter.im/smistad/FAST.svg)](https://gitter.im/smistad/FAST?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
