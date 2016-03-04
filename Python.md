@@ -22,4 +22,43 @@ importer.setFilename("somefile.png")
 
 Writing interface files
 -------------------------------
+Generally you should create one interface file for each class you want to expose in Python. This file should have the postfix .i and be added in the closest CMakeLists.txt using the fast_add_python_interfaces macro:
+```CMake
+fast_add_python_interfaces(
+	ImageFileImporter.i
+)
+```
 
+The interface file should have the following structure
+* Include (%include) any other interface files which the interface files depends on. For instance if your class extends other classes you should include the interface files for those classes.
+* If your class is encapsulated in a shared pointer, declare this using the %shared_ptr macro.
+* Declare the class as you would when creating a C++ header file. Only add the methods you want to expose in the Python wrapper. There is no need to include private or protected methods. However, you should add the private constructor to indicate that SWIG should not create a default constructor.
+* Add the %template macro to indicate that the class is an instance of the SharedPointer<> FAST template.
+
+Here is an example of an interface file.
+```C++
+// This adds support for converting std::string into python strings
+%include "std_string.i"
+
+// Since ImageFileImporter extends ProcessObject, we need to include the interface file for it as well.
+%include "FAST/ProcessObject.i"
+
+// Declare that ImageFileImporter is a shared pointer
+%shared_ptr(fast::ImageFileImporter)
+
+// Declare the class and the exposed methods
+namespace fast {
+
+class ImageFileImporter : public ProcessObject {
+    public:
+    	static SharedPointer<ImageFileImporter> New();
+        void setFilename(std::string filename);
+    private:
+    	ImageFileImporter();
+};
+
+// Add a template declaration for the class.
+%template(ImageFileImporterPtr) SharedPointer<ImageFileImporter>;
+
+} // end namespace fast
+```
