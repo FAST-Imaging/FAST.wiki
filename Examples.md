@@ -42,6 +42,7 @@ Segmentation
 | ----------- |--------------|
 | [Binary thresholding](https://github.com/smistad/FAST/wiki/Example:-Binary-thresholding) | BinaryThresolding, ImageFileImporter, ImageRenderer, SegmentationRenderer |
 | [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
+| [Airway segmentation and centerline extraction](https://github.com/smistad/FAST/wiki/Example:-Airway-segmentation-and-centerline-extraction) | AirwaySegmentation, CenterlineExtraction, ImageFileImporter, MeshRenderer, LineRenderer |
 
 Registration
 ------------------------
