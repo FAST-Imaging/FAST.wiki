@@ -1,3 +1,4 @@
+[[images/airway_segmentation.png]]
 ```C++
 /**
  * Examples/Segmentation/airwaySegmentation.cpp
