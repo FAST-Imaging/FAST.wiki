@@ -15,11 +15,11 @@ The test framework used is called Catch and here are some examples of how to use
 
 ```bash
 # Run all tests
-./Tests/testFAST
+./bin/testFAST
 
 # See a list of all tests available
-./Tests/testFAST -l
+./bin/testFAST -l
 
 # Run tests with a specific tag
-./Tests/testFAST [SliceRenderer]
+./bin/testFAST [SliceRenderer]
 ```
