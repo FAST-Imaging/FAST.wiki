@@ -34,7 +34,7 @@ Download Eigen 3 from http://eigen.tuxfamily.org and extract the it.
 If you want to build the Python wrappers, you need to download SWIG as well.
 Download the swigwin version with prebuilt executable for windows from [http://swig.org/download.html](http://swig.org/download.html).
 Set the CMake flag SWIG_EXECUTABLE to C:/path/to/swig/swig.exe.
-Also, make sure FAST_MODULE_Python is enabled.
+Also, make sure FAST_MODULE_Python is enabled and that PYTHON_LIBRARY_DEBUG, PYTHON_LIBRARY and PYTHON_INCLUDE_DIR are set correctly.
 
 **Compile**
 
