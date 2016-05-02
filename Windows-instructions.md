@@ -29,6 +29,13 @@ Download GLEW from http://glew.sourceforge.net/ and install it.
 
 Download Eigen 3 from http://eigen.tuxfamily.org and extract the it.
 
+*SWIG (Optional)*
+
+If you want to build the Python wrappers, you need to download SWIG as well.
+Download the swigwin version with prebuilt executable for windows from [http://swig.org/download.html](http://swig.org/download.html).
+Set the CMake flag SWIG_EXECUTABLE to C:/path/to/swig/swig.exe.
+Also, make sure FAST_MODULE_Python is enabled.
+
 **Compile**
 
 Download the FAST source code.
