@@ -18,6 +18,10 @@ After building the Python wrappers, a _fast.so/pyd library file and a fast.py Py
 import sys
 sys.path.append('/path/to/fast/build/lib')
 ```
+This path can also be added to the environment variable PYTHONPATH:
+```bash
+export PYTHONPATH=/path/to/fast/build/lib
+```
 
 Since all FAST objects are encapsulated in smart pointers you need to create each object using the static New method:
 ```Python
