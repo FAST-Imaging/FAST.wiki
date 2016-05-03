@@ -31,10 +31,11 @@ Download Eigen 3 from http://eigen.tuxfamily.org and extract the it.
 
 *SWIG (Optional)*
 
-If you want to build the Python wrappers, you need to download SWIG as well.
+If you want to build the Python wrappers, you need to download SWIG and python as well.
 Download the swigwin version with prebuilt executable for windows from [http://swig.org/download.html](http://swig.org/download.html).
 Set the CMake flag SWIG_EXECUTABLE to C:/path/to/swig/swig.exe.
 Also, make sure FAST_MODULE_Python is enabled and that PYTHON_LIBRARY_DEBUG, PYTHON_LIBRARY and PYTHON_INCLUDE_DIR are set correctly.
+If you get several link errors like: "error LNK2019: unresolved external symbol __imp_PyType_IsSubtype referenced in function ...". Make sure you have downloaded the 64 bit version of python (see [https://www.python.org/downloads/windows/](https://www.python.org/downloads/windows/)).
 
 **Compile**
 
