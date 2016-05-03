@@ -9,7 +9,9 @@ sudo apt-get install swig3.0
 
 For Windows you should download SWIG binaries from the [SWIG homepage](http://www.swig.org/download.html).
 
-CMake will try to automatically find SWIG on your system, and if it's found it will build the Python wrappers automatically. If CMake can't find SWIG after you installed it, set the SWIG_EXECUTABLE variable manually. On Ubuntu the executable is installed at /usr/bin/swig3.0
+CMake will try to automatically find SWIG on your system, and if it's found it will build the Python wrappers automatically. If CMake can't find SWIG after you installed it, set the SWIG_EXECUTABLE variable manually. On Ubuntu the executable is installed at /usr/bin/swig3.0.
+
+Also, make sure you have installed the 64-bit version of python on your system.
 
 Using the Python wrappers
 -------------------------------
