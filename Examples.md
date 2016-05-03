@@ -8,6 +8,7 @@
 * [Graphical user interface](#graphical-user-interface)
 * [Interoperability](#interoperability)
 * [Extending FAST](#extending-fast)
+* [Python](#python)
 * [Wishlist](#wishlist)
 
 To build all examples, set the FAST_BUILD_EXAMPLES cmake option.
@@ -73,6 +74,12 @@ Extending FAST
 | Name        | Objects used |
 | ----------- |--------------|
 |[Create an algorithm in FAST](https://github.com/smistad/FAST/wiki/Create-your-own-algorithm-in-FAST) | ProcessObject, Image|
+
+Python
+------------------------
+| Name        | Objects used |
+| ----------- |--------------|
+|[Using FAST in Python](https://github.com/smistad/FAST/wiki/Example:-Python) | ImageFileImporter, ImageRenderer, SimpleWindow |
 
 Wishlist
 ------------------------
