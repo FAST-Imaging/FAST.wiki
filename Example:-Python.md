@@ -3,12 +3,13 @@ The semantics of the python bindings are very similar to C++. Below is an exampl
 ```Python
 import fast
 importer = fast.ImageFileImporter.New()
-importer.setFilename('image.png')
+importer.setFilename(fast.TEST_DATA_DIR + 'US-2D.jpg')
 
 renderer = fast.ImageRenderer.New()
 renderer.setInputConnection(importer.getOutputPort())
 
 window = fast.SimpleWindow.New()
+window.set2DMode()
 window.addRenderer(renderer)
 window.start()
 ```
