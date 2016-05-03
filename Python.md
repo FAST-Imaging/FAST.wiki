@@ -13,12 +13,20 @@ CMake will try to automatically find SWIG on your system, and if it's found it w
 
 Using the Python wrappers
 -------------------------------
-After building the Python wrappers, a _fast.so library file and a fast.py Python file will appear in the build directory. These two files constitutes the Python wrappers for FAST. In order to use the wrappers you may start the Python interpreter in this folder and type "import fast" to start. Since all FAST objects are encapsulated in smart pointers you need to create each object using the static New method:
+After building the Python wrappers, a _fast.so/pyd library file and a fast.py Python file will appear in the lib folder of your build directory. These two files constitutes the Python wrappers for FAST. In order to use the fast Python module you need to make sure Python can find it. This can be done by appending the path to the system path as follows.
+```Python
+import sys
+sys.path.append('/path/to/fast/build/lib')
+```
+
+Since all FAST objects are encapsulated in smart pointers you need to create each object using the static New method:
 ```Python
 import fast
 importer = fast.ImageFileImporter.New()
-importer.setFilename("somefile.png")
+importer.setFilename(fast.TEST_DATA_DIR + 'US-2D.jpg')
 ```
+
+You can find more Python examples at the [example page](https://github.com/smistad/fast/wiki/Examples#python).
 
 Writing interface files
 -------------------------------
