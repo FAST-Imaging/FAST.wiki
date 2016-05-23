@@ -1,4 +1,4 @@
-FAST has also support for Python. The Python wrapper is generated using [SWIG](http://swig.org/) and a set of interface files (.i) found throughout the repository. In order to expose a specific FAST class in the Python wrappers, you need to create an interface file. Instructions on how to do this can be found [below](#writing-interface-files).
+FAST has also support for Python. It is a separate module which have to be enabled with the FAST_MODULE_Python cmake flag. The Python wrapper is generated using [SWIG](http://swig.org/) and a set of interface files (.i) found throughout the repository. In order to expose a specific FAST class in the Python wrappers, you need to create an interface file. Instructions on how to do this can be found [below](#writing-interface-files).
 
 Building the Python wrappers
 -------------------------------
