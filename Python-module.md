@@ -34,6 +34,10 @@ importer.setFilename(fast.TEST_DATA_DIR + 'US-2D.jpg')
 
 You can find more Python examples at the [example page](https://github.com/smistad/fast/wiki/Examples#python).
 
+If you get the following error:
+```ImportError: dynamic module does not define init function (init_fast)```
+You have most likely built FAST using a different version of python libs (e.g. python 3) than the one you are trying to use it from (e.g. python 2). To fix this, set the correct version of python libs with CMake, see the cmake group python.
+
 Writing interface files
 -------------------------------
 Generally you should create one interface file for each class you want to expose in Python. This file should have the postfix .i and be added in the closest CMakeLists.txt using the fast_add_python_interfaces macro:
