@@ -19,6 +19,12 @@ For windows, you might get the error that numpy/arrayobject.h was not found. To 
 ```bash
 mklink /D C:\Python27\include\numpy C:\Python27\Lib\site-packages\numpy\core\include\numpy
 ```
+On windows the Python paths in CMake also have to be set manually:
+```
+PYTHON_DEBUG_LIBRARY="C:\Python27\libs\python27.lib" 
+PYTHON_LIBRARY="C:\Python27\libs\python27.lib" 
+PYTHON_INCLUDE_DIR="C:\Python27\include" 
+```
 
 Also, make sure you have installed the 64-bit version of python on your system.
 
