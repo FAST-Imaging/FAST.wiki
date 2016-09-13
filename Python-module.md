@@ -1,4 +1,4 @@
-FAST has also support for Python. It is a separate module which have to be enabled with the FAST_MODULE_Python cmake flag. The Python wrapper is generated using [SWIG](http://swig.org/) and a set of interface files (.i) found throughout the repository. In order to expose a specific FAST class in the Python wrappers, you need to create an interface file. Instructions on how to do this can be found [below](#writing-interface-files).
+FAST has also support for Python. It is a separate module which have to be enabled with the FAST_MODULE_Python cmake flag. The module works with both python 2 and 3, but have to be compiled separately. The Python wrapper is generated using [SWIG](http://swig.org/) and a set of interface files (.i) found throughout the repository. In order to expose a specific FAST class in the Python wrappers, you need to create an interface file. Instructions on how to do this can be found [below](#writing-interface-files).
 
 Building the Python wrappers
 -------------------------------
@@ -15,10 +15,13 @@ The python module is integrated with numpy, thus requiring numpy to be installed
 ```bash
 pip install numpy
 ```
+For windows, you might get the error that numpy/arrayobject.h was not found. To fix this, create a symlink to the numpy include folder in the include folder of your python installation. To do this, open the command prompt with administration rights and type the following (assuming python is installed at C:\Python27):
+```bash
+mklink /D C:\Python27\include\numpy C:\Python27\Lib\site-packages\numpy\core\include\numpy
+```
 
 Also, make sure you have installed the 64-bit version of python on your system.
 
-The module works with both python 2 and 3, but have to be compiled separately.
 
 Using the Python wrappers
 -------------------------------
