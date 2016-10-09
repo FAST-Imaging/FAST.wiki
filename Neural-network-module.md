@@ -1,4 +1,4 @@
-The deep learning module depends on a specific fork of Caffe, which depends on the following libraries: 
+The neural network module depends on a specific fork of Caffe, which depends on the following libraries: 
 * Google logging library (glog)
 * Google protobuf
 * Atlas
