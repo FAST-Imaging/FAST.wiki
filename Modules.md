@@ -3,5 +3,5 @@ Modules in FAST are optional parts of the framework. When configuring and buildi
 These are the current modules in FAST:
 
 * [Python module](Python-module)
-* [Deep learning module](Deep-learning-module)
+* [Neural network module](Neural-Network-module)
 * [OpenIGTLink module](OpenIGTLink-module)
