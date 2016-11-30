@@ -69,3 +69,10 @@ To fix this error, install EGL and try again:
 ```bash
 sudo apt-get install libegl1-mesa-dev
 ```
+
+**Visualization not working with NVIDIA GPUs**
+
+NVIDIA's latest drivers (nvidia-36x and nvidia-37x series) have a serious bug in the CL-GL interopability which will cause a fatal error with the message "Xlib: extension “NV-GLX” missing on display". To avoid this compile with the cmake flag FAST_DISABLE_GL_INTEROP:
+```bash
+cmake ../ -DFAST_DISABLE_GL_INTEROP=ON
+```
