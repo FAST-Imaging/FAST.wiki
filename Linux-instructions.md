@@ -40,8 +40,13 @@ git submodule init
 git submodule update
 mkdir build
 cd build
-cmake ../source/
+cmake ../
 make -j8
+```
+
+**NOTE IMPORTANT:** NVIDIA's latest drivers (nvidia-36x and nvidia-37x series) have a serious bug in the CL-GL interopability which will cause a fatal error with the message "Xlib: extension “NV-GLX” missing on display". To avoid this compile with the cmake flag FAST_DISABLE_GL_INTEROP:
+```bash
+cmake ../ -DFAST_DISABLE_GL_INTEROP=ON
 ```
 
 **Running the tests**
