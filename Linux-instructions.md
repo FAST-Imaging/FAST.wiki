@@ -10,7 +10,7 @@ Install OpenCL. This is done by downloading the latest display drivers and [AMD 
 Next, install the other dependencies (these instructions are for Ubuntu 14.04):
 ```bash
 # Install boost, note that the version number in the package names may be different on your system
-sudo apt-get install libboost-system1.55-dev libboost-thread1.55-dev libboost-iostreams1.55-dev libboost-chrono1.55-dev libboost-filesystem1.58-dev libboost-signals1.58-dev
+sudo apt-get install libboost-system1.55-dev libboost-thread1.55-dev libboost-iostreams1.55-dev libboost-chrono1.55-dev libboost-filesystem1.55-dev libboost-signals1.55-dev
 
 # Install Qt 5
 sudo apt-get install libqt5widgets5 libqt5opengl5-dev
