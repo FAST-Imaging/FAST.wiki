@@ -25,7 +25,7 @@ Download GLEW from http://glew.sourceforge.net/ and install it.
 
 *Eigen 3*
 
-Download Eigen 3 from http://eigen.tuxfamily.org and extract the it.
+Download Eigen 3 from http://eigen.tuxfamily.org and extract it.
 
 *SWIG (Optional)*
 
