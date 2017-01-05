@@ -43,6 +43,7 @@ Then set the build directory to where you want to create your visual studio proj
 
 Set the following entries by pressing the "Add entry" button:
 * Boost_USE_STATIC_LIBS - Bool, True
+* BUILD_SHARED_LIBS - Bool, False
 * BOOST_ROOT - path, C:/path/to/where/you/installed/boost/
 * BOOST_LIBRARYDIR - path, C:/path/to/where/you/installed/boost/lib64-msvc-12.0
 * OPENCL_LIBRARY - filepath, C:/path/to/OpenCL.lib. Example: C:/Program Files (x86)/AMD APP SDK/2.9-1/lib/x86_64/OpenCL.lib
