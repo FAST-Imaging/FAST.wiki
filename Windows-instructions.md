@@ -1,4 +1,4 @@
-These instuctions are for building and compiling the project on Visual Studio 2013 - 64bit; installing for other versions of Visual Studio should be similar.
+These instuctions are for building and compiling the project on Windows 10 - Visual Studio 2015 - 64bit; installing for other versions of Visual Studio should be similar.
 
 **Install dependencies**
 
