@@ -13,7 +13,7 @@ Install OpenCL by downloading the latest display drivers and [AMD APP SDK](http:
 *Boost C++ Libraries*
 
 Download boost from http://boost.teeks99.com/, remember to select your Visual studio version and 64 bit.
-Extract to some location on your harddrive.
+Extract to some location on your harddrive. Last tested boost version 1.62.0.
 
 *Qt 5*
 
