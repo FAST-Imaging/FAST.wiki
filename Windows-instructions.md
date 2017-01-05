@@ -17,9 +17,7 @@ Extract to some location on your harddrive.
 
 *Qt 5*
 
-Download Qt 5 **WITH OpenGL** from http://qt-project.org/downloads. Qt 5 uses some other GL garbage by default now, so make sure you download the ones with OpenGL in the title.
-Also, the Qt download page lacks some 64 bit versions which you can find here: http://sourceforge.net/projects/qtx64/files/qt-x64/
-Remeber to download for your visual studio version.
+Download Qt 5 from https://www.qt.io/download-open-source/. Remember to download for your visual studio version and 64 bit.
 
 *GLEW*
 
