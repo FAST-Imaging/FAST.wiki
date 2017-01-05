@@ -56,6 +56,10 @@ You may also need to add the Qt bin folder to the PATH environment variable if t
 
 Finally, press 'Configure' and then 'Generate'. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio.
 
+**Troubleshoot**
+
+If you are unable to launch the test executable or the examples or may want to check the executable files with the dependency walker http://www.dependencywalker.com/, to make sure that you are not linking in any 32 bit libraries.
+
 **Running the tests**
 
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
