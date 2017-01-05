@@ -17,7 +17,7 @@ Extract to some location on your harddrive.
 
 *Qt 5*
 
-Download Qt 5 from https://www.qt.io/download-open-source/. Remember to download for your visual studio version and 64 bit.
+Download Qt 5 from https://www.qt.io/download-open-source/. Remember to download for your visual studio version and 64 bit. Last tested: Qt 5.7.1 for Windows 64-bit (VS 2015)
 
 *GLEW*
 
