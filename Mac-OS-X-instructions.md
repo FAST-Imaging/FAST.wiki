@@ -1,3 +1,5 @@
+**The build instructions for Mac has not been updated for the current version of FAST.**
+
 This has been tested on Mac OS X Mavericks (10.9)
 
 **Install dependencies**
