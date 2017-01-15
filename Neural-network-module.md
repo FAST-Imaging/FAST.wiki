@@ -1,15 +1,1 @@
-The neural network module depends on a specific fork of Caffe, which depends on the following libraries: 
-* Google logging library (glog)
-* Google protobuf
-* Atlas
-
-On Ubuntu you may install these libraries with the following packages:
-```
-sudo apt-get install libprotobuf-dev protobuf-compiler libgoogle-glog-dev libatlas-base-dev
-```
-
-In addition, Caffe also need ViennaCL. Caffe and ViennaCL are both git submodules of FAST and are thus downloaded and compiled automatically as part of FAST. If you are missing these submodules in the FAST/source directory, initialize and update the FAST repo submodules:
-```
-git submodule init
-git submodule update
-```
+The neural network module depends on a specific fork of Tensorflow. To enable this module set FAST_MODULE_NeuralNetwork in CMake, and reconfigure and compile. Tensorflow will then be downloaded, configured and built automatically when you build FAST. Note that Tensorflow is a big library and compiling it takes a long time, especially on Windows.
