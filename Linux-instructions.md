@@ -17,7 +17,7 @@ sudo apt-get install libfontconfig1-dev
 
 **Compile**
 
-*Don't put the FAST code in a path with spaces, this will currently break the build*
+*Important: Don't put the FAST code in a path with spaces, this will currently break the build*
 
 ```bash
 git clone https://github.com/smistad/FAST.git
