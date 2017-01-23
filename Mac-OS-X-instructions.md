@@ -1,4 +1,4 @@
-This is tested on Mac OS X 10.12
+This is tested on Mac OS X 10.12 Sierra.
 
 **Install dependencies**
 
