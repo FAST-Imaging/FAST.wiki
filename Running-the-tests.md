@@ -6,8 +6,7 @@ To be able to run all the tests you must download the public test data from:
 
 [http://www.idi.ntnu.no/~smistad/FAST_Test_Data.zip](http://www.idi.ntnu.no/~smistad/FAST_Test_Data.zip)
 
-Extract the folder TestData into the FAST folder so that you have /somepath/FAST/TestData/.
-You can also specify where the test data resides with the CMake variable FAST_TEST_DATA_DIR.
+CMake will download the test data automatically on configure unless FAST_DOWNLOAD_TEST_DATA is set to OFF/FALSE.
 
 Running the tests
 -----------------------------------------------------------------------
