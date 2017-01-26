@@ -15,6 +15,9 @@ The python module is integrated with numpy, thus requiring numpy to be installed
 ```bash
 pip install numpy
 ```
+
+Troubleshoot
+-------------------------------
 For windows, you might get the error that numpy/arrayobject.h was not found. To fix this, create a symlink to the numpy include folder in the include folder of your python installation. To do this, open the command prompt with administration rights and type the following (assuming python is installed at C:\Python27):
 ```bash
 mklink /D C:\Python27\include\numpy C:\Python27\Lib\site-packages\numpy\core\include\numpy
