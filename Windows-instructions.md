@@ -16,6 +16,10 @@ This is tested on Windows 10 with [Visual Studio 2015 Community Edition which ca
 2. Open CMake and set the source directory to the C:/path/to/where/you/installed/FAST/ directory. Then set the build directory to where you want to create your visual studio project. Press configure and choose Visual Studio 14 2015 **Win64** as the generator if you use Visual Studio 2015. Press generate.
 3. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio. **Remember to select Release before you build.**
 
+**Troublshoot**
+
+If you get an error while FAST is building Qt5 and qtconfig.h: delete the folder external/qt5 in your build folder and try to build FAST again.
+
 **Running the tests**
 
 Next, you should run the tests to make sure the framework is working properly on your system. Instructions on how to do this can be found [here](https://github.com/smistad/FAST/wiki/Running-the-tests).
