@@ -11,6 +11,11 @@ For Windows you should download SWIG binaries from the [SWIG homepage](http://ww
 
 CMake will try to automatically find SWIG on your system, and if it's found it will build the Python wrappers automatically. If CMake can't find SWIG after you installed it, set the SWIG_EXECUTABLE variable manually. On Ubuntu the executable is installed at /usr/bin/swig3.0.
 
+You also need python libs installed. For instance if you use python 3:
+```bash
+sudo apt-get install libpython3.5-dev
+```
+
 The python module is integrated with numpy, thus requiring numpy to be installed:
 ```bash
 pip install numpy
