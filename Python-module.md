@@ -13,12 +13,14 @@ CMake will try to automatically find SWIG on your system, and if it's found it w
 
 You also need python libs installed. For instance if you use python 3:
 ```bash
-sudo apt-get install libpython3-dev
+sudo apt-get install libpython-dev # Python 2
+sudo apt-get install libpython3-dev # Python 3
 ```
 
 The python module is integrated with numpy, thus requiring numpy to be installed:
 ```bash
-pip install numpy
+pip install numpy # Python 2
+pip3 install numpy # Python 3
 ```
 
 Troubleshoot
