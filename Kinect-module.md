@@ -1,0 +1,1 @@
+The Kinect module in FAST uses [libfreenect2](https://github.com/OpenKinect/libfreenect2) to enable streaming of RGB and depth data for a Kinect v2 device.
