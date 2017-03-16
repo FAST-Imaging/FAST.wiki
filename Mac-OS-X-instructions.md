@@ -13,7 +13,7 @@ xcode-select --install
 
 3. Download and install CMake [http://www.cmake.org/download/](http://www.cmake.org/download/)
 
-4. FAST will download and build all other dependencies (Qt5, GLEW, eigen, zlib) automatically when you build.
+4. FAST will download and build all other dependencies (Qt5, eigen, zlib) automatically when you build.
 
 **Compile**
 
