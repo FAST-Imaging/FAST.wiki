@@ -23,10 +23,9 @@ The libraries in this layer are:
 
 * OpenCL - An open standard for parallel programming on heterogeneous systems, including multi-core CPUs, PUs, and FPGAs. It is supported by most processor manufacturers including AMD, NVIDIA and Intel.
 * OpenGL - A cross-platform library for visualization.
-* GL Extension Wrangler (GLEW) - A library for handling OpenGL extensions.
+* zlib - Compression library.
 * Eigen - A fast cross-platform linear algebra library.
 * Qt - A cross-platform graphical user interface (GUI) toolkit
-* Boost - A C++ utility library
 * [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy. (Optional)
 
 Next is the core of the framework which is split into several groups:
