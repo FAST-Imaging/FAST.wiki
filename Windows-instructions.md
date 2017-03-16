@@ -8,7 +8,7 @@ This is tested on Windows 10 with [Visual Studio 2015 Community Edition which ca
 
 3. Install OpenCL by downloading the latest display drivers and [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
 
-4. FAST will download and build all other dependencies (Qt5, GLEW, eigen, zlib) automatically when you build.
+4. FAST will download and build all other dependencies (Qt5, eigen, zlib) automatically when you build.
 
 **Compile**
 
