@@ -4,5 +4,6 @@ These are the current modules in FAST:
 
 * [Python module](Python-module)
 * [Neural network module](Neural-Network-module)
+* [Visualization module](Visualization-module)
 * [OpenIGTLink module](OpenIGTLink-module)
 * [Kinect module](Kinect-module)
