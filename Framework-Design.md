@@ -19,14 +19,17 @@ The framework consists of six main layers as illustrated with colors in the figu
 The bottom layer is the actual hardware, i.e. the CPUs and GPUs.
 The second layer consists of drivers for this hardware and are provided by the hardware manufacturers.
 Next is the library layer in turquoise which include several libraries that are needed in the framework.
-The libraries in this layer are:
+The system libraries (must be installed by the user) are:
 
 * OpenCL - An open standard for parallel programming on heterogeneous systems, including multi-core CPUs, PUs, and FPGAs. It is supported by most processor manufacturers including AMD, NVIDIA and Intel.
 * OpenGL - A cross-platform library for visualization.
+
+The following external libraries are downloaded when building the software, and distributed in the releases:
 * zlib - Compression library.
 * Eigen - A fast cross-platform linear algebra library.
-* Qt - A cross-platform graphical user interface (GUI) toolkit
-* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy. (Optional)
+* Qt 5 - A cross-platform graphical user interface (GUI) toolkit (Optional, see [visualization module](Visualization-module))
+* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy. (Optional, see [OpenIGTLink module](OpenIGTLink-module)
+* TensorFlow - A library for machine learning including neural networks. (Optional, see [neural network module](Neural-Network-module))
 
 Next is the core of the framework which is split into several groups:
 
@@ -38,7 +41,7 @@ Next is the core of the framework which is split into several groups:
 * Tests - A set of tests for the framework which ensures that all parts of the framework are working properly.
 * Benchmarks - Mechanisms for measuring, assimilating and reporting the runtime of all operations in the framework.
 
-Finally, on top is the application.
+Finally, on top is the applications. FAST includes examples and tools which are separate executables.
 The framework may be both a stand-alone application which enables benchmarking and tests of a heterogeneous system and an external library for another medical image computing application.
 
 
