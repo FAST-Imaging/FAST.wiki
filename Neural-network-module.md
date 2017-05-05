@@ -4,7 +4,7 @@ The neural network module depends on a specific fork of Tensorflow. To enable th
 
 If you get "compiler out of heap space" c1060 error on windows when compiling tensorflow; use the 64 bit toolset which can use more memory. Do this by running the vcvarsall.bat script with argument amd64:
 ```powershell
-& 'C:/Program Files (x86)/Microsft Visual Studio 14.0/VC/vcvarsall.bat' amd64
+& 'C:/Program Files (x86)/Microsoft Visual Studio 14.0/VC/vcvarsall.bat' amd64
 ```
 Then use the msbuild.exe to build the project:
 ```powershell
