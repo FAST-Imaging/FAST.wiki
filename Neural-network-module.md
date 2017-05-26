@@ -10,3 +10,9 @@ Then use the msbuild.exe to build the project:
 ```powershell
 msbuild.exe ALL_BUILD.vcxproj /p:Configuration=Release
 ```
+
+Or with visual studio IDE:
+```
+set PreferredToolArchitecture=x64
+sbm start "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\devenv.exe" FAST.sln
+```
