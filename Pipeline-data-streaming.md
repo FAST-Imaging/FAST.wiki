@@ -3,7 +3,7 @@ FAST supports streaming of data in multiple pipelines. Three different streaming
 * **NEWEST_FRAME_ONLY** - Only the newest frame is kept. When a new frame is received, it replaces the old one. This mode is useful for live data streaming. E.g. streaming data from an ultrasound scanner.
 * **STORE_ALL_FRAMES** - All frames are stored. This mode is useful if you want to implemented some playback feature, where you can scroll back and forth in time. However, this may use a lot of memory.
 
-The data flows between process objects using a DataPort object which implements each of the three modes described above. To make sure everything is synchronized properly in a complex pipeline a timestep variable is also used to indicate which frame is currently being processed.
+Data flows between process objects using a DataPort object which implements each of the three modes described above. To make sure everything is synchronized properly in a complex pipeline a timestep variable is also used to indicate which frame is currently being processed.
 
 The main methods of the DataPort object are:
 * **DataObject::pointer getNextFrame()** - This method will always return the next frame for the current timestep. If that frame has not arrived yet, the method will block until it arrives.
