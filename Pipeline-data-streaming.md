@@ -25,7 +25,9 @@ In this mode, all frames are stored for all DataPorts. Warning: This may exhaust
 
 ## Static data
 
-In the case of static data, data which does not change from one timestep to the next, the data is simply moved to the next timestep.
+In the case of static data, data which does not change from one timestep to the next, the data is simply moved to the next timestep. A data port is marked as having static data in the update call of the producing process object if the following conditions are met:
+1. The process object did not execute. A process object executed if it is either modified or one if its parents has new data for it.
+2. The process object is not a streamer.
 
 ## Concurrent compute and visualization
 
