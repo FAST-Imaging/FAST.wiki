@@ -1,4 +1,4 @@
-FAST supports streaming of data in a pipeline. Three different streaming modes are implemented:
+FAST supports streaming of data in multiple pipelines. Three different streaming modes are implemented:
 * **PROCESS_ALL_FRAMES** - In this mode, all data frames are processed.
 * **NEWEST_FRAME_ONLY** - Only the newest frame is kept. When a new frame is received, it replaces the old one. This mode is useful for live data streaming. E.g. streaming data from an ultrasound scanner.
 * **STORE_ALL_FRAMES** - All frames are stored. This mode is useful if you want to implemented some playback feature, where you can scroll back and forth in time. However, this may use a lot of memory.
@@ -26,3 +26,13 @@ In this mode, all frames are stored for all DataPorts. Warning: This may exhaust
 ## Static data
 
 In the case of static data, data which does not change from one timestep to the next, the data is simply moved to the next timestep.
+
+## Concurrent compute and visualization
+
+When rendering, FAST uses two main threads, one thread for rendering and one thread for computation. When you call start() on window the computation thread is created, while the main thread is used for visualization by Qt. The computation thread is implemented in a class called ComputationThread, by default it increments the timestep by 1 for each iteration. However, it can be paused, and the timestep may also be set manually. The computation thread does the following in order:
+1. Update timestep
+2. For each renderer: Call update(currentTimestep) on each of the renders input connections.
+3. Call execute() on each renderer
+4. If stop signal is set: Stop, else: Repeat from 1.
+
+To make sure the rendering is synchronous, the renders will not accept new input data until the current frame has been rendered.
