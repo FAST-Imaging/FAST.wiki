@@ -2,7 +2,7 @@ The neural network module depends on a specific fork of Tensorflow. To enable th
 
 ## Requirements
 * On linux you will need to install [bazel](https://bazel.build), Google's build system. On windows it will use CMake as the rest of FAST.
-* For GPU acceleration (linux only atm), install both [CUDA toolkit](https://developer.nvidia.com/cuda-downloads) and [cuDNN](https://developer.nvidia.com/cudnn).
+* For GPU acceleration (linux and nvidia only atm), install both [CUDA toolkit](https://developer.nvidia.com/cuda-downloads) and [cuDNN](https://developer.nvidia.com/cudnn).
 
 ## Windows instructions
 
