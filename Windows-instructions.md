@@ -1,4 +1,4 @@
-This is tested on Windows 10 with [Visual Studio 2015 Community Edition which can be downloaded for free.](https://www.visualstudio.com/downloads/)
+This is tested on Windows 10 with [Visual Studio 2017 Community Edition which can be downloaded for free.](https://www.visualstudio.com/downloads/)
 
 **Install dependencies**
 
