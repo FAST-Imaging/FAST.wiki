@@ -46,6 +46,7 @@ Segmentation
 | [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
 | [Airway segmentation and centerline extraction](https://github.com/smistad/FAST/wiki/Example:-Airway-segmentation-and-centerline-extraction) | AirwaySegmentation, CenterlineExtraction, ImageFileImporter, SurfaceExtraction, MeshRenderer, LineRenderer |
 | [Lung segmentation](https://github.com/smistad/FAST/wiki/Example:-Lung-segmentation) | LungSegmentation, SurfaceExtraction, MeshRenderer |
+| [Neural network segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation) | PixelClassifier, SegmentationRenderer |
 
 Registration
 ------------------------
