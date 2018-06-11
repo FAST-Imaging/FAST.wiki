@@ -1,8 +1,3 @@
-Before getting started, make sure that you are able to build the framework on your operating system:
-* [Linux (Ubuntu)](http://github.com/smistad/FAST/wiki/Linux-instructions)
-* [Windows](http://github.com/smistad/FAST/wiki/Windows-instructions)
-* [Mac OS X](http://github.com/smistad/FAST/wiki/Mac-OS-X-instructions)
-
 **Contents**
 * [Importing data](#importing-data)
 * [Execute an algorithm](#execute-an-algorithm)
