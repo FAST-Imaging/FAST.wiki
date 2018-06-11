@@ -1,15 +1,9 @@
 [[images/seeded_region_growing.png]]
 
 ```C++
-/**
- * Examples/Segmentation/seededRegionGrowingSegmentation.cpp
- *
- * If you edit this example, please also update the wiki and source code file in the repository.
- */
-#include "FAST/Importers/ImageFileImporter.hpp"
 #include "FAST/Algorithms/SeededRegionGrowing/SeededRegionGrowing.hpp"
 #include "FAST/Algorithms/SurfaceExtraction/SurfaceExtraction.hpp"
-#include "FAST/Visualization/MeshRenderer/MeshRenderer.hpp"
+#include "FAST/Visualization/TriangleRenderer/TriangleRenderer.hpp"
 #include "FAST/Visualization/SimpleWindow.hpp"
 
 using namespace fast;
@@ -17,7 +11,7 @@ using namespace fast;
 int main() {
     // Import CT image
     ImageFileImporter::pointer importer = ImageFileImporter::New();
-    importer->setFilename(std::string(FAST_TEST_DATA_DIR) + "CT-Abdomen.mhd");
+    importer->setFilename(Config::getTestDataPath() + "CT/CT-Abdomen.mhd");
 
     // Perform region growing segmentation
     SeededRegionGrowing::pointer segmentation = SeededRegionGrowing::New();
@@ -31,13 +25,16 @@ int main() {
     extraction->setInputConnection(segmentation->getOutputPort());
 
     // Render and visualize the mesh
-    MeshRenderer::pointer surfaceRenderer = MeshRenderer::New();
+    TriangleRenderer::pointer surfaceRenderer = TriangleRenderer::New();
     surfaceRenderer->setInputConnection(extraction->getOutputPort());
     surfaceRenderer->enableRuntimeMeasurements();
 
 	SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(surfaceRenderer);
-    window->setTimeout(5*1000); // automatically close window after 5 seconds
+#ifdef FAST_CONTINUOUS_INTEGRATION
+	// This will automatically close the window after 5 seconds, used for CI testing
+    window->setTimeout(5*1000);
+#endif
     window->start();
 }
 
