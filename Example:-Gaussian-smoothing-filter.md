@@ -9,12 +9,13 @@
 #include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
 #include "FAST/Visualization/SimpleWindow.hpp"
 
+
 using namespace fast;
 
 int main() {
     // Import image from file using the ImageFileImporter
     ImageFileImporter::pointer importer = ImageFileImporter::New();
-    importer->setFilename(std::string(FAST_TEST_DATA_DIR)+"/US-2D.jpg");
+    importer->setFilename(Config::getTestDataPath()+"/US/US-2D.jpg");
 
     // Smooth image
     GaussianSmoothingFilter::pointer filter = GaussianSmoothingFilter::New();
@@ -27,7 +28,10 @@ int main() {
     renderer->addInputConnection(filter->getOutputPort());
     SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(renderer);
-    window->setTimeout(5*1000); // automatically close window after 5 seconds
+#ifdef FAST_CONTINUOUS_INTEGRATION
+	// This will automatically close the window after 5 seconds, used for CI testing
+    window->setTimeout(5*1000);
+#endif
     window->start();
 }
 
