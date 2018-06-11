@@ -33,11 +33,11 @@ The following external libraries are downloaded when building the software, and 
 
 Next is the core of the framework which is split into several groups:
 
-* Data objects - Objects for data (both static and dynamic) such as images and meshes, which enables the synchronized processing of such data on a set of heterogeneous devices.
-* Importers/Exporters - Data import and export objects for different formats such as MetaImage (.mhd), raw, ITK and VTK.
-* Streamers - Objects that enable streaming of data
-* Algorithms - A set of commonly used filtering, segmentation and registration algorithms.
-* Visualization - A set of renderers such as image, segmentation, volume, slice and mesh renderers.
+* Data objects - Objects for data such as images and meshes, which enables the synchronized processing of such data on a set of heterogeneous devices.
+* Importers/Exporters - Data import and export objects for different formats such as MetaImage (.mhd), raw, PNG, JPEG, BMP, dicom, ITK and VTK.
+* Streamers - Objects that enable streaming of data either from disk or in real-time from an ultrasound scanner.
+* Algorithms - A set of filtering, segmentation and registration algorithms.
+* Visualization - A set of renderers such as image, segmentation, volume, slice, triangle, line and point renderers.
 * Tests - A set of tests for the framework which ensures that all parts of the framework are working properly.
 * Benchmarks - Mechanisms for measuring, assimilating and reporting the runtime of all operations in the framework.
 
@@ -66,7 +66,7 @@ processObjectA->setInputConnection(processObjectB->getOutputPort());
 ```
 In this example, process object A uses the output of process object B as input.
 
-Similar to the newest version of VTK (version 6), FAST uses a pipeline where the data objects are not explicitly part of the pipeline.
+Similar to newer versions of VTK (> version 6), FAST uses a pipeline where the data objects are not explicitly part of the pipeline.
 The figure below shows an example of a simple pipeline with these two types of objects.
 
 [[images/simple_pipeline.png]]
