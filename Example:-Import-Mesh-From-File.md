@@ -33,8 +33,9 @@ int main(int argc, char** argv) {
     // Setup window
     SimpleWindow::pointer window = SimpleWindow::New();
     window->addRenderer(renderer);
+#ifdef FAST_CONTINUOUS_INTEGRATION
     window->setTimeout(5*1000); // automatically close window after 5 seconds
+#endif
     window->start();
 }
-
 ```
