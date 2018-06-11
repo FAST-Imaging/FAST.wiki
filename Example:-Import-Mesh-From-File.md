@@ -1,3 +1,5 @@
+Import a triangle mesh from a .vtk file and visualize it.
+
 ```C++
 /**
  * Examples/DataImport/importMeshFromFile.cpp
