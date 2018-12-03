@@ -7,3 +7,4 @@ These are the current modules in FAST:
 * [Visualization module](Visualization-module)
 * [OpenIGTLink module](OpenIGTLink-module)
 * [Kinect module](Kinect-module)
+* [RealSense module](RealSense-module)
