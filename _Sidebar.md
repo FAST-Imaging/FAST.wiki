@@ -1,16 +1,18 @@
 # Menu
 
-[Wiki main page](Home)
+* [Wiki main page](Home)
+* [Description](Framework-design)
+* [Getting started](Getting-started-with-FAST)
+* [Examples](Examples)
+* [Test data](Test-data)
+* [Download releases](https://github.com/smistad/FAST/releases/)
 
-[Description](Framework-design)
+## Build instructions
 
-[Getting started](Getting-started-with-FAST)
-
-[Examples](Examples)
-
-[Modules](Modules)
-
-[Test data](Test-data)
+* [Linux (Ubuntu)](Linux-instructions) 
+* [Windows](Windows-instructions)
+* [Mac OS X](Mac-instructions)
+* [Optional modules](Modules)
 
 [Report bugs/issues](https://github.com/smistad/FAST/issues)
 
