@@ -11,7 +11,7 @@
 
 * [Linux (Ubuntu)](Linux-instructions) 
 * [Windows](Windows-instructions)
-* [Mac OS X](Mac-instructions)
+* [Mac OS X](Mac-OS-X-instructions)
 * [Optional modules](Modules)
 
 [Report bugs/issues](https://github.com/smistad/FAST/issues)
