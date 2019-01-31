@@ -1,3 +1,5 @@
+# Menu
+
 [Wiki main page](Home)
 
 [Description](Framework-design)
@@ -7,6 +9,8 @@
 [Examples](Examples)
 
 [Modules](Modules)
+
+[Test data](Test-data)
 
 [Report bugs/issues](https://github.com/smistad/FAST/issues)
 
