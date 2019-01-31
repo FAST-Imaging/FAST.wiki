@@ -12,4 +12,4 @@ These are the current modules in FAST:
 * [RealSense module](RealSense-module)
 * [VTK module](VTK-module)
 * [ITK module](ITK-module)
-* [Python module (not actively maitaned atm](Python-module)
+* [Python module (not actively maitaned atm)](Python-module)
