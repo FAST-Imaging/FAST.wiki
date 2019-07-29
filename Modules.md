@@ -2,7 +2,7 @@ Modules in FAST are optional parts of the framework. When configuring and buildi
 
 These are the current modules in FAST:
 
-* [Tensorflow module](Neural-Network-module)
+* [TensorFlow module](TensorFlow-module)
 * [TensorRT module](TensorRT-module)
 * [OpenVINO module](OpenVINO-module)
 * [Clarius ultrasound module](Clarius-module)
