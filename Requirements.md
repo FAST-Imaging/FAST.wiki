@@ -1,4 +1,4 @@
-Make sure you have installed the following before using FAST
+Make sure you have installed the following before using FAST. **Note that these requirements are for the releases, if you want to build FAST yourself, there are additional requirements.**
 
 ## Mandatory requirements
 
@@ -13,13 +13,15 @@ Install the ROCm stack:
 **NVIDIA**
 Install CUDA
 
-* OpenSlide
+Also you need to install openslide:
+```
+sudo apt install libopenslide0
+```
 
-**Windows**
-These two libraries are usually installed when you install a graphics driver for your system (AMD, NVIDIA or Intel):
-* OpenCL
-* OpenGL
+### Windows
 
+On Windows, OpenGL and OpenCL are usually installed when you install the graphics driver for your system.
+The windows binaries are compiled using MSVC 2017. Therefore you have to install the Microsoft Visual C++ Redistributable 2017 (64bit/x64).
 Make sure OpenCL.dll is located in your PATH environment variable.
 
 ## Optional requirements
