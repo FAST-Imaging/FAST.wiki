@@ -1,3 +1,5 @@
+**NOTE: FAST on Mac OS X is not officially maintained anymore due to Apple's decision to drop support for both OpenCL and OpenGL.**
+
 This is tested on Mac OS X 10.12 Sierra.
 
 **Install dependencies**
