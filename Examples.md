@@ -11,7 +11,7 @@
 * [Python](#python)
 * [Wishlist](#wishlist)
 ## Running examples
-Examples are located in the bin folder of your downloaded release.
+Examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases).
 
 **Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
