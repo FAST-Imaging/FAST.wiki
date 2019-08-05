@@ -10,11 +10,17 @@
 * [Extending FAST](#extending-fast)
 * [Python](#python)
 * [Wishlist](#wishlist)
+## Running examples
+Examples are located in the bin folder of your downloaded release.
 
+**Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
+
+## Building examples
 To build all examples, set the FAST_BUILD_EXAMPLES cmake option.
 The example executables will be in the bin folder of your build directory.
 You will find all example source files in the folder source/FAST/Examples.
-Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).
+
+**Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
 Data import
 ------------------------
@@ -26,6 +32,7 @@ Data import
 | [Import point set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Point-Set-From-File) | VTKMeshFileImporter, VertexRenderer |
 | [Import line set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Line-Set-From-File) | VTKMeshFileImporter, LineRenderer |
 | [Stream depth and color data from a Kinect device](https://github.com/smistad/FAST/wiki/Example:-Kinect-Streaming) | KinectStreamer |
+| [Import and view whole slide microscopy image](https://github.com/smistad/FAST/wiki/Example:-Import-and-view-WSI) | WholeSlideImageImporter, ImagePyramidRenderer |
 
 Data export
 ------------------------
@@ -46,7 +53,7 @@ Segmentation
 | [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
 | [Airway segmentation and centerline extraction](https://github.com/smistad/FAST/wiki/Example:-Airway-segmentation-and-centerline-extraction) | AirwaySegmentation, CenterlineExtraction, ImageFileImporter, SurfaceExtraction, MeshRenderer, LineRenderer |
 | [Lung segmentation](https://github.com/smistad/FAST/wiki/Example:-Lung-segmentation) | LungSegmentation, SurfaceExtraction, MeshRenderer |
-| [Neural network segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation) | PixelClassifier, SegmentationRenderer |
+| [Neural network segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation) | SegmentationNetwork, SegmentationRenderer |
 
 Registration
 ------------------------
