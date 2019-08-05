@@ -8,10 +8,13 @@ There are many implementations of these two libraries, usually you want to insta
 ### Linux
 
 **AMD** 
-Install the ROCm stack:
+Install the ROCm stack
 
 **NVIDIA**
 Install CUDA
+
+**Intel**
+[Install the OpenCL NEO driver](https://github.com/intel/compute-runtime/releases)
 
 Also you need to install openslide:
 ```
@@ -25,6 +28,6 @@ The windows binaries are compiled using MSVC 2017. Therefore you have to install
 Make sure OpenCL.dll is located in your PATH environment variable.
 
 ## Optional requirements
-* For TensorRT inference: CUDA, cuDNN and TensorRT.
-* For TensorFlow CUDA inference: CUDA + cuDNN
-* For OpenVINO inference: OpenVINO
+* For TensorRT inference: CUDA 10.0, cuDNN 7.X and TensorRT 5.1.
+* For TensorFlow CUDA inference: CUDA 10.0 + cuDNN 7.X
+* For OpenVINO inference: OpenVINO 2019 R1
