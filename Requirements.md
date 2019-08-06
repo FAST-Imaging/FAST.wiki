@@ -1,5 +1,9 @@
 Make sure you have installed the following before using FAST. **Note that these requirements are for the releases, if you want to build FAST yourself, there are additional requirements.**
 
+## Data for examples and tests
+
+If you want to run the examples and tests in FAST, you need to [download the public test data.](https://github.com/smistad/FAST/wiki/Test-data)
+
 ## Mandatory requirements
 
 FAST requires two system libraries: OpenCL and OpenGL. These have to be downloaded and installed separately.
