@@ -53,7 +53,9 @@ Segmentation
 | [Seeded region growing](https://github.com/smistad/FAST/wiki/Example:-Seeded-region-growing) | SeededRegionGrowingSegmentation, ImageFileImporter, SurfaceExtraction, MeshRenderer |
 | [Airway segmentation and centerline extraction](https://github.com/smistad/FAST/wiki/Example:-Airway-segmentation-and-centerline-extraction) | AirwaySegmentation, CenterlineExtraction, ImageFileImporter, SurfaceExtraction, MeshRenderer, LineRenderer |
 | [Lung segmentation](https://github.com/smistad/FAST/wiki/Example:-Lung-segmentation) | LungSegmentation, SurfaceExtraction, MeshRenderer |
-| [Neural network segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation) | SegmentationNetwork, SegmentationRenderer |
+| [Neural network ultasound segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation) | SegmentationNetwork, SegmentationRenderer |
+| [Neural network CT volume segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-CT-segmentation) | SegmentationNetwork, AlphaBlendingVolumeRenderer |
+| [Neural network whole slide microscopy image (WSI) segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-WSI-classification) | WholeSlideImageImporter, ImagePyramidRenderer, NeuralNetwork |
 
 Registration
 ------------------------
