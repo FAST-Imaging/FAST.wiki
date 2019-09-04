@@ -20,9 +20,9 @@ Install CUDA
 **Intel**
 [Install the OpenCL NEO driver](https://github.com/intel/compute-runtime/releases)
 
-Also you need to install openslide:
+Also you need to install the following dependencies openslide, libusb:
 ```
-sudo apt install libopenslide0
+sudo apt install libopenslide0 libusb-1.0-0
 ```
 
 ### Windows
