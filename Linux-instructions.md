@@ -12,7 +12,7 @@ sudo apt-get install cmake g++ git
 3. FAST will download and build all other dependencies (Qt5, eigen, zlib, DCMTK) automatically.
 In order to get movie streaming to work with Qt, you need to install the following libraries: 
 ```bash
-sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev # Needed for movie streaming
+sudo apt install libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev # Needed for movie streaming
 sudo apt install pkgconf libusb-1.0 # Needed for realsense
 ```
 
