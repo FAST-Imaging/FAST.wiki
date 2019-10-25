@@ -7,7 +7,7 @@ This is tested on Ubuntu 16.04. If you have any issues, please report it [here](
 sudo apt-get install cmake g++ git
 ```
 
-2. Install OpenCL. This is done by downloading the latest display drivers and [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
+2. Install OpenCL. This is done by downloading the latest display drivers: (https://www.amd.com/en/support) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
 
 3. FAST will download and build all other dependencies (Qt5, eigen, zlib, DCMTK) automatically.
 In order to get movie streaming to work with Qt, you need to install the following libraries: 
