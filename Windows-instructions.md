@@ -15,7 +15,7 @@ This is tested on Windows 10 with [Visual Studio 2017 Community Edition which ca
 **Compile**
 
 1. Download the FAST source code.
-2. Open CMake and set the source directory to the C:/path/to/FAST/ directory. Then set the build directory to where you want to create your visual studio project. Press configure and choose Visual Studio 14 2015 **Win64** as the generator if you use Visual Studio 2015. Press generate.
+2. Open CMake and set the source directory to the C:/path/to/FAST/ directory. Then set the build directory to where you want to create your visual studio project. Press configure and choose Visual Studio 15 2017 **Win64** as the generator if you use Visual Studio 2017. Press generate.
 3. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio. **Remember to select Release before you build.**
 
 **Troublshoot**
