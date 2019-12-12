@@ -12,3 +12,4 @@ Current TensorFlow version used by FAST is 1.14
 * TensorFlow is built using a Google's build system called [bazel](https://bazel.build), Google's build system. Note that bazel requires java to be installed. Make sure you download version 0.24.1 from here: https://github.com/bazelbuild/bazel/releases/tag/0.24.1
 * For the CUDA version install both [CUDA toolkit](https://developer.nvidia.com/cuda-downloads) and [cuDNN](https://developer.nvidia.com/cudnn).
 * For the ROCm version [install the ROCm compute stack](https://github.com/ROCmSoftwarePlatform/tensorflow-upstream/blob/develop-upstream/rocm_docs/tensorflow-install-basic.md)
+* Install patchelf package: sudo apt install patchelf
