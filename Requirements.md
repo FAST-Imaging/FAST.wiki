@@ -33,10 +33,10 @@ Windows
 
 On Windows, OpenGL and OpenCL are usually installed when you install the graphics driver for your system. Make sure OpenCL.dll is located in your PATH environment variable.
 
-The windows binaries are compiled using MSVC 2017. Therefore you have to install the [Microsoft Visual C++ Redistributable 2017 (64bit/x64)](https://aka.ms/vs/16/release/vc_redist.x64.exe).
+The windows binaries are compiled using MSVC 2017/2019. Therefore you have to install the [Microsoft Visual C++ Redistributable 2015-2019 (64bit/x64)](https://aka.ms/vs/16/release/vc_redist.x64.exe).
 
 Optional requirements
 --------------------------------
 * For TensorRT inference: CUDA 10.0, cuDNN 7.X and TensorRT 5.1.
 * For TensorFlow CUDA inference: CUDA 10.0 + cuDNN 7.X
-* For OpenVINO inference: OpenVINO 2019 R1
+* For OpenVINO inference: OpenVINO 2019 R2
