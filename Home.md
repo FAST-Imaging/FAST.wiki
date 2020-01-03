@@ -4,13 +4,15 @@
 
 FAST (Framework for Heterogeneous Medical Image Computing and Visualization) is an open-source cross-platform framework with the main goal of making it easier to do processing and visualization of medical images on heterogeneous systems (CPU+GPU).
 
-A detailed description of the framework design can be found [on the project wiki](https://github.com/smistad/FAST/wiki/Framework-Design) and in the research article:  
-[FAST: framework for heterogeneous medical image computing and visualization](http://dx.doi.org/10.1007/s11548-015-1158-5).  
-Erik Smistad, Mohammadmehdi Bozorgi, Frank Lindseth.  
-International Journal of Computer Assisted Radiology and Surgery. February 2015.
+FAST has been described in the following research articles. If you use this framework for research please cite them:
 
-Preprint of article can be downloaded from [here](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf).
-If you use FAST for research, please cite this article.
+*[FAST: framework for heterogeneous medical image computing and visualization](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf)  
+Erik Smistad, Mohammadmehdi Bozorgi, Frank Lindseth  
+International Journal of Computer Assisted Radiology and Surgery 2015*
+
+*[High Performance Neural Network Inference, Streaming, and Visualization of Medical Images Using FAST](https://www.eriksmistad.no/wp-content/uploads/High-Performance-Neural-Network-Inference-Streaming-and-Visualization-of-Medical-Images-Using-FAST.pdf)  
+Erik Smistad, Andreas Østvik, André Pedersen  
+IEEE Access 2019*
 
 ### Main features
 
