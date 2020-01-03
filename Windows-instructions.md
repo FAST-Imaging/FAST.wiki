@@ -1,3 +1,5 @@
+These instructions are for building FAST on Windows using Visual Studio. If you only want to test and use FAST, please [download a release](https://github.com/smistad/FAST/releases) instead.
+
 This is tested on Windows 10 with [Visual Studio 2019 Community Edition which can be downloaded for free.](https://www.visualstudio.com/downloads/)
 
 **Install dependencies**
@@ -12,7 +14,10 @@ This is tested on Windows 10 with [Visual Studio 2019 Community Edition which ca
 
 **Compile**
 
-1. Download the FAST source code.
+1. Download the FAST source code using git:
+   ```bash
+   git clone https://github.com/smistad/FAST
+   ```
 2. Open CMake and set the source directory to the C:/path/to/FAST/ directory. Then set the build directory to where you want to create your visual studio project. Press configure and choose Visual Studio 16 2019 **Win64** as the generator if you use Visual Studio 2019. You may now enable and disable different [modules](https://github.com/smistad/FAST/wiki/Modules) and options in CMake. When done, press generate.
 3. The Visual studio project will be located in the build directory. You can now compile and run the project from inside Visual Studio. **Remember to select Release before you build.**
 
