@@ -8,12 +8,15 @@ sudo apt install cmake g++ git
 sudo apt install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev
 ```
 
-2. Install OpenCL. This is done by downloading the latest display drivers: (https://www.amd.com/en/support) (if you have a AMD GPU) or [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) (if you have an NVIDIA GPU).
+2. Install OpenCL. Depending on which GPU/CPU you have and want to use install: [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) **or** [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) **or** [Intel OpenCL SDK](https://software.intel.com/en-us/opencl-sdk).
 
 3. FAST will download and build all other dependencies (Qt5, eigen, zlib, DCMTK) automatically.
 In order to get movie streaming to work with Qt, you need to install the following libraries: 
 ```bash
 sudo apt install libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev # Needed for movie streaming
+```
+By default, the WSI and realsense modules are enabled by default, these require the following packages:
+```bash
 sudo apt install libopenslide-dev # Needed for WSI module
 sudo apt install pkgconf libusb-1.0 # Needed for realsense
 ```
