@@ -1,4 +1,4 @@
-This is tested on Ubuntu 16.04. If you have any issues, please report it [here](https://github.com/smistad/FAST/issues).
+These instructions are for building FAST on Ubuntu 18.04. If you only want to test and use FAST, please [download a release](https://github.com/smistad/FAST/releases) instead.
 
 **Install dependencies**
 
