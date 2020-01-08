@@ -4,6 +4,7 @@ If your project uses FAST, feel free to add it to this wiki page.
 
 ## Projects
 - [EchoBot - An open-source robotic ultrasound system](https://github.com/SINTEFMedtek/EchoBot)
+- [CustusX - An Open Source Research Platform for Image-Guided Intervention](https://www.custusx.org)
 
 ## Commercial products
 
@@ -17,4 +18,4 @@ The final publication is available at [IEEE](https://doi.org/10.1109/ULTSYM.2018
 **[Vessel detection in ultrasound images using deep convolutional neural networks](https://www.eriksmistad.no/upload/Vessel_detection_in_ultrasound_images_using_deep_convolutional_neural_networks_Preprint.pdf)**  
 Erik Smistad and Lasse Løvstakken  
 Proceedings of the 2nd Workshop on Deep Learning in Medical Image Analysis (DLMIA). Athens, 21. Oct. 2016. Pages 30-38  
-The final publication is available at [Springer](http://dx.doi.org/10.1007/978-3-319-46976-8_4)
+The final publication is available at [Springer](http://dx.doi.org/10.1007/978-3-319-46976-8_4).
