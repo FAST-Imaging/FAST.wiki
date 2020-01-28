@@ -9,7 +9,7 @@ Current TensorFlow version used by FAST is 1.14
 * [Neural network segmentation](https://github.com/smistad/FAST/wiki/Example:-Neural-network-segmentation)
 
 ## Requirements
-* TensorFlow is built using a Google's build system called [bazel](https://bazel.build), Google's build system. Note that bazel requires java to be installed. Make sure you download version 0.24.1 from here: https://github.com/bazelbuild/bazel/releases/tag/0.24.1
+* TensorFlow is built using a Google's build system called [bazel](https://bazel.build), Google's build system. Note that bazel requires java to be installed. Make sure you download version 0.24.1 from here: https://github.com/bazelbuild/bazel/releases/tag/0.24.1 If you install bazel on windows remember to put the bazel.exe in system path.
 * For the CUDA version install both [CUDA toolkit](https://developer.nvidia.com/cuda-downloads) and [cuDNN](https://developer.nvidia.com/cudnn).
 * For the ROCm version [install the ROCm compute stack](https://github.com/ROCmSoftwarePlatform/tensorflow-upstream/blob/develop-upstream/rocm_docs/tensorflow-install-basic.md)
 * Install patchelf package: 
