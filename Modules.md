@@ -10,6 +10,7 @@ These are the current modules in FAST:
 * [OpenIGTLink module](OpenIGTLink-module)
 * [Kinect module](Kinect-module)
 * [RealSense module](RealSense-module)
+* [HDF5 module](HDF5-module)
 * [VTK module](VTK-module)
 * [ITK module](ITK-module)
 * [Python module (not actively maitaned atm)](Python-module)
