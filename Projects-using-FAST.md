@@ -5,6 +5,7 @@ If your project uses FAST, feel free to add it to this wiki page.
 ## Projects
 - [EchoBot - An open-source robotic ultrasound system](https://github.com/SINTEFMedtek/EchoBot)
 - [CustusX - An Open Source Research Platform for Image-Guided Intervention](https://www.custusx.org)
+- [FastPathology - An open-source platform for artificial intelligence-based digital pathology](https://github.com/SINTEFMedtek/FAST-Pathology)
 
 ## Commercial products
 
