@@ -72,3 +72,24 @@ Here is a more complex pipeline with multiple process objects, renderers and vie
 <i>Attribute</i> 2Dmode true
 <i>Attribute</i> background-color black
 </pre>
+
+### Objects
+There are 3 type of objects: ProcessObject, Renderer and View.
+Each object is defined in a block with newlines before and after to separate it from other objects.
+A process object block starts as follows: `ProcessObject <user specified objectID> <ObjectName>`
+A renderer object block starts as follows: `Renderer <user specified objectID> <ObjectName>`
+A view object block starts as follows: `View <user specified objectID> [<renderer1> <renderer2> ...]`
+Each object can have a number of attributes which are defined after the start of the block with the following syntax: `Attribute <attribute-name> <value>`
+Process objects and renderers are connected with the following line `Input <input port id> <
+
+### Parameters
+A pipeline can have parameters that has to be set by a user. Parameters are enclosed by @@. Let's say you want the user to specify which image file to open when running the pipeline, you can do as follows:
+<pre>
+ProcessObject importer ImageFileImporter
+Attribute filename @@filename@@
+</pre>
+You can also specify a default value `@@parameter-name=default-value@@`:
+<pre>
+ProcessObject importer ImageFileImporter
+Attribute filename @@filename=/path/to/an/image.png@@
+</pre>
