@@ -96,3 +96,9 @@ You can also specify a default value `@@parameter-name=default-value@@`:
 ProcessObject importer ImageFileImporter
 Attribute filename @@filename=/path/to/an/image.png@@
 </pre>
+
+### Comments
+You can write comments by starting with hash sign #
+
+### Special variables
+The variable $TEST_DATA_PATH$ will point to the FAST test data path as specified in your fast_configuration.txt file.
