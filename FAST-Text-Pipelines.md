@@ -1,6 +1,6 @@
 FAST has a system for defining pipelines using simple text files. This enables you to create processing and visualization pipelines without programming and compiling, making it very easy to test pipelines with different parameters and input data.
 
-## Running pipelines
+## Running text pipelines
 
 ### From the command line
 To run a pipeline use the executable **runPipeline** in FAST like this:
@@ -20,7 +20,7 @@ for(auto&& view : pipeline.getViews())
 window->start();
 ```
 
-## Text Pipeline Syntax
+## Text pipeline syntax
 The FAST text pipeline syntax aims to be simple and is without symbols such as :, (), [] and {} to simplify writing and readability. 
 To start off here is a very simple pipeline which only reads an image from a file and then renders it on screen:
 <pre>
