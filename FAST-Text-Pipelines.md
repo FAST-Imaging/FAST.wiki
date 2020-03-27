@@ -11,7 +11,7 @@ To run a pipeline use the executable **runPipeline** in FAST like this:
 Here is a minimal example of how you can run a text defined pipeline with a window:
 ```C++
 Pipeline pipeline("/path/to/pipeline.fpl");
-pipeline.parsePipeline();
+pipeline.parse();
 
 auto window = MultiViewWindow::New();
 for(auto&& view : pipeline.getViews())
@@ -102,3 +102,25 @@ You can write comments by starting with hash sign #
 
 ### Special variables
 The variable $TEST_DATA_PATH$ will point to the FAST test data path as specified in your fast_configuration.txt file.
+
+## Connecting pipelines
+If you want to connect an existing pipeline or process object to a text pipeline you can do when parsing the pipeline file using the Pipeline object:
+```C++
+Pipeline pipeline("/path/to/pipeline.fpl");
+pipeline.parse({{"objectX", objectX->getOutputPort()}});
+```
+In your text pipeline file:
+<pre>
+<b>ProcessObject</b> objectY ObjectY
+<i>Input</i> 0 objectX 0
+</pre>
+
+## Specifying parameters
+Parameters can be specified in the Pipeline constructor.
+```C++
+Pipeline pipeline("/path/to/pipeline.fpl", {{'parameter-name', 'parameter-value'}});
+```
+If you run from the command line you specify parameters after the pipeline file name:
+```bash
+./runPipeline /path/to/pipeline.fpl --parameter-name parameter-value
+```
