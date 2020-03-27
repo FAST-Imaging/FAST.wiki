@@ -88,13 +88,13 @@ Process objects and renderers are connected with the following line:
 ### Parameters
 A pipeline can have parameters that has to be set by a user. Parameters are enclosed by @@. Let's say you want the user to specify which image file to open when running the pipeline, you can do as follows:
 <pre>
-ProcessObject importer ImageFileImporter
-Attribute filename @@filename@@
+<b>ProcessObject</b> importer ImageFileImporter
+<i>Attribute</i> filename @@filename@@
 </pre>
 You can also specify a default value `@@parameter-name=default-value@@`:
 <pre>
-ProcessObject importer ImageFileImporter
-Attribute filename @@filename=/path/to/an/image.png@@
+<b>ProcessObject</b> importer ImageFileImporter
+<i>Attribute</i> filename @@filename=/path/to/an/image.png@@
 </pre>
 
 ### Comments
