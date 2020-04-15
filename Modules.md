@@ -11,6 +11,7 @@ These are the current modules in FAST:
 * [Kinect module](Kinect-module)
 * [RealSense module](RealSense-module)
 * [HDF5 module](HDF5-module)
+* [Plotting module](Plotting-module)
 * [VTK module](VTK-module)
 * [ITK module](ITK-module)
 * [Python module (not actively maitaned atm)](Python-module)
