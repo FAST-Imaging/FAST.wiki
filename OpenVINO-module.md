@@ -1,3 +1,1 @@
-The OpenVINO module enables use of Intel's OpenVINO inference engine for neural networks. This enables you run execute neural networks on Intel's CPUs and integrated GPUs.
-
-In order to use this module, download OpenVINO and install it on the default location on your operating system. For windows, also make sure that the bin folder with the inference_engine.dll is added to your PATH environment variable. After this is done, enable FAST_MDOULE_OpenVINO, configure and build FAST.
+The OpenVINO module enables use of Intel's OpenVINO inference engine for neural networks. This enables you run execute neural networks on Intel's CPUs and integrated GPUs. FAST will download and build OpenVINO automatically when FAST_MODULE_OpenVINO is enabled in cmake.
