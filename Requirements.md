@@ -37,6 +37,5 @@ The windows binaries are compiled using MSVC 2017/2019. Therefore you have to in
 
 Optional requirements
 --------------------------------
-* For TensorRT inference: CUDA 10.0, cuDNN 7.X and TensorRT 5.1.
+* For TensorRT inference: CUDA 10.0, cuDNN 7.X and TensorRT 7.
 * For TensorFlow CUDA inference: CUDA 10.0 + cuDNN 7.X
-* For OpenVINO inference: OpenVINO 2019 R2
