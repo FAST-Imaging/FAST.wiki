@@ -50,6 +50,11 @@ Then run:
 ```bash
 make -j8 install
 ```
+To build a debian package run:
+```bash
+make -j8 package
+```
+By enabling FAST_BUILD_DATA_DEB_PACKAGE, a separate package for the FAST test data set will also be created.
 
 ## Troubleshoot
 
