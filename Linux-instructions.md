@@ -19,7 +19,7 @@ sudo apt install libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreame
 By default, the WSI and RealSense modules are enabled by default, these require the following packages:
 ```bash
 sudo apt install libopenslide-dev # Needed for WSI module
-sudo apt install pkgconf libusb-1.0 # Needed for realsense
+sudo apt install pkgconf libusb-1.0-0-dev # Needed for realsense
 ```
 ## Configure
 
