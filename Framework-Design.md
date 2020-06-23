@@ -1,4 +1,4 @@
-This page contains a short description of FAST. For a more detailed description download the [scientific article on FAST](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf) (The final publication os available at [Springer](http://dx.doi.org/10.1007/s11548-015-1158-5)).
+This page contains a short description of FAST. For a more detailed description download the [scientific article on FAST](http://www.eriksmistad.no/wp-content/uploads/FAST_framework_for_heterogeneous_medical_image_computing_and_visualization.pdf) (The final publication is available at [Springer](http://dx.doi.org/10.1007/s11548-015-1158-5)) as well as the [latest article covering neural network inference](https://www.eriksmistad.no/wp-content/uploads/High-Performance-Neural-Network-Inference-Streaming-and-Visualization-of-Medical-Images-Using-FAST.pdf).
 For a more hands introduction to FAST, see the [Getting started guide](Getting-started-with-FAST) and the [examples page](Examples).
 
 **Contents**
@@ -24,12 +24,24 @@ The system libraries (must be installed by the user) are:
 * OpenCL - An open standard for parallel programming on heterogeneous systems, including multi-core CPUs, PUs, and FPGAs. It is supported by most processor manufacturers including AMD, NVIDIA and Intel.
 * OpenGL - A cross-platform library for visualization.
 
-The following external libraries are downloaded when building the software, and distributed in the releases:
+FAST is built on several third-party open-source libraries, how many depends on which [modules](Modules) are enabled.
+The following third-party libraries are required by the FAST core, and they are downloaded when building the software, and distributed in the releases:
 * zlib - Compression library.
 * Eigen - A fast cross-platform linear algebra library.
-* Qt 5 - A cross-platform graphical user interface (GUI) toolkit (Optional, see [visualization module](Visualization-module))
-* [OpenIGTLink](https://github.com/openigtlink/OpenIGTLink) - A library and protocol for data transfer and network communication in image guided therapy. (Optional, see [OpenIGTLink module](OpenIGTLink-module)
-* TensorFlow - A library for machine learning including neural networks. (Optional, see [neural network module](Neural-Network-module))
+* Qt 5 - A cross-platform graphical user interface (GUI) toolkit
+
+The following libraries provide additional features to FAST and are optional, but included in the main releases:
+* [OpenIGTLink](http://openigtlink.org)
+* [DCMTK](https://github.com/DCMTK/dcmtk)
+* [TensorFlow (Apache 2.0)](http://tensorflow.org)
+* [Clarius Ultrasound Listener API (BSD 3-clause)](https://github.com/clariusdev/listener)
+* [OpenSlide](https://openslide.org)
+* [RealSense](https://github.com/IntelRealSense/librealsense)
+* [OpenVINO (Apache 2.0)](http://github.com/opencv/dldt)
+* [hdf5](https://bitbucket.hdfgroup.org/projects/HDFFV/repos/hdf5/browse)
+* [JKQtPlotter (LGPL 2.1)](https://github.com/jkriege2/JKQtPlotter)
+
+Note that these libraries may have additional dependencies.
 
 Next is the core of the framework which is split into several groups:
 
@@ -37,13 +49,13 @@ Next is the core of the framework which is split into several groups:
 * Importers/Exporters - Data import and export objects for different formats such as MetaImage (.mhd), raw, PNG, JPEG, BMP, dicom, ITK and VTK.
 * Streamers - Objects that enable streaming of data either from disk or in real-time from an ultrasound scanner.
 * Algorithms - A set of filtering, segmentation and registration algorithms.
-* Visualization - A set of renderers such as image, segmentation, volume, slice, triangle, line and point renderers.
+* Visualization - A set of renderers such as image, segmentation, volume, slice, triangle, line and point renderers, as well as objects for views and windows.
 * Tests - A set of tests for the framework which ensures that all parts of the framework are working properly.
 * Benchmarks - Mechanisms for measuring, assimilating and reporting the runtime of all operations in the framework.
 
 Finally, on top is the applications. FAST includes examples and tools which are separate executables.
 The framework may be both a stand-alone application which enables benchmarking and tests of a heterogeneous system and an external library for another medical image computing application.
-
+FAST can also execute [pipelines defined in text files](FAST-Text-Pipelines).
 
 The execution pipeline
 ------------------------------------
