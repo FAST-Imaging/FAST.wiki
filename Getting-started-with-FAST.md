@@ -5,7 +5,7 @@
 * [Complete example of a simple pipeline](#complete-example-of-a-simple-pipeline)
 * [Export data](#export-data)
 * [Streaming data through a pipeline](#streaming-data-through-a-pipeline)
-* [More examples](#more-examples)
+* [More examples](#more)
 
 ***
 
