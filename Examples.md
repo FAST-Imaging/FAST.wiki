@@ -9,7 +9,7 @@
 * [Interoperability](#interoperability)
 * [Extending FAST](#extending-fast)
 * [Python](#python)
-* [Wishlist](#wishlist)
+* [Text pipelines](#text-pipelines)
 ## Running examples
 Examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases).
 
@@ -93,9 +93,8 @@ Python
 | ----------- |--------------|
 |[Using FAST in Python](https://github.com/smistad/FAST/wiki/Example:-Python) | ImageFileImporter, ImageRenderer, SimpleWindow |
 
-Wishlist
+Text pipelines
 ------------------------
-Do you have any suggestions for good examples? Write a description of what you want to see here.
-
-| Name        | Objects used |
-| ----------- |--------------|
+FAST has a system for defining pipelines using simple text files. This enables you to create processing and visualization pipelines without programming and compiling, making it very easy to test pipelines with different parameters and input data.
+* [Description of the text pipeline system](FAST-Text-Pipelines)
+* [Example pipelines](https://github.com/smistad/FAST/tree/master/pipelines)
