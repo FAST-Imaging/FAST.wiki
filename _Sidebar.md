@@ -3,6 +3,7 @@
 * [Wiki main page](Home)
 * [Description](Framework-design)
 * [Getting started](Getting-started-with-FAST)
+* [Concepts & Glossary](Concepts)
 * [Examples](Examples)
 * [Test data](Test-data)
 * [Download releases](https://github.com/smistad/FAST/releases/)
