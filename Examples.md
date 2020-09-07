@@ -91,7 +91,12 @@ Python
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
-|[Using FAST in Python](https://github.com/smistad/FAST/wiki/Example:-Python) | ImageFileImporter, ImageRenderer, SimpleWindow |
+|[Load an image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_image.py) | ImageFileImporter, ImageRenderer, SimpleWindow |
+|[Load an whole slide image (WSI) and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_wsi.py)|WholeSlideImageImporter, ImagePyramidRenderer|
+|[Convert a numpy ndarray image to a FAST image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/numpy_image_to_fast.py) |Image, ImageRenderer|
+|[Generate tissue patches from a whole slide image WSI](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/generate_tissue_patches_from_wsi.py)|WholeSlideImageImporter, TissueSegmentation, PatchGenerator|
+|[Filter an image in FAST, convert it to numpy ndarrays and display it with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/filter_image_and_display_with_matplotlib.py)|ImageFileImporter, NonLocalMeans|
+
 
 Text pipelines
 ------------------------
