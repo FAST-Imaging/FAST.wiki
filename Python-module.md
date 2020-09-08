@@ -9,7 +9,7 @@ You can install multiple python versions and create a wheel for all of them usin
 
 ### Linux/Ubuntu
 
-To build the Python wrappers you will need to install SWIG on your system. For Ubuntu linux you can install the swig3.0 package:
+To build the Python wrappers you will need to install SWIG on your system. For Ubuntu linux you can install the SWIG package:
 ```bash
 sudo apt-get install swig4.0
 ```
