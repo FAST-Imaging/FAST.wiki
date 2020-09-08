@@ -2,6 +2,7 @@ Modules in FAST are optional parts of the framework. When configuring and buildi
 
 These are the current modules in FAST:
 
+* [Python module](Python-module)
 * [TensorFlow module](TensorFlow-module)
 * [TensorRT module](TensorRT-module)
 * [OpenVINO module](OpenVINO-module)
@@ -14,4 +15,3 @@ These are the current modules in FAST:
 * [Plotting module](Plotting-module)
 * [VTK module](VTK-module)
 * [ITK module](ITK-module)
-* [Python module (not actively maitaned atm)](Python-module)
