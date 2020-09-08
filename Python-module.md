@@ -1,7 +1,16 @@
-FAST has also support for Python. It is a separate module which have to be enabled with the FAST_MODULE_Python cmake flag. The module works with python 3 only. The Python wrapper is generated using [SWIG](http://swig.org/).
+FAST has also support for Python. The module, called pyFAST, works with python 3 only. The Python wrapper is generated using [SWIG](http://swig.org/).
+
+pyFAST can be installed using pip as follows, note however that you must have all the [requirements installed for the package to work](https://github.com/smistad/FAST/wiki/Requirements).
+```bash
+pip install pyfast
+```
+
+
+You can find examples on how to use FAST in python [here](https://github.com/smistad/FAST/wiki/Examples#python).
 
 Building the Python wrappers
 -------------------------------
+The Python wrapper is a separate module which have to be enabled with the FAST_MODULE_Python CMake flag.
 
 ### Windows
 Download [Python 3 64 bit](https://www.python.org/downloads/) and [SWIG](http://www.swig.org/download.html).
