@@ -1,4 +1,6 @@
 These instructions are for building FAST on Ubuntu 18.04 (previous versions, such as 16.04, are no longer supported).  
+For Ubuntu 20.04, please use GCC 8, and not GCC 9 which will cause OpenVINO build failure.  
+
 If you only want to test and use FAST, please [download a release](https://github.com/smistad/FAST/releases) instead.
 
 ## Install dependencies
