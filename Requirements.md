@@ -1,10 +1,5 @@
 Make sure you have installed the following before using FAST. **Note that these requirements are for the releases, if you want to build FAST yourself, there are additional requirements.**
 
-Data for examples and tests
-=====================================
-
-If you want to run the examples and tests in FAST, you need to [download the public test data.](https://github.com/smistad/FAST/wiki/Test-data)
-
 Mandatory requirements
 =====================================
 
@@ -39,3 +34,8 @@ Optional requirements
 --------------------------------
 * For TensorRT inference: CUDA 10.0, cuDNN 7.X and TensorRT 7.
 * For TensorFlow CUDA inference: CUDA 10.0 + cuDNN 7.X
+
+Data for examples and tests
+=====================================
+
+If you want to run the examples and tests in FAST, you need to [download the public test data.](https://github.com/smistad/FAST/wiki/Test-data)
