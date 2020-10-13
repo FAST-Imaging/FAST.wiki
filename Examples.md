@@ -11,7 +11,7 @@
 * [Python](#python)
 * [Text pipelines](#text-pipelines)
 ## Running examples
-Examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases).
+The C++ examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases). All the python examples can be found in the [repository](https://github.com/smistad/FAST/tree/master/source/FAST/Examples/Python).
 
 **Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
