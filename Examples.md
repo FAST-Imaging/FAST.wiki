@@ -20,7 +20,7 @@ All the python examples can be found in the [repository](https://github.com/smis
 |[Load an image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_image.py) | [[images/examples/python/left_ventricle.jpg \| height=200px]] |
 |[Load an whole slide image (WSI) and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_wsi.py)| [[images/examples/python/wsi.jpg \| height=200px]] |
 |[Convert a numpy ndarray image to a FAST image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/numpy_image_to_fast.py) ||
-|[Generate tissue patches from a whole slide image WSI](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/generate_tissue_patches_from_wsi.py)||
+|[Generate tissue patches from a whole slide image WSI](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/generate_tissue_patches_from_wsi.py)| [[images/examples/python/wsi_patches.jpg \| height=300px]] |
 |[Filter an image in FAST, convert it to numpy ndarrays and display it with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/filter_image_and_display_with_matplotlib.py)|[[images/examples/python/non_local_means.jpg]]|
 
 C++ Examples
