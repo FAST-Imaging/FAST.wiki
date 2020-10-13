@@ -1,4 +1,5 @@
 **Contents**
+* [Python](#python)
 * [Data import](#data-import)
 * [Data export](#data-export)
 * [Filtering](#filtering)
@@ -8,25 +9,36 @@
 * [Graphical user interface](#graphical-user-interface)
 * [Interoperability](#interoperability)
 * [Extending FAST](#extending-fast)
-* [Python](#python)
 * [Text pipelines](#text-pipelines)
-## Running examples
-The C++ examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases). All the python examples can be found in the [repository](https://github.com/smistad/FAST/tree/master/source/FAST/Examples/Python).
+
+
+Python
+------------------------
+All the python examples can be found in the [repository](https://github.com/smistad/FAST/tree/master/source/FAST/Examples/Python).
+|Example|Result|
+|----|----|
+|[Load an image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_image.py) | [[images/examples/python/left_ventricle.jpg]] |
+|[Load an whole slide image (WSI) and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_wsi.py)|WholeSlideImageImporter, ImagePyramidRenderer|
+|[Convert a numpy ndarray image to a FAST image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/numpy_image_to_fast.py) |Image, ImageRenderer|
+|[Generate tissue patches from a whole slide image WSI](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/generate_tissue_patches_from_wsi.py)|WholeSlideImageImporter, TissueSegmentation, PatchGenerator|
+|[Filter an image in FAST, convert it to numpy ndarrays and display it with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/filter_image_and_display_with_matplotlib.py)|[[images/examples/python/non_local_means.jpg]]|
+
+C++ Examples
+------------------------
+The C++ examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases). 
 
 **Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
-## Building examples
+**Building examples**  
 To build all examples, set the FAST_BUILD_EXAMPLES cmake option.
 The example executables will be in the bin folder of your build directory.
 You will find all example source files in the folder source/FAST/Examples.
-
-**Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
 Data import
 ------------------------
 | Name        | Objects used |
 | ----------- |--------------|
-| [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) | ImageFileImporter, ImageRenderer |
+| [Import image from file](https://github.com/smistad/FAST/wiki/Example:-Import-image-from-file) |  |
 | [Stream images from disk](https://github.com/smistad/FAST/wiki/Example:-Stream-images-from-disk) | ImageFileStreamer, ImageRenderer |
 | [Import mesh from file](https://github.com/smistad/FAST/wiki/Example:-Import-Mesh-From-File) | VTKMeshFileImporter, TriangleRenderer |
 | [Import point set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Point-Set-From-File) | VTKMeshFileImporter, VertexRenderer |
@@ -87,15 +99,6 @@ Extending FAST
 | ----------- |--------------|
 |[Create an algorithm in FAST](https://github.com/smistad/FAST/wiki/Create-your-own-algorithm-in-FAST) | ProcessObject, Image|
 
-Python
-------------------------
-| Name        | Objects used |
-| ----------- |--------------|
-|[Load an image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_image.py) | ImageFileImporter, ImageRenderer, SimpleWindow |
-|[Load an whole slide image (WSI) and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/load_and_display_wsi.py)|WholeSlideImageImporter, ImagePyramidRenderer|
-|[Convert a numpy ndarray image to a FAST image and display it](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/numpy_image_to_fast.py) |Image, ImageRenderer|
-|[Generate tissue patches from a whole slide image WSI](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/generate_tissue_patches_from_wsi.py)|WholeSlideImageImporter, TissueSegmentation, PatchGenerator|
-|[Filter an image in FAST, convert it to numpy ndarrays and display it with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/filter_image_and_display_with_matplotlib.py)|ImageFileImporter, NonLocalMeans|
 
 
 Text pipelines
