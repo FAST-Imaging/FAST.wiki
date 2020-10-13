@@ -25,6 +25,8 @@ All the python examples can be found in the [repository](https://github.com/smis
 |[Neural network segmentation of ultrasound images](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/neural_network_image_segmentation.py)|[[images/examples/python/neural_network_segmentation.jpg \| height=200px]]|
 |[Capture individual frames of a video file, convert to images and display with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/convert_video_to_image_frames.py)|[[images/examples/python/video_frames.jpg \| height=300px]]|
 |[Block matching based ultrasound speckle tracking](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/block_matching_speckle_tracking.py)|[[images/examples/python/block_matching_tracking.jpg \| height=200px]]|
+|[Stream images from webcamera and apply edge detection](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/stream_from_webcamera.py)|[[images/examples/python/webcamera.jpg \| height=200px]]|
+
 
 
 C++ Examples
