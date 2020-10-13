@@ -15,8 +15,15 @@ Importing data
 Image data is imported to FAST using importer objects. Below is an example of importing an image stored on disk as a metaimage (.mhd). The same method can be used to import images stored as png, jpg and bmp.
 
 ```C++
+// C++
 auto importer = ImageFileImporter::New();
 importer->setFilename("path/image.mhd");
+```
+```Python
+# Python
+import fast
+importer = fast.ImageFileImporter.New()
+importer.setFilename('path/image.mhd')
 ```
 The first line creates a new ImageFileImporter object and a smart pointer to that object and the second line sets the filename of the file to open.
 The image is not actually imported from disk to memory until the update method on the importer object is called.
@@ -30,10 +37,18 @@ In addition, the algorithm needs an input image. The *setInputConnection* method
 The setInputConnection and getOutputPort methods are used to connect the different pipeline objects (importers, algorithms, renderers, exporters etc.) in FAST.
 
 ```C++
+// C++
 auto filter = GaussianSmoothingFilter::New();
 filter->setStandardDeviation(1.5);
 filter->setMaskSize(3);
 filter->setInputConnection(importer->getOutputPort());
+```
+```python
+# Python
+filter = fast.GaussianSmoothingFilter.New()
+filter.setStandardDeviation(1.5)
+filter.setMaskSize(3)
+filter.setInputConnection(importer.getOutputPort())
 ```
 
 Visualize data
@@ -47,6 +62,7 @@ In 2D mode, data is visualized in a 2D and can only move the camera and zoom in 
 Below is an example of visualizing the filtered 2D image from the previous step.
 
 ```C++
+// C++
 // Create an image renderer and add the filtered image to it
 auto renderer = ImageRenderer::New();
 renderer->addInputConnection(filter->getOutputPort());
@@ -58,6 +74,19 @@ window->addRenderer(renderer);
 window->start();
 ```
 
+```python
+# Python
+# Create an image renderer and add the filtered image to it
+renderer = ImageRenderer.New()
+renderer.addInputConnection(filter.getOutputPort())
+
+# Create a window, set it in 2D mode and start the pipeline
+window = SimpleWindow.New()
+window.set2DMode()
+window.addRenderer(renderer)
+window.start()
+```
+
 The final call, *start()*, will make the renderers draw their images in the window several times a second and also listen to any keyboard or mouse input.
 It will also create a separate *computation thread* which will call update on the renderers, which will trigger the entire pipeline to update and execute.
 Any code after the start() call will not execute until the window has been closed (which can be done by pressing Q or Escape).
@@ -67,10 +96,11 @@ Complete example of a simple pipeline
 Below is a complete example of a program with the simple pipeline: Import image, filter image using Gaussian smoothing and finally visualize the filtered image.
 
 ```C++
-#include "FAST/Importers/ImageFileImporter.hpp"
-#include "FAST/Algorithms/GaussianSmoothingFilter/GaussianSmoothingFilter.hpp"
-#include "FAST/Visualization/ImageRenderer/ImageRenderer.hpp"
-#include "FAST/Visualization/SimpleWindow.hpp"
+// C++
+#include <FAST/Importers/ImageFileImporter.hpp>
+#include <FAST/Algorithms/GaussianSmoothingFilter/GaussianSmoothingFilter.hpp>
+#include <FAST/Visualization/ImageRenderer/ImageRenderer.hpp>
+#include <FAST/Visualization/SimpleWindow.hpp>
 
 using namespace fast;
 
@@ -95,45 +125,83 @@ int main() {
     window->start();
 }
 ```
-
 First, all the required header files are included.
 Next is the line which tells the program to use the namespace fast which all objects in FAST are created in.
 Below that is the main method which sets up the pipeline.
 The setInputConnection and getOutputPort methods are used to connect the different pipeline objects (importers, algorithms, renderers etc.) in FAST.
 The start method will call update on the pipeline which will trigger the execution of the whole pipeline.
 
+```python
+# Python
+import fast
+
+importer = fast.ImageFileImporter.New()
+importer.setFilename('path/image.mhd')
+
+filter = fast.GaussianSmoothingFilter.New()
+filter.setStandardDeviation(1.5)
+filter.setMaskSize(3)
+filter.setInputConnection(importer.getOutputPort())
+
+# Create an image renderer and add the filtered image to it
+renderer = ImageRenderer.New()
+renderer.addInputConnection(filter.getOutputPort())
+
+# Create a window, set it in 2D mode and start the pipeline
+window = SimpleWindow.New()
+window.set2DMode()
+window.addRenderer(renderer)
+window.start()
+```
 
 Export data
 --------------------------------
 
-Image data in FAST can also be exported. The examples below show how the filtered image can be exported to disk.
+Image data in FAST can also be exported. The examples below show how the filtered image can be exported to disk. Calling the update method will execute the entire pipeline ending at the calling process object.
 
 **Image (.jpg, .png etc)**
 ```C++
+// C++
 auto exporter = ImageExporter::New();
 exporter->setFilename("image.jpg");
 exporter->setInputConnection(filter->getOutputPort());
 exporter->update();
 ```
+```python
+# Python
+exporter = ImageExporter.New()
+exporter.setFilename('image.jpg')
+exporter.setInputConnection(filter.getOutputPort())
+exporter.update()
+```
 
 **MetaImage (.mhd)**
 ```C++
+// C++
 auto exporter = MetaImageExporter::New();
 exporter->setFilename("image.mhd");
 exporter->setInputConnection(filter->getOutputPort());
 exporter->update();
+```
+```python
+# Python
+exporter = MetaImageExporter.New()
+exporter.setFilename('image.mhd')
+exporter.setInputConnection(filter.getOutputPort())
+exporter.update()
 ```
 
 Streaming data through a pipeline
 --------------------------------
 
 FAST supports executing a pipeline on streams of data. 
-Data streams can be real-time images from an ultrasound probe or a series of images stored on disk.
+Data streams can be real-time images from an ultrasound probe, a video file, a webcamera, or a series of images stored on disk.
 Pipelines created for static data can be used for dynamic data as well, without changing anything.
 
 Streamers are used to stream data into FAST. In the example below, MetaImage images with the names image_0.mhd, image_1.mhd, image_2.mhd ... are imported from disk using the ImageFileStreamer and then sent into a pipeline which filters the data with Gaussian smoothing and shows it on screen.
 
 ```C++
+// C++
 // Set up streamer
 auto streamer = ImageFileStreamer::New();
 streamer->setFilenameFormat("image_#.mhd");
@@ -144,12 +212,30 @@ filter->setStandardDeviation(1.5);
 filter->setInputConnection(streamer->getOutputPort());
 
 // Render filtered image
-auto = ImageRenderer::New();
+auto renderer = ImageRenderer::New();
 renderer->setInputConnection(filter->getOutputPort());
 auto window = SimpleWindow::New();
 window->set2DMode();
 window->addRenderer(renderer);
 window->start();
+```
+```python
+# Python
+streamer = ImageFileStreamer.New()
+streamer.setFilenameFormat('image_#.mhd')
+
+// Filter the image
+filter = GaussianSmoothingFilter.New()
+filter.setStandardDeviation(1.5)
+filter.setInputConnection(streamer.getOutputPort())
+
+// Render filtered image
+renderer = ImageRenderer.New()
+renderer.setInputConnection(filter.getOutputPort())
+window = SimpleWindow.New()
+window.set2DMode()
+window.addRenderer(renderer)
+window.start()
 ```
 
 More
