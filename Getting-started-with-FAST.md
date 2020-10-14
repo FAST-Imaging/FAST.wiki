@@ -77,11 +77,11 @@ window->start();
 ```python
 # Python
 # Create an image renderer and add the filtered image to it
-renderer = ImageRenderer.New()
+renderer = fast.ImageRenderer.New()
 renderer.addInputConnection(filter.getOutputPort())
 
 # Create a window, set it in 2D mode and start the pipeline
-window = SimpleWindow.New()
+window = fast.SimpleWindow.New()
 window.set2DMode()
 window.addRenderer(renderer)
 window.start()
@@ -144,11 +144,11 @@ filter.setMaskSize(3)
 filter.setInputConnection(importer.getOutputPort())
 
 # Create an image renderer and add the filtered image to it
-renderer = ImageRenderer.New()
+renderer = fast.ImageRenderer.New()
 renderer.addInputConnection(filter.getOutputPort())
 
 # Create a window, set it in 2D mode and start the pipeline
-window = SimpleWindow.New()
+window = fast.SimpleWindow.New()
 window.set2DMode()
 window.addRenderer(renderer)
 window.start()
@@ -169,7 +169,7 @@ exporter->update();
 ```
 ```python
 # Python
-exporter = ImageExporter.New()
+exporter = fast.ImageExporter.New()
 exporter.setFilename('image.jpg')
 exporter.setInputConnection(filter.getOutputPort())
 exporter.update()
@@ -185,7 +185,7 @@ exporter->update();
 ```
 ```python
 # Python
-exporter = MetaImageExporter.New()
+exporter = fast.MetaImageExporter.New()
 exporter.setFilename('image.mhd')
 exporter.setInputConnection(filter.getOutputPort())
 exporter.update()
@@ -221,18 +221,18 @@ window->start();
 ```
 ```python
 # Python
-streamer = ImageFileStreamer.New()
+streamer = fast.ImageFileStreamer.New()
 streamer.setFilenameFormat('image_#.mhd')
 
 // Filter the image
-filter = GaussianSmoothingFilter.New()
+filter = fast.GaussianSmoothingFilter.New()
 filter.setStandardDeviation(1.5)
 filter.setInputConnection(streamer.getOutputPort())
 
 // Render filtered image
-renderer = ImageRenderer.New()
+renderer = fast.ImageRenderer.New()
 renderer.setInputConnection(filter.getOutputPort())
-window = SimpleWindow.New()
+window = fast.SimpleWindow.New()
 window.set2DMode()
 window.addRenderer(renderer)
 window.start()
