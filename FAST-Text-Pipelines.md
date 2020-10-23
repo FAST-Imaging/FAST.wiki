@@ -107,7 +107,7 @@ The variable $TEST_DATA_PATH$ will point to the FAST test data path as specified
 If you want to connect an existing pipeline or process object to a text pipeline you can do when parsing the pipeline file using the Pipeline object:
 ```C++
 Pipeline pipeline("/path/to/pipeline.fpl");
-pipeline.parse({{"objectX", objectX->getOutputPort()}});
+pipeline.parse({{"objectX", objectX}});
 ```
 In your text pipeline file:
 <pre>
