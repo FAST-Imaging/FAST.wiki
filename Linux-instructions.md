@@ -7,7 +7,7 @@ If you only want to test and use FAST, please [download a release](https://githu
 
 1. First, make sure you have all the tools necessary to download and compile the code: 
 ```bash
-sudo apt install cmake g++ git
+sudo apt install cmake g++ git patchelf
 sudo apt install '^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev
 ```
 
