@@ -13,7 +13,7 @@ Building the Python wrappers
 The Python wrapper is a separate module which have to be enabled with the FAST_MODULE_Python CMake flag.
 
 ### Windows
-Download [Python 3 64 bit](https://www.python.org/downloads/) and [SWIG](http://www.swig.org/download.html).
+Download [Python 3 64 bit](https://www.python.org/downloads/) and [SWIG >= 4](http://www.swig.org/download.html).
 You can install multiple python versions and create a wheel for all of them using the FAST_Python_Version CMake option.
 
 ### Linux/Ubuntu
@@ -29,11 +29,19 @@ sudo apt-get install libpython3-dev # Python 3
 
 ### Building
 
-CMake will try to automatically find SWIG on your system, and if it's found it will build the Python wrappers automatically. If CMake can't find SWIG after you installed it, set the SWIG_EXECUTABLE variable manually. On Ubuntu the executable is installed at /usr/bin/swig3.0.
+CMake will try to automatically find SWIG on your system, and if it's found it will build the Python wrappers automatically. If CMake can't find SWIG after you installed it, set the SWIG_EXECUTABLE variable manually. On Ubuntu the executable is installed at /usr/bin/swig4.0.
 
 The python module is integrated with numpy, thus requiring numpy to be installed:
 ```bash
-pip install numpy # Python 3
+# For both windows and linux:
+pip install numpy
+# For linux only:
+pip install pylddwrap
+```
+
+Make sure you have built the entire FAST framework first:
+```bash
+cmake --build . --config Release -j8
 ```
 
 You may then build the target named _fast, which will build the FAST python bindings.
