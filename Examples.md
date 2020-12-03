@@ -33,6 +33,7 @@ All the python examples can be found in the [repository](https://github.com/smis
 C++ Examples
 ------------------------
 The C++ examples are located in the bin folder of your downloaded [release](https://github.com/smistad/FAST/releases). 
+The source code of all C++ examples can be found in the [repository](https://github.com/smistad/FAST/tree/master/source/FAST/Examples).
 
 **Most of the examples require that you have installed the [test data](https://github.com/smistad/FAST/wiki/Test-data).**
 
