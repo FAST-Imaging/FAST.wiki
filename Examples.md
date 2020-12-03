@@ -1,14 +1,15 @@
 **Contents**
 * [Python](#python)
-* [Data import](#data-import)
-* [Data export](#data-export)
-* [Filtering](#filtering)
-* [Segmentation](#segmentation)
-* [Registration](#registration)
-* [Visualization](#visualization)
-* [Graphical user interface](#graphical-user-interface)
-* [Interoperability](#interoperability)
-* [Extending FAST](#extending-fast)
+* [C++](#c-examples)
+    * [Data import](#data-import)
+    * [Data export](#data-export)
+    * [Filtering](#filtering)
+    * [Segmentation](#segmentation)
+    * [Registration](#registration)
+    * [Visualization](#visualization)
+    * [Graphical user interface](#graphical-user-interface)
+    * [Interoperability](#interoperability)
+    * [Extending FAST](#extending-fast)
 * [Text pipelines](#text-pipelines)
 
 
@@ -62,6 +63,7 @@ Filtering
 | Name        | Objects used |
 | ----------- |--------------|
 | [Gaussian smoothing filter](https://github.com/smistad/FAST/wiki/Example:-Gaussian-smoothing-filter) | GaussianSmoothingFilter, ImageFileImporter, ImageRenderer |
+| [Non local means filter](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Filtering/nonLocalMeans.cpp) | |
 
 Segmentation
 ------------------------
