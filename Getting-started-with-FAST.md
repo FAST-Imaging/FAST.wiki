@@ -224,12 +224,12 @@ window->start();
 streamer = fast.ImageFileStreamer.New()
 streamer.setFilenameFormat('image_#.mhd')
 
-// Filter the image
+# Filter the image
 filter = fast.GaussianSmoothingFilter.New()
 filter.setStandardDeviation(1.5)
 filter.setInputConnection(streamer.getOutputPort())
 
-// Render filtered image
+# Render filtered image
 renderer = fast.ImageRenderer.New()
 renderer.setInputConnection(filter.getOutputPort())
 window = fast.SimpleWindow.New()
