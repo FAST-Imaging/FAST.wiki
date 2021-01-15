@@ -7,6 +7,7 @@
 * [Examples](Examples)
 * [Test data](Test-data)
 * [Download releases](https://github.com/smistad/FAST/releases/)
+* [API documentation](http://fast.eriksmistad.no/apidoc/)
 
 ## Build instructions
 
