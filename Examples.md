@@ -27,6 +27,7 @@ All the python examples can be found in the [repository](https://github.com/smis
 |[Capture individual frames of a video file, convert to images and display with matplotlib](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/convert_video_to_image_frames.py)|[[images/examples/python/video_frames.jpg \| height=300px]]|
 |[Block matching based ultrasound speckle tracking](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/block_matching_speckle_tracking.py)|[[images/examples/python/block_matching_tracking.jpg \| height=200px]]|
 |[Stream images from webcamera and apply edge detection](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/stream_from_webcamera.py)|[[images/examples/python/webcamera.jpg \| height=200px]]|
+|[Stream images from Clarius ultrasound scanner and apply a non-local means (NLM) filter](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/Python/stream_from_clarius_ultrasound_scanner.py) | |
 
 
 
@@ -53,6 +54,7 @@ Data import
 | [Import line set from file](https://github.com/smistad/FAST/wiki/Example:-Import-Line-Set-From-File) | VTKMeshFileImporter, LineRenderer |
 | [Stream depth and color data from a Kinect device](https://github.com/smistad/FAST/wiki/Example:-Kinect-Streaming) | KinectStreamer |
 | [Import and view whole slide microscopy image](https://github.com/smistad/FAST/wiki/Example:-Import-and-view-WSI) | WholeSlideImageImporter, ImagePyramidRenderer |
+| [Stream images from Clarius ultrasound scanner](https://github.com/smistad/FAST/blob/master/source/FAST/Examples/DataImport/clariusStreaming.cpp) | ClariusStreamer |
 
 Data export
 ------------------------
