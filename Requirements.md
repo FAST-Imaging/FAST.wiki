@@ -26,7 +26,7 @@ Optional requirements
 * For TensorRT inference: CUDA 11.0, cuDNN 8.X and TensorRT 7.2.
 * For TensorFlow CUDA inference: CUDA 11.0 + cuDNN 8.X
 * For video streaming   
-    Linux: ```sudo apt install libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev```  
+    Linux: ```sudo apt install ubuntu-restricted-extras libgstreamer1.0-dev libgstreamer-plugins-bad1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-good1.0-dev```  
     Windows: [K-lite codec pack](http://www.codecguide.com/download_kl.htm)
 
 Data for examples and tests
