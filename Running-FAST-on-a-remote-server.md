@@ -5,7 +5,11 @@ FAST can run on a remote Linux server using SSH.
 **If you want to run FAST with visualization on a remote server you need to use [VirtualGL](https://virtualgl.org/).** Indirect rendering over SSH with X forwarding (ssh -X) will not work because FAST uses modern OpenGL (3+), which indirect GLX does not support (however some have reported that modern Mesa OpenGL does support this).
 
 ### Setting up VirtualGL
-Install VirtualGL on the client **and** the server:
+Install VirtualGL on the client machine (If windows, see [documentation here](https://cdn.rawgit.com/VirtualGL/virtualgl/2.6.5/doc/index.html#hd008)):
+```bash
+sudo apt install virtualgl
+```
+Then, install VirtualGL on the server machine:
 ```bash
 sudo apt install virtualgl
 ```
