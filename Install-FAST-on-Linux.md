@@ -9,7 +9,7 @@ FAST will then be installed to */opt/fast/*
 
 To test if your FAST installation works, you can the following:
 ```bash
-# Download the test data
+# Download the test data (~2GB), it will be downloaded to /home/<your username>/FAST/data/
 cd /opt/fast/bin/
 ./downloadTestData
 # Run an example
