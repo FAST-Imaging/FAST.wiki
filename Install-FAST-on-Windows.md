@@ -23,5 +23,5 @@ If you get an error that says something like "The application can't start becaus
 
 ### Uninstall
 
-To install FAST, simply run the uninstaller.
+To uninstall FAST, simply run the uninstaller C:/Program Files/FAST/Uninstall.exe.
 To delete the test data and any cached data, delete the folder C:/ProgramData/FAST/ as well.
