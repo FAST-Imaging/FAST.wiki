@@ -32,6 +32,7 @@ window.set2DMode()
 window.addRenderer(renderer)
 window.start()
 ```
+For more examples, see [this page](https://github.com/smistad/FAST/wiki/Examples#Python).
 
 ### Troubleshoot
 
