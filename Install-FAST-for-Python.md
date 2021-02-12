@@ -36,6 +36,11 @@ For more examples, see [this page](https://github.com/smistad/FAST/wiki/Examples
 
 ### Troubleshoot
 
+If you get an error saying something like "ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'". Try to update numpy:
+```bash
+pip install --upgrade numpy
+```
+
 ### Uninstall
 ```bash
 pip uninstall pyfast
