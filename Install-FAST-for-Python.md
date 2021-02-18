@@ -5,17 +5,17 @@ Then you may simply install FAST using pip:
 pip install pyfast
 ```
 
-You can also download a Python wheel (pyFAST-X.X.X-cp36-abi3-X.whl) from the [release page](https://github.com/smistad/FAST/releases), and install it by:
+Alternatively, you can also download a Python wheel (pyFAST-X.X.X-cp36-abi3-X.whl) from the [release page](https://github.com/smistad/FAST/releases), and install it by:
 ```bash
 pip install pyFAST-X.X.X-cp36-abi3-X.whl
 ```
 
-To test that you installation works you can do the following:
+To test that your installation works you can do the following:
 ```bash
 # Start python
 python
 ```
-Then write the following python code:
+Then write the following python code, which will download a test dataset and display an ultrasound image on your screen:
 ```python
 import fast
 
