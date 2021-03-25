@@ -36,9 +36,14 @@ For more examples, see [this page](https://github.com/smistad/FAST/wiki/Examples
 
 ### Troubleshoot
 
-If you get an error saying something like "ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'". Try to update numpy:
+If you get an error saying something like "ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'" or "ImportError: numpy.core.multiarray failed to import". Try to completely remove numpy and reinstall:  
+Run the following command **multiple times**, until it says "Cannot uninstall numpy..":
 ```bash
-pip install --upgrade numpy
+pip uninstall numpy
+```
+Then reinstall numpy:
+```bash
+pip install numpy
 ```
 
 ### Uninstall
