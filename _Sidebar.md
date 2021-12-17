@@ -6,7 +6,7 @@
 * [Concepts & Glossary](Concepts)
 * [Examples](Examples)
 * [Test data](Test-data)
-* [Download releases](https://github.com/smistad/FAST/releases/)
+* [Download releases](https://linkify.me/U3bA7xx)
 * [API documentation](http://fast.eriksmistad.no/apidoc/)
 
 ## Build instructions
