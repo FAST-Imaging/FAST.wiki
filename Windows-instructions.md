@@ -1,12 +1,12 @@
-These instructions are for building FAST on Windows using Visual Studio. If you only want to test and use FAST, please [download a release](https://github.com/smistad/FAST/releases) instead.
+These instructions are for building FAST on Windows using Visual Studio. If you only want to test and use FAST, please [download a release](https://linkify.me/E7M8IKm) instead.
 
-This is tested on Windows 10 with [Visual Studio 2019 Community Edition which can be downloaded for free.](https://www.visualstudio.com/downloads/)
+This is tested on Windows 10 with [Visual Studio 2019 Community Edition which can be downloaded for free.](https://linkify.me/jRvHjxT)
 
 **Install dependencies**
 
-1. Download and install git [https://git-scm.com/download/win](https://git-scm.com/download/win)
+1. Download and install git [https://git-scm.com/download/win](https://linkify.me/9pu8fFH)
 
-2. Download and install CMake [http://www.cmake.org/download/](http://www.cmake.org/download/)
+2. Download and install CMake [http://www.cmake.org/download/](https://linkify.me/EefUF1s)
 
 3. Install OpenCL by downloading the latest display drivers and, depending on which GPU/CPU you have and want to use, install: [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) **or** [AMD APP SDK](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk/) **or** [Intel OpenCL SDK](https://software.intel.com/en-us/opencl-sdk) .
 
